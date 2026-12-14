@@ -1,0 +1,91 @@
+{
+  "rows": {
+    "dev": 2400,
+    "test": 600,
+    "total": 3000
+  },
+  "record_ids_unique_total": true,
+  "record_id_overlap_between_splits": 0,
+  "class_distribution": {
+    "dev": {
+      "failed_login": 350,
+      "file_modification": 400,
+      "password_guessing": 150,
+      "path_traversal_attempt": 150,
+      "port_scanning": 150,
+      "routine_connection": 600,
+      "sql_injection_attempt": 150,
+      "successful_login": 450
+    },
+    "test": {
+      "failed_login": 90,
+      "file_modification": 90,
+      "password_guessing": 40,
+      "path_traversal_attempt": 40,
+      "port_scanning": 40,
+      "routine_connection": 150,
+      "sql_injection_attempt": 40,
+      "successful_login": 110
+    }
+  },
+  "severity_distribution": {
+    "dev": {
+      "high": 600,
+      "low": 1050,
+      "medium": 750
+    },
+    "test": {
+      "high": 160,
+      "low": 260,
+      "medium": 180
+    }
+  },
+  "scenario_distribution": {
+    "dev": {
+      "near_miss": 120,
+      "standard": 2280
+    },
+    "test": {
+      "near_miss": 35,
+      "standard": 565
+    }
+  },
+  "duplicate_rows_excluding_record_id": {
+    "dev": 0,
+    "test": 0
+  },
+  "missing_values": {
+    "dev": 0,
+    "test": 0
+  },
+  "ip_outside_allowed_ranges": 0,
+  "timestamp_range": {
+    "dev": [
+      "2026-12-01 00:02:51",
+      "2026-12-07 23:52:17"
+    ],
+    "test": [
+      "2026-12-08 00:06:57",
+      "2026-12-10 23:59:07"
+    ]
+  },
+  "template_overlap": {
+    "test_templates": 18,
+    "dev_templates": 18,
+    "shared": 0
+  },
+  "checks": {
+    "total_rows_3000": true,
+    "dev_rows_2400": true,
+    "test_rows_600": true,
+    "record_ids_unique": true,
+    "no_id_overlap": true,
+    "all_classes_in_dev": true,
+    "all_classes_in_test": true,
+    "no_missing_values": true,
+    "ips_in_allowed_ranges": true,
+    "no_template_overlap": true
+  },
+  "all_checks_passed": true,
+  "note_duplicates": "reported, not asserted; duplicates would indicate a generator issue"
+}

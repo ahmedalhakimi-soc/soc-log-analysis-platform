@@ -2,3 +2,18 @@
 
 - 2026-12-10: scope fixed to course requirement, project 28.
 - 2026-12-10: environment built from conda env smartlogin (Python 3.12.11).
+
+## Day 1 decisions (2026-12-10)
+
+- Seed: 28 for all random generation. Output must be identical on every run.
+- Size: 3000 records total = 2400 development + 600 final test.
+- Classes (8): successful_login, routine_connection, failed_login, file_modification, password_guessing, port_scanning, sql_injection_attempt, path_traversal_attempt.
+- Template pools: test-set message templates are reserved BEFORE any development record is generated. Development and test pools must have zero shared templates.
+- IP addresses: RFC 5737 documentation ranges (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) or RFC 1918 private ranges only.
+- Leakage rule: record_id, source_ip, dest_ip, user, event_class, severity are never used as features for classification or clustering.
+- Test set is evaluated ONCE, on Day 6, after all settings are frozen.
+- Near-miss normal records (routine activity resembling suspicious activity) are included on purpose, to test the review stage.
+- Feature text is event_text_masked (IPs -> <IP>, users -> <USER>, destinations -> <DEST>, numbers -> <NUM>). Raw event_text is kept for review only.
+- Excluded from features: record_id, source_ip, dest_ip, user, event_class, severity, scenario.
+- Template pools are small (2 per class). Generalization to unseen phrasing is the evaluated property; limitation to be stated in the report.
+- Correction: entries dated 2026-12-10 above were written on 2026-12-15. Dates kept as written for traceability.
