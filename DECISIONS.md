@@ -19,3 +19,17 @@
 - Correction: entries dated 2026-12-10 above were written on 2026-12-15. Dates kept as written for traceability.
 ## Day 2 decisions (2026-12-15)
 - Feature set: event_text_masked (text), proto_TCP/proto_UDP (one-hot), repetition_count, failed_login_count, hour.
+
+## Day 3 decisions (2026-12-15)
+
+- Development split: 80% training, 20% validation.
+- Stratified split with random_state=28.
+- TF-IDF fitted on training records only.
+- Random Forest with 200 trees and balanced class weights.
+- Model evaluation uses development validation only.
+- Primary metric: unweighted macro F1.
+- Final test dataset remains reserved until Day 6.
+- Uniform IP masking and stronger leakage checks.
+- Synthetic operational features may contain class-related biases.
+- Limited template diversity may inflate validation performance.
+- Generator uses a fixed seed and reserves test records first.
