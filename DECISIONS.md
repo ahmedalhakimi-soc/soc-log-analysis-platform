@@ -54,3 +54,4 @@
 - FROZEN at commit 5bdf68c (day 5). No setting may change after this line before the day 6 evaluation.
 - Development split is random stratified 80/20 (seed 28). Validation scores are not evidence of generalization; the test set is.
 - Manual cluster review (day 4): samples read by the student via PowerShell; verdicts and reasons were drafted with AI assistance and approved by the student. Not an independent review.
+- Day 6 test result (run once): classifier macro F1 0.7485, accuracy 0.7883; keyword baseline macro F1 0.1142. Gap from validation (1.0) reported as a generalization limitation. No change made after the test run.
