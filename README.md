@@ -54,14 +54,15 @@ python -m venv .venv
 ## 5. إعادة الإنتاج (في نسخة منفصلة فقط)
 
 **لا تشغّل هذه الأوامر داخل النسخة المجمّدة.** انسخ المشروع إلى مجلد جديد (دون `.venv` و`models` و`data/generated` و`reports`)، ثم أنشئ `.venv` فيه، وشغّل بالترتيب:
-
-```powershell
 .\.venv\Scripts\python.exe src\generate_logs.py
 .\.venv\Scripts\python.exe scripts\quality_check.py
-.\.venv\Scripts\python.exe src\classify.py
-.\.venv\Scripts\python.exe src\evaluate.py
-.\.venv\Scripts\python.exe scripts\build_dashboard_data.py
 .\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m src.classify
+Remove-Item reports\test_evaluation.json   # في النسخة المنفصلة فقط
+.\.venv\Scripts\python.exe src\evaluate.py
+.\.venv\Scripts\python.exe -m src.cluster
+.\.venv\Scripts\python.exe scripts\build_dashboard_data.py
+.\.venv\Scripts\python.exe app.py
 ```
 
 - `evaluate.py` يُقبل مرة واحدة لكل نسخة، ويرفض التشغيل إن وُجد `reports/test_evaluation.json`.
