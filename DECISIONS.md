@@ -33,3 +33,19 @@
 - Synthetic operational features may contain class-related biases.
 - Limited template diversity may inflate validation performance.
 - Generator uses a fixed seed and reserves test records first.
+
+## Day 4 decisions (2026-12-15)
+
+- K-Means trained on 2400 development records only.
+- Candidate K values: 2 through 8.
+- Selected K: 4.
+- Silhouette score: 0.48885837946603866.
+- Random state: 28.
+- TF-IDF and TruncatedSVD with 8 components.
+- StandardScaler for operational features.
+- Manual review: 5 samples per cluster.
+- Clusters 0 and 1: Not useful.
+- Clusters 2 and 3: Useful.
+- Existing feature extraction remains unchanged.
+- Additional leakage tests remain pending.
+- Final test remains reserved until Day 6.
