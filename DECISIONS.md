@@ -17,3 +17,5 @@
 - Excluded from features: record_id, source_ip, dest_ip, user, event_class, severity, scenario.
 - Template pools are small (2 per class). Generalization to unseen phrasing is the evaluated property; limitation to be stated in the report.
 - Correction: entries dated 2026-12-10 above were written on 2026-12-15. Dates kept as written for traceability.
+## Day 2 decisions (2026-12-15)
+- Feature set: event_text_masked (text), proto_TCP/proto_UDP (one-hot), repetition_count, failed_login_count, hour.
