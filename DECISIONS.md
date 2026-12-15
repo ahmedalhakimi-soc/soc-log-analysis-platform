@@ -49,3 +49,6 @@
 - Existing feature extraction remains unchanged.
 - Additional leakage tests remain pending.
 - Final test remains reserved until Day 6.
+- Baseline keywords were derived from development templates. Expected to generalize poorly to test templates; this is a measured limitation, not a tuning target.
+- Correction: the leakage-tests-pending note above is outdated; tests/test_leakage.py exists and passes (5 tests).
+- FROZEN at commit 5bdf68c (day 5). No setting may change after this line before the day 6 evaluation.
