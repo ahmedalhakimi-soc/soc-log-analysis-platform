@@ -1,0 +1,99 @@
+{
+  "model": "keyword_baseline",
+  "evaluation_set": "development_validation",
+  "validation_records": 480,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "labels": [
+    "failed_login",
+    "file_modification",
+    "password_guessing",
+    "path_traversal_attempt",
+    "port_scanning",
+    "routine_connection",
+    "sql_injection_attempt",
+    "successful_login"
+  ],
+  "confusion_matrix": [
+    [
+      70,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      80,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      30,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      30,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      30,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      120,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      30,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      90
+    ]
+  ]
+}
