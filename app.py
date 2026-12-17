@@ -1,7 +1,11 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 from src.dashboard_data import (
+    PRIORITY_LABELS,
+    class_counts,
     cluster_summary,
+    confusion_view,
+    filter_by_priority,
     load_dashboard_rows,
     load_test_evaluation,
     priority_counts,
@@ -14,12 +18,20 @@ app = Flask(__name__)
 @app.route("/")
 def index():
     df = load_dashboard_rows()
+    test = load_test_evaluation()
+    selected = request.args.get("priority", "")
+    if selected not in PRIORITY_LABELS:
+        selected = ""
     return render_template(
         "index.html",
-        test=load_test_evaluation(),
+        test=test,
+        confusion=confusion_view(test),
         counts=priority_counts(df),
+        classes=class_counts(df),
         clusters=cluster_summary(df),
-        rows=top_alerts(df),
+        rows=top_alerts(filter_by_priority(df, selected)),
+        selected=selected,
+        priority_labels=PRIORITY_LABELS,
     )
 
 

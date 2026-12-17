@@ -20,11 +20,54 @@
 
 <section class="card">
   <div class="card-head">
+    <h2>مصفوفة الالتباس على الاختبار المستقل (600 سجل)</h2>
+    <span class="badge frozen">مجمّدة، تُعرض كما هي</span>
+  </div>
+  <p class="caption">الصفوف هي الفئة الحقيقية، والأعمدة هي الفئة المتوقعة. لون الخلية بحسب نسبتها من الصف.</p>
+  <div class="table-wrap">
+    <table class="confusion">
+      <thead>
+        <tr>
+          <th>الحقيقية \ المتوقعة</th>
+          {% for l in confusion.labels %}<th class="cm-col">{{ l }}</th>{% endfor %}
+          <th>الاسترجاع</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in confusion.rows %}
+        <tr>
+          <th class="cm-row">{{ row.label }}</th>
+          {% for c in row.cells %}
+          <td class="cm-cell {{ 'cm-diag' if c.diag else ('cm-off' if c.n else 'cm-zero') }}" style="--share: {{ c.share }}">{{ c.n }}</td>
+          {% endfor %}
+          <td class="cm-recall">{{ (row.recall * 100)|round(1) }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">أكبر الأخطاء:
+    {% for c in confusion.top_confusions %}{{ c.n }} من {{ c.actual }} صُنّفت {{ c.predicted }}{% if not loop.last %}، {% endif %}{% endfor %}.
+  </p>
+</section>
+
+<section class="card">
+  <div class="card-head">
     <h2>توزيع الأولويات</h2>
     <span class="badge dev">تطوير، للعرض، داخل العينة</span>
   </div>
   <ul class="metric-list">
-    {% for p, n in counts.items() %}<li>{{ p }}: {{ n }}</li>{% endfor %}
+    {% for p, n in counts.items() %}<li class="p-{{ p }}">{{ priority_labels.get(p, p) }}: {{ n }}</li>{% endfor %}
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>توزيع الفئات المتوقعة</h2>
+    <span class="badge dev">تطوير، للعرض، داخل العينة</span>
+  </div>
+  <ul class="metric-list">
+    {% for c in classes %}<li>{{ c.label }}: {{ c.count }}</li>{% endfor %}
   </ul>
 </section>
 
@@ -41,9 +84,15 @@
 
 <section class="card">
   <div class="card-head">
-    <h2>أعلى 50 تنبيهاً</h2>
+    <h2>أعلى 50 تنبيهاً{% if selected %} ({{ priority_labels[selected] }}){% endif %}</h2>
     <span class="badge dev">تطوير، للعرض، داخل العينة</span>
   </div>
+  <nav class="filters" aria-label="تصفية حسب الأولوية">
+    <a href="{{ url_for('index') }}" class="{{ 'active' if not selected }}">الكل</a>
+    {% for p, label in priority_labels.items() %}
+    <a href="{{ url_for('index', priority=p) }}" class="p-{{ p }} {{ 'active' if selected == p }}">{{ label }}</a>
+    {% endfor %}
+  </nav>
   <p class="note">الجدول يعرض سجلات التطوير للعرض فقط، وهي داخل العينة ولا تمثل نتيجة تقييم.</p>
   <div class="table-wrap">
     <table>
@@ -53,12 +102,14 @@
       <tbody>
         {% for r in rows %}
         <tr>
-          <td>{{ r.record_id }}</td>
+          <td class="nowrap">{{ r.record_id }}</td>
           <td>{{ r.predicted_class }}</td>
           <td>{{ r.cluster }} ({{ r.verdict_label }})</td>
-          <td class="p-{{ r.priority }}">{{ r.priority }}</td>
+          <td class="p-{{ r.priority }}">{{ priority_labels.get(r.priority, r.priority) }}</td>
           <td>{{ r.reason }}</td>
         </tr>
+        {% else %}
+        <tr><td colspan="5">لا توجد تنبيهات بهذه الأولوية.</td></tr>
         {% endfor %}
       </tbody>
     </table>

@@ -31,6 +31,30 @@ def test_index_shows_clusters_with_review_verdict(client):
     assert "غير مفيدة" in html and "مفيدة" in html
 
 
+def test_index_shows_frozen_confusion_matrix(client):
+    html = client.get("/").get_data(as_text=True)
+    assert "مصفوفة الالتباس" in html
+    assert 'class="confusion"' in html
+    assert "59 من successful_login صُنّفت failed_login" in html
+
+
+def test_priority_filter_shows_only_selected_level(client):
+    html = client.get("/?priority=low").get_data(as_text=True)
+    assert "أعلى 50 تنبيهاً (منخفضة)" in html
+    tbody = html.split("<tbody>")[-1]
+    assert 'class="p-low">منخفضة<' in tbody
+    assert 'class="p-high">' not in tbody
+    assert 'class="p-medium">' not in tbody
+
+
+def test_unknown_priority_filter_falls_back_to_all(client):
+    response = client.get("/?priority=<script>")
+    html = response.get_data(as_text=True)
+    assert response.status_code == 200
+    assert "<script>" not in html
+    assert 'class="p-high">مرتفعة<' in html.split("<tbody>")[-1]
+
+
 def test_index_escapes_log_content(client, monkeypatch):
     import pandas as pd
 

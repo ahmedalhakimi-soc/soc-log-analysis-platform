@@ -67,3 +67,42 @@ def test_dashboard_never_contains_test_records():
     test_ids = set(pd.read_csv(_DATA / "test_logs.csv")["record_id"])
     assert not set(df["record_id"]) & test_ids
     assert (df["source"] == "development_display_only").all()
+
+
+# --- Phase 3: confusion matrix view, class counts, priority filter ---------
+
+from src.dashboard_data import (  # noqa: E402
+    class_counts,
+    confusion_view,
+    filter_by_priority,
+)
+
+
+def test_confusion_view_uses_frozen_matrix_unchanged():
+    test = load_test_evaluation()
+    view = confusion_view(test)
+    matrix = [[c["n"] for c in row["cells"]] for row in view["rows"]]
+    assert matrix == test["classifier"]["confusion_matrix"]
+    assert sum(r["total"] for r in view["rows"]) == test["test_records"] == 600
+
+
+def test_confusion_view_recall_and_top_errors():
+    view = confusion_view(load_test_evaluation())
+    recall = {r["label"]: r["recall"] for r in view["rows"]}
+    assert recall["failed_login"] == 1.0
+    assert recall["successful_login"] == round(51 / 110, 3)
+    top = view["top_confusions"][0]
+    assert (top["actual"], top["predicted"], top["n"]) == ("successful_login", "failed_login", 59)
+
+
+def test_class_counts_cover_all_rows():
+    df = load_dashboard_rows()
+    assert sum(c["count"] for c in class_counts(df)) == len(df) == 2400
+
+
+def test_filter_by_priority():
+    df = load_dashboard_rows()
+    assert len(filter_by_priority(df, "low")) == 404
+    assert (filter_by_priority(df, "low")["priority"] == "low").all()
+    assert len(filter_by_priority(df, "nonsense")) == len(df)
+    assert len(filter_by_priority(df, "")) == len(df)
