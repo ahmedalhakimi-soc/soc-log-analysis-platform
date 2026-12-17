@@ -4,6 +4,7 @@ Display only. Not an evaluation. The test set is not used here.
 Predicted class comes from the frozen classifier; priority comes from src/priority.py.
 Cluster comes from the frozen K-Means pipeline (models/cluster.joblib, predict only,
 no refit); its verdict comes from the manual review in reports/cluster_review.md.
+Only the MASKED event text is written (no raw IPs or user names), for the detail page.
 """
 import re
 import sys
@@ -65,6 +66,12 @@ def main():
             "cluster_verdict": verdicts[cluster],
             "priority": priority,
             "reason": reason,
+            "event_text_masked": features.at[r.name, "event_text_masked"],
+            "service": r["service"],
+            "protocol": r["protocol"],
+            "repetition_count": int(r["repetition_count"]),
+            "failed_login_count": int(r["failed_login_count"]),
+            "hour": int(features.at[r.name, "hour"]),
             "source": "development_display_only",
         })
 

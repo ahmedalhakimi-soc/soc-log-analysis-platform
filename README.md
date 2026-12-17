@@ -49,7 +49,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-المتوقع: `40 passed`.
+المتوقع: `48 passed`.
 
 ## 5. إعادة الإنتاج (في نسخة منفصلة فقط)
 
@@ -62,6 +62,7 @@ Remove-Item reports\test_evaluation.json   # في النسخة المنفصلة 
 .\.venv\Scripts\python.exe src\evaluate.py
 .\.venv\Scripts\python.exe -m src.cluster
 .\.venv\Scripts\python.exe scripts\build_dashboard_data.py
+.\.venv\Scripts\python.exe scripts\build_feature_importance.py
 .\.venv\Scripts\python.exe app.py
 ```
 
@@ -81,6 +82,8 @@ Remove-Item reports\test_evaluation.json   # في النسخة المنفصلة 
 - رقم المجموعة يأتي من `models/cluster.joblib` المجمّد عبر `predict` فقط، دون إعادة تدريب.
 - تعرض مصفوفة الالتباس المجمّدة للاختبار المستقل كما هي في `reports/test_evaluation.json`، مع الاسترجاع لكل فئة وأكبر ثلاثة أخطاء.
 - تصفية التنبيهات حسب الأولوية عبر الرابط `?priority=high` أو `medium` أو `low`. أي قيمة أخرى تُتجاهل وتُعرض كل التنبيهات.
+- تعرض أهم 15 ميزة اعتمد عليها Random Forest، من `reports/feature_importance.csv` الذي ينتجه `scripts/build_feature_importance.py` بقراءة النموذج المجمّد فقط.
+- لكل تنبيه صفحة تفاصيل على `/alerts/<المعرف>`: الأولوية وسببها، والفئة، والمجموعة، والسجل بعد الإخفاء فقط، والميزات التشغيلية، والكلمات المهمة للنموذج التي ظهرت فيه.
 
 أوقفها بـ `Ctrl+C`.
 

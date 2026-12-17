@@ -55,6 +55,28 @@ def test_unknown_priority_filter_falls_back_to_all(client):
     assert 'class="p-high">مرتفعة<' in html.split("<tbody>")[-1]
 
 
+def test_index_shows_feature_importance_and_links(client):
+    html = client.get("/").get_data(as_text=True)
+    assert "أهم 15 ميزة اعتمد عليها Random Forest" in html
+    assert "&lt;DEST&gt;" in html
+    assert 'href="/alerts/DEV-' in html
+
+
+def test_alert_detail_page(client):
+    response = client.get("/alerts/DEV-0001")
+    html = response.get_data(as_text=True)
+    assert response.status_code == 200
+    assert "التنبيه DEV-0001" in html
+    assert "invalid credentials for &lt;USER&gt; on vpn" in html
+    assert "198.51.100.251" not in html and "user14" not in html
+
+
+def test_alert_detail_unknown_id_is_404(client):
+    response = client.get("/alerts/DEV-9999")
+    assert response.status_code == 404
+    assert 'data-page="404"' in response.get_data(as_text=True)
+
+
 def test_index_escapes_log_content(client, monkeypatch):
     import pandas as pd
 

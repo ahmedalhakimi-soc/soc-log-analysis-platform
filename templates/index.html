@@ -53,6 +53,30 @@
 
 <section class="card">
   <div class="card-head">
+    <h2>أهم 15 ميزة اعتمد عليها Random Forest</h2>
+    <span class="badge frozen">من النموذج المجمّد</span>
+  </div>
+  <p class="caption">الأهمية من feature_importances_ (متوسط انخفاض عدم النقاء عبر 200 شجرة). وهي عامة للنموذج كله، وليست تفسيرًا لسجل بعينه.</p>
+  <div class="table-wrap">
+    <table class="importance">
+      <thead><tr><th>#</th><th>الميزة</th><th>النوع</th><th>الأهمية</th></tr></thead>
+      <tbody>
+        {% for f in features %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          {% if f.kind == 'text' %}<td dir="ltr" class="feature-name{{ ' is-mask' if f.is_mask }}">{{ f.label }}</td>{% else %}<td>{{ f.label }}</td>{% endif %}
+          <td>{{ 'رمز إخفاء' if f.is_mask else ('نص' if f.kind == 'text' else 'تشغيلية') }}</td>
+          <td><span class="bar" style="--w: {{ (f.share * 100 / features[0].share)|round(1) }}"></span> {{ (f.share * 100)|round(1) }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">الملاحظة الأهم: كثير من الميزات العليا رموز إخفاء مثل &lt;DEST&gt; و&lt;USER&gt; و&lt;IP&gt;، أي أن النموذج يعتمد على شكل الرسالة أكثر من كلماتها. هذا يتسق مع ضعف التعميم على صياغات الاختبار الجديدة.</p>
+</section>
+
+<section class="card">
+  <div class="card-head">
     <h2>توزيع الأولويات</h2>
     <span class="badge dev">تطوير، للعرض، داخل العينة</span>
   </div>
@@ -102,7 +126,7 @@
       <tbody>
         {% for r in rows %}
         <tr>
-          <td class="nowrap">{{ r.record_id }}</td>
+          <td class="nowrap"><a href="{{ url_for('alert_detail', record_id=r.record_id) }}">{{ r.record_id }}</a></td>
           <td>{{ r.predicted_class }}</td>
           <td>{{ r.cluster }} ({{ r.verdict_label }})</td>
           <td class="p-{{ r.priority }}">{{ priority_labels.get(r.priority, r.priority) }}</td>

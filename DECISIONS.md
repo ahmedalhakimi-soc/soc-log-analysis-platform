@@ -65,3 +65,10 @@
 - cluster_verdict (useful / not_useful) is read from reports/cluster_review.md.
 - Existing dashboard columns are unchanged (same predicted_class, priority, reason for every row). Frozen models and test_evaluation.json untouched.
 - .gitattributes added (text=auto, *.joblib binary) so CRLF-only changes stop showing as modifications.
+
+## 2026-12-17: feature importance and alert detail page
+
+- scripts/build_feature_importance.py reads the frozen classifier.joblib and writes reports/feature_importance.csv (263 features). No training, no prediction, test set not used.
+- Finding: the top features are masking tokens (<DEST> 5.9%, <USER> 4.1%, <IP> 4.0%) plus failed_login_count (4.6%). Read as a post-freeze observation, not a cause.
+- dashboard_rows.csv gains masked text and operational fields for the detail page /alerts/<record_id>. Raw IPs and user names are never written; a test checks this.
+- Per-alert 'important words' = globally important text features present in the record. Labelled as a reading aid, not attribution.

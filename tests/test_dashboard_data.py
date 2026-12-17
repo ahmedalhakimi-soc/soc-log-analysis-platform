@@ -106,3 +106,59 @@ def test_filter_by_priority():
     assert (filter_by_priority(df, "low")["priority"] == "low").all()
     assert len(filter_by_priority(df, "nonsense")) == len(df)
     assert len(filter_by_priority(df, "")) == len(df)
+
+
+# --- Feature importance and alert detail -----------------------------------
+
+import joblib  # noqa: E402
+
+from src.dashboard_data import (  # noqa: E402
+    display_feature,
+    get_alert,
+    load_feature_importance,
+    record_terms,
+    text_terms,
+    top_features,
+)
+
+_MODEL = Path(__file__).resolve().parents[1] / "models" / "classifier.joblib"
+
+
+def test_feature_importance_matches_frozen_model():
+    model = joblib.load(_MODEL)
+    rf = model.named_steps["classifier"]
+    imp = load_feature_importance()
+    assert len(imp) == len(rf.feature_importances_)
+    assert abs(imp["importance"].sum() - rf.feature_importances_.sum()) < 1e-9
+    assert sorted(imp["importance"], reverse=True) == list(imp["importance"])
+
+
+def test_text_terms_match_the_frozen_vectorizer():
+    model = joblib.load(_MODEL)
+    analyzer = model.named_steps["preprocessor"].named_transformers_["text"].build_analyzer()
+    for text in load_dashboard_rows()["event_text_masked"].head(200):
+        assert text_terms(text) == set(analyzer(text))
+
+
+def test_display_feature_names():
+    assert display_feature("from ip", "text") == "from <IP>"
+    assert display_feature("failed_login_count", "operational") == "عدد إخفاقات الدخول"
+    top = top_features(load_feature_importance(), limit=15)
+    assert len(top) == 15 and abs(sum(f["share"] for f in top)) <= 1.0
+
+
+def test_record_terms_come_from_the_record_text():
+    imp = load_feature_importance()
+    terms = record_terms("invalid credentials for <USER> on vpn", imp)
+    assert terms and all(t in {"for", "<USER>", "for <USER>", "on", "invalid", "credentials",
+                               "invalid credentials", "credentials for", "<USER> on", "on vpn", "vpn"}
+                         for t in terms)
+
+
+def test_alert_rows_hold_masked_text_only():
+    df = load_dashboard_rows()
+    text = df["event_text_masked"]
+    assert not text.str.contains(r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b").any()
+    assert not text.str.contains(r"\buser\d{2}\b").any()
+    assert get_alert(df, "DEV-0001")["event_text_masked"] == "invalid credentials for <USER> on vpn"
+    assert get_alert(df, "NOPE") is None

@@ -4,6 +4,7 @@ Every value shown in the UI comes from a file in reports/.
 Nothing here trains, evaluates, or recomputes scientific results.
 """
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -14,6 +15,18 @@ REPORTS = ROOT / "reports"
 ROWS_PATH = REPORTS / "dashboard_rows.csv"
 TEST_PATH = REPORTS / "test_evaluation.json"
 DEV_PATH = REPORTS / "dev_metrics.json"
+IMPORTANCE_PATH = REPORTS / "feature_importance.csv"
+
+# TF-IDF lowercases and drops "<>", so the masking tokens appear as plain words.
+MASK_TOKENS = {"ip": "<IP>", "user": "<USER>", "dest": "<DEST>", "num": "<NUM>"}
+OPERATIONAL_LABELS = {
+    "failed_login_count": "عدد إخفاقات الدخول",
+    "repetition_count": "عدد التكرار",
+    "hour": "الساعة",
+    "proto_TCP": "البروتوكول TCP",
+    "proto_UDP": "البروتوكول UDP",
+}
+_TOKEN_RE = re.compile(r"(?u)\b\w\w+\b")  # scikit-learn's default token_pattern
 
 PRIORITY_ORDER = {"high": 0, "medium": 1, "low": 2}
 
@@ -32,6 +45,56 @@ def load_dev_metrics():
 
 def load_dashboard_rows():
     return pd.read_csv(ROWS_PATH)
+
+
+def load_feature_importance():
+    return pd.read_csv(IMPORTANCE_PATH)
+
+
+def display_feature(name, kind):
+    """Readable name: operational features in Arabic, mask tokens shown as <IP> etc."""
+    if kind == "operational":
+        return OPERATIONAL_LABELS.get(name, name)
+    return " ".join(MASK_TOKENS.get(w, w) for w in name.split())
+
+
+def top_features(imp, limit=15):
+    total = imp["importance"].sum()
+    rows = []
+    for r in imp.head(limit).itertuples(index=False):
+        rows.append({
+            "feature": r.feature,
+            "label": display_feature(r.feature, r.kind),
+            "kind": r.kind,
+            "is_mask": r.kind == "text" and all(w in MASK_TOKENS for w in r.feature.split()),
+            "importance": float(r.importance),
+            "share": float(r.importance / total) if total else 0.0,
+        })
+    return rows
+
+
+def text_terms(text):
+    """Unigrams and bigrams as the frozen TfidfVectorizer(ngram_range=(1, 2)) sees them."""
+    words = _TOKEN_RE.findall(str(text).lower())
+    return set(words) | {f"{a} {b}" for a, b in zip(words, words[1:])}
+
+
+def record_terms(text, imp, limit=5):
+    """The most globally important text features that occur in this record's text.
+    This is a reading aid, not a per-record attribution."""
+    present = text_terms(text)
+    hits = imp[(imp["kind"] == "text") & imp["feature"].isin(present)].head(limit)
+    return [display_feature(f, "text") for f in hits["feature"]]
+
+
+def get_alert(df, record_id):
+    """One dashboard row as a dict, or None when the id is unknown."""
+    match = df[df["record_id"] == record_id]
+    if match.empty:
+        return None
+    row = match.iloc[0].to_dict()
+    row["verdict_label"] = VERDICT_LABELS.get(row.get("cluster_verdict"), "")
+    return row
 
 
 def priority_counts(df):
