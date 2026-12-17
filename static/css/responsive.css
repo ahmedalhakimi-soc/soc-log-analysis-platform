@@ -49,3 +49,94 @@ table {
     font-size: 44px;
   }
 }
+
+/* Phase 5 dashboard: collapsible sidebar and stacked grids on small screens. */
+@media (max-width: 1100px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .js .sidebar nav {
+    display: none;
+    flex-direction: column;
+    margin-top: 10px;
+  }
+
+  .js .sidebar.open nav {
+    display: flex;
+  }
+
+  .sidebar-foot {
+    display: none;
+  }
+
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi-value {
+    font-size: 22px;
+  }
+
+  .bar-row {
+    grid-template-columns: minmax(90px, 40%) 1fr auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Alerts table becomes stacked cards on phones. */
+@media (max-width: 700px) {
+  .search label,
+  .search select,
+  .search input {
+    width: 100%;
+  }
+
+  .alerts-table thead {
+    display: none;
+  }
+
+  .alerts-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .alerts-table tbody td {
+    border: none;
+    padding: 0;
+  }
+
+  .alerts-table tbody td:nth-child(5) {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .alerts-table tbody td:nth-child(even) {
+    text-align: left;
+  }
+
+  .alerts-table tbody tr.empty-row {
+    display: block;
+  }
+}

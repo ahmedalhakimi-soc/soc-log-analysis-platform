@@ -233,3 +233,61 @@ tr:last-child td {
   font-family: Consolas, "Courier New", monospace;
 }
 
+/* Alerts explorer: search form and pager. */
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: flex-end;
+}
+
+.search label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.search input,
+.search select,
+.search button {
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  min-width: 160px;
+}
+
+.search button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.search-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.log-cell {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  text-align: left;
+}
+
+.pager {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+  color: var(--text-muted);
+}
+

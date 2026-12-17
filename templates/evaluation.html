@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "_macros.html" import kpi, term, cls %}
+{% set page_key = 'evaluation' %}
+{% block title %}تقييم النموذج{% endblock %}
+{% block header %}
+<h1>تقييم النموذج</h1>
+<p>{{ term('الغابة العشوائية', 'Random Forest') }} على {{ term('الاختبار المستقل', 'Independent Test') }} ({{ test.test_records }} سجل). قُيّم مرة واحدة بعد تجميد الإعدادات.</p>
+{% endblock %}
+{% block content %}
+
+<section class="kpis" aria-label="مقاييس التقييم">
+  {{ kpi('الدقة على الاختبار', '%.4f'|format(test.classifier.accuracy), 'مجمّدة، تُعرض كما هي', 'frozen', en='Accuracy') }}
+  {{ kpi('F1 الكلي المتوازن على الاختبار', '%.4f'|format(test.classifier.macro_f1), 'مجمّدة، تُعرض كما هي', 'frozen', en='Macro F1') }}
+  {{ kpi('خط الأساس بالكلمات المفتاحية', '%.4f'|format(test.keyword_baseline.macro_f1), 'مقياس F1 الكلي على الاختبار نفسه', en='Macro F1') }}
+  {{ kpi('F1 الكلي على مجموعة التحقق', '%.4f'|format(dev.macro_f1), dev.validation_records ~ ' سجل من بيانات التطوير', en='Validation Set') }}
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>مصفوفة الالتباس على {{ term('الاختبار المستقل', 'Independent Test') }}</h2>
+    <span class="badge frozen">مجمّدة، تُعرض كما هي</span>
+  </div>
+  <div class="cm-toolbar">
+    <div class="segmented" role="group" aria-label="طريقة العرض">
+      <button type="button" class="active" data-cm-mode="n" aria-pressed="true">الأعداد</button>
+      <button type="button" data-cm-mode="pct" aria-pressed="false">النسبة من الصف</button>
+    </div>
+    <p class="cm-readout" id="cm-readout" aria-live="polite">مرّر المؤشر على خلية لقراءتها.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="confusion" id="confusion">
+      <thead>
+        <tr>
+          <th class="cm-corner">الحقيقية ↓ \ المتوقعة ←</th>
+          {% for l in confusion.labels %}<th class="cm-col" data-col="{{ loop.index0 }}" title="{{ l }}">{{ l|ar_class }}<bdi class="code" dir="ltr">({{ l }})</bdi></th>{% endfor %}
+          <th>الاسترجاع <bdi dir="ltr">(Recall)</bdi></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in confusion.rows %}{% set i = loop.index0 %}
+        <tr>
+          <th class="cm-row">{{ cls(row.label) }}</th>
+          {% for c in row.cells %}{% set pred = confusion.labels[loop.index0] %}
+          <td class="cm-cell {{ 'cm-diag' if c.diag else ('cm-off' if c.n else 'cm-zero') }}" style="--share: {{ c.share }}"
+              tabindex="0" data-row="{{ i }}" data-col="{{ loop.index0 }}" data-n="{{ c.n }}" data-pct="{{ (c.share * 100)|round(1) }}%"
+              data-actual="{{ row.label|ar_class }} ({{ row.label }})" data-predicted="{{ pred|ar_class }} ({{ pred }})" data-total="{{ row.total }}">{{ c.n }}</td>
+          {% endfor %}
+          <td class="cm-recall">{{ (row.recall * 100)|round(1) }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">الصفوف هي الفئة الحقيقية، والأعمدة هي الفئة المتوقعة. الخلايا الزرقاء على القطر صحيحة، والخلايا الحمراء أخطاء، وشدة اللون بحسب نسبتها من الصف.</p>
+  <p class="caption">أكبر الأخطاء:</p>
+  <ul class="metric-list caption">
+    {% for c in confusion.top_confusions %}
+    <li>{{ c.n }} سجلًا من {{ cls(c.actual) }} صُنّفت {{ cls(c.predicted) }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>المقاييس لكل فئة</h2>
+    <span class="badge frozen">محسوبة من المصفوفة المجمّدة</span>
+  </div>
+  <div class="table-wrap">
+    <table class="per-class">
+      <thead><tr><th>الفئة</th><th>عدد السجلات</th><th>الدقة الموجبة <bdi dir="ltr">(Precision)</bdi></th><th>الاسترجاع <bdi dir="ltr">(Recall)</bdi></th><th>مقياس <bdi dir="ltr">F1</bdi></th></tr></thead>
+      <tbody>
+        {% for m in per_class %}
+        <tr>
+          <td>{{ cls(m.label) }}</td>
+          <td>{{ m.support }}</td>
+          <td>{{ '%.3f'|format(m.precision) }}</td>
+          <td>{{ '%.3f'|format(m.recall) }}</td>
+          <td><span class="meter" style="--v: {{ m.f1 }}"></span> {{ '%.3f'|format(m.f1) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">متوسط عمود F1 للفئات الثماني يساوي {{ term('مقياس F1 الكلي المتوازن', 'Macro F1') }} المجمّد ({{ '%.4f'|format(test.classifier.macro_f1) }}).</p>
+</section>
+
+<section class="card">
+  <h2>كيف نقرأ النتيجة</h2>
+  <ul class="metric-list">
+    <li>{{ term('مجموعة التحقق', 'Validation Set') }} من بيانات التطوير = {{ '%.1f'|format(dev.macro_f1) }}، و{{ term('الاختبار المستقل', 'Independent Test') }} = {{ '%.4f'|format(test.classifier.macro_f1) }}. الفجوة تعني أن النموذج يتعرف على القوالب التي رآها أكثر مما يعمم على صياغات جديدة.</li>
+    <li>قوالب الاختبار مختلفة كليًا عن قوالب التطوير (0 قالب مشترك)، لذلك هذا اختبار تعميم صارم وليس تكرارًا للبيانات.</li>
+    <li>النموذج أفضل بوضوح من خط الأساس بالكلمات المفتاحية ({{ '%.4f'|format(test.keyword_baseline.macro_f1) }}) على الاختبار نفسه.</li>
+    <li>هذه النتائج قُيّمت مرة واحدة. أي تعديل على النموذج بعدها يجب أن يُذكر كقيد، ولا يُعاد ضبطه على الاختبار.</li>
+  </ul>
+</section>
+
+{% endblock %}

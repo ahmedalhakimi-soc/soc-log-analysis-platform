@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chart, term, mask_legend %}
+{% set page_key = 'clusters' %}
+{% block title %}التجميع بخوارزمية المتوسطات K{% endblock %}
+{% block header %}
+<h1>{{ term('التجميع بخوارزمية المتوسطات K', 'K-Means') }}</h1>
+<p>تجميع غير موجّه لـ{{ term('بيانات التطوير', 'Development Data') }} ({{ metrics.records }} سجل) بعد {{ term('ترميز أهمية الكلمات', 'TF-IDF') }} و{{ term('اختزال الأبعاد', 'TruncatedSVD') }}، مع مراجعة يدوية للمجموعات.</p>
+{% endblock %}
+{% block content %}
+
+<div class="grid-2">
+  <section class="card">
+    <div class="card-head">
+      <h2>اختيار <bdi dir="ltr">K</bdi> بـ{{ term('معامل التماسك والانفصال', 'Silhouette') }}</h2>
+      <span class="badge frozen">مجمّدة، تُعرض كما هي</span>
+    </div>
+    {{ chart('chart-silhouette', 'columns', chart_silhouette, 'عدد المجموعات', 'معامل التماسك والانفصال (Silhouette)') }}
+    <p class="caption">اختير <bdi dir="ltr">K = {{ metrics.selected_k }}</bdi> لأنه أعلى قيمة لمعامل التماسك والانفصال بين <bdi dir="ltr">K = 2</bdi> و<bdi dir="ltr">K = 8</bdi>. القيمة الأعلى تعني مجموعات أكثر تماسكًا وانفصالًا عن غيرها.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>حجم كل مجموعة</h2>
+      <span class="badge dev">تطوير، للعرض، داخل العينة</span>
+    </div>
+    {{ chart('chart-clusters', 'bar', chart_clusters, 'المجموعة', 'عدد السجلات', href=url_for('alerts') ~ '?cluster={key}') }}
+    <p class="caption">اضغط على مجموعة لعرض سجلاتها.</p>
+  </section>
+</div>
+
+{{ mask_legend() }}
+
+<section class="cluster-cards" aria-label="المراجعة اليدوية">
+  {% for c in cards %}
+  <article class="card cluster-card verdict-{{ c.verdict }}">
+    <div class="card-head">
+      <h2>المجموعة {{ c.cluster }}</h2>
+      <span class="badge verdict {{ c.verdict }}">{{ c.verdict_label }}</span>
+    </div>
+    <p class="cluster-size"><strong>{{ c.count }}</strong> سجل</p>
+    <p class="caption">سبب الحكم في المراجعة اليدوية (بالإنجليزية كما سُجّل):</p>
+    <p class="caption" dir="ltr">{{ c.reason }}</p>
+    <h3>عينات المراجعة (بعد الإخفاء)</h3>
+    <ul class="samples" dir="ltr">
+      {% for s in c.samples %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+    <a class="btn-link" href="{{ url_for('alerts', cluster=c.cluster) }}">عرض سجلات المجموعة {{ c.cluster }}</a>
+  </article>
+  {% endfor %}
+</section>
+
+<p class="note">رقم المجموعة لا يمثل فئة. الحكم من مراجعة يدوية لخمس عينات لكل مجموعة (<bdi dir="ltr">reports/cluster_review.md</bdi>)، فهو مؤشر وليس قياسًا شاملًا.</p>
+
+{% endblock %}

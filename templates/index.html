@@ -1,143 +1,59 @@
 {% extends "base.html" %}
+{% from "_macros.html" import chart, kpi, term %}
+{% set page_key = 'overview' %}
 {% block title %}نظرة عامة{% endblock %}
 {% block header %}
 <h1>نظرة عامة</h1>
-<p>لوحة تنبيه سجلات النظام (AI SOC)</p>
+<p>ملخص مشروع تصنيف سجلات النظام وتحديد أولوية التنبيهات الأمنية.</p>
 {% endblock %}
 {% block content %}
 
-<section class="card">
-  <div class="card-head">
-    <h2>نتيجة الاختبار المستقل</h2>
-    <span class="badge frozen">مجمّدة، تُعرض كما هي</span>
-  </div>
-  <ul class="metric-list">
-    <li>مصنّف Random Forest: macro F1 = {{ test.classifier.macro_f1|round(4) }}، الدقة = {{ test.classifier.accuracy|round(4) }}</li>
-    <li>الخط الأساس بالكلمات المفتاحية: macro F1 = {{ test.keyword_baseline.macro_f1|round(4) }}</li>
-  </ul>
-  <p class="caption">الفجوة بين دقة التحقق (1.0) ودقة الاختبار تدل على محدودية التعميم على صياغات جديدة.</p>
+<section class="kpis" aria-label="ملخص">
+  {{ kpi('إجمالي السجلات', kpis.total, kpis.dev ~ ' سجل تطوير + ' ~ kpis.test ~ ' سجل اختبار') }}
+  {{ kpi('سجلات الاختبار المستقل', kpis.test, 'مجموعة منفصلة لم تُستخدم في التدريب، قُيّمت مرة واحدة', en='Independent Test') }}
+  {{ kpi('الدقة', '%.4f'|format(kpis.accuracy), 'على الاختبار المستقل، مجمّدة', 'frozen', en='Accuracy') }}
+  {{ kpi('مقياس F1 الكلي المتوازن', '%.4f'|format(kpis.macro_f1), 'خط الأساس: ' ~ '%.4f'|format(test.keyword_baseline.macro_f1), 'frozen', en='Macro F1') }}
+  {{ kpi('التنبيهات المرتفعة', kpis.high, '%.0f%%'|format(kpis.high * 100 / kpis.shown) ~ ' من ' ~ kpis.shown ~ ' سجل تطوير محلل', 'high') }}
 </section>
 
-<section class="card">
-  <div class="card-head">
-    <h2>مصفوفة الالتباس على الاختبار المستقل (600 سجل)</h2>
-    <span class="badge frozen">مجمّدة، تُعرض كما هي</span>
-  </div>
-  <p class="caption">الصفوف هي الفئة الحقيقية، والأعمدة هي الفئة المتوقعة. لون الخلية بحسب نسبتها من الصف.</p>
-  <div class="table-wrap">
-    <table class="confusion">
-      <thead>
-        <tr>
-          <th>الحقيقية \ المتوقعة</th>
-          {% for l in confusion.labels %}<th class="cm-col">{{ l }}</th>{% endfor %}
-          <th>الاسترجاع</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for row in confusion.rows %}
-        <tr>
-          <th class="cm-row">{{ row.label }}</th>
-          {% for c in row.cells %}
-          <td class="cm-cell {{ 'cm-diag' if c.diag else ('cm-off' if c.n else 'cm-zero') }}" style="--share: {{ c.share }}">{{ c.n }}</td>
-          {% endfor %}
-          <td class="cm-recall">{{ (row.recall * 100)|round(1) }}%</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  <p class="caption">أكبر الأخطاء:
-    {% for c in confusion.top_confusions %}{{ c.n }} من {{ c.actual }} صُنّفت {{ c.predicted }}{% if not loop.last %}، {% endif %}{% endfor %}.
-  </p>
-</section>
+<p class="note">بطاقتا {{ term('الدقة', 'Accuracy') }} و{{ term('مقياس F1 الكلي المتوازن', 'Macro F1') }} من {{ term('الاختبار المستقل', 'Independent Test') }}، مجمّدتان وتُعرضان كما هما. أما الرسوم وبطاقة التنبيهات المرتفعة فمن {{ term('بيانات التطوير', 'Development Data') }} ({{ kpis.shown }} سجل)، للعرض فقط وداخل العينة، وليست نتيجة تقييم. لذلك فإن «{{ kpis.test }} سجل اختبار» مجموعة مستقلة، و«{{ kpis.high }} تنبيه مرتفع» شيء آخر: ربع سجلات التطوير المحللة.</p>
 
-<section class="card">
-  <div class="card-head">
-    <h2>أهم 15 ميزة اعتمد عليها Random Forest</h2>
-    <span class="badge frozen">من النموذج المجمّد</span>
-  </div>
-  <p class="caption">الأهمية من feature_importances_ (متوسط انخفاض عدم النقاء عبر 200 شجرة). وهي عامة للنموذج كله، وليست تفسيرًا لسجل بعينه.</p>
-  <div class="table-wrap">
-    <table class="importance">
-      <thead><tr><th>#</th><th>الميزة</th><th>النوع</th><th>الأهمية</th></tr></thead>
-      <tbody>
-        {% for f in features %}
-        <tr>
-          <td>{{ loop.index }}</td>
-          {% if f.kind == 'text' %}<td dir="ltr" class="feature-name{{ ' is-mask' if f.is_mask }}">{{ f.label }}</td>{% else %}<td>{{ f.label }}</td>{% endif %}
-          <td>{{ 'رمز إخفاء' if f.is_mask else ('نص' if f.kind == 'text' else 'تشغيلية') }}</td>
-          <td><span class="bar" style="--w: {{ (f.share * 100 / features[0].share)|round(1) }}"></span> {{ (f.share * 100)|round(1) }}%</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  <p class="caption">الملاحظة الأهم: كثير من الميزات العليا رموز إخفاء مثل &lt;DEST&gt; و&lt;USER&gt; و&lt;IP&gt;، أي أن النموذج يعتمد على شكل الرسالة أكثر من كلماتها. هذا يتسق مع ضعف التعميم على صياغات الاختبار الجديدة.</p>
-</section>
+<div class="grid-2">
+  <section class="card">
+    <div class="card-head">
+      <h2>توزيع أولويات التنبيهات</h2>
+      <span class="badge dev">تطوير، للعرض، داخل العينة</span>
+    </div>
+    {{ chart('chart-priorities', 'donut', chart_priorities, 'الأولوية', 'عدد التنبيهات', href=url_for('alerts') ~ '?priority={key}') }}
+    <p class="caption">اضغط على أي جزء لفتح السجلات بهذه الأولوية.</p>
+  </section>
 
-<section class="card">
-  <div class="card-head">
-    <h2>توزيع الأولويات</h2>
-    <span class="badge dev">تطوير، للعرض، داخل العينة</span>
-  </div>
-  <ul class="metric-list">
-    {% for p, n in counts.items() %}<li class="p-{{ p }}">{{ priority_labels.get(p, p) }}: {{ n }}</li>{% endfor %}
-  </ul>
-</section>
+  <section class="card">
+    <div class="card-head">
+      <h2>توزيع الفئات المتوقعة</h2>
+      <span class="badge dev">تطوير، للعرض، داخل العينة</span>
+    </div>
+    {{ chart('chart-classes', 'bar', chart_classes, 'الفئة المتوقعة', 'عدد السجلات', href=url_for('alerts') ~ '?class={key}') }}
+    <p class="caption">تصنيف {{ term('الغابة العشوائية', 'Random Forest') }} لكل سجل تطوير. اضغط على فئة لعرض سجلاتها.</p>
+  </section>
 
-<section class="card">
-  <div class="card-head">
-    <h2>توزيع الفئات المتوقعة</h2>
-    <span class="badge dev">تطوير، للعرض، داخل العينة</span>
-  </div>
-  <ul class="metric-list">
-    {% for c in classes %}<li>{{ c.label }}: {{ c.count }}</li>{% endfor %}
-  </ul>
-</section>
+  <section class="card">
+    <div class="card-head">
+      <h2>مجموعات {{ term('التجميع بخوارزمية المتوسطات K', 'K-Means') }}</h2>
+      <span class="badge dev">تطوير، للعرض، داخل العينة</span>
+    </div>
+    {{ chart('chart-clusters', 'bar', chart_clusters, 'المجموعة', 'عدد السجلات', href=url_for('alerts') ~ '?cluster={key}') }}
+    <p class="caption">رقم المجموعة لا يمثل فئة. التفاصيل في <a href="{{ url_for('clusters') }}">صفحة التجميع</a>.</p>
+  </section>
 
-<section class="card">
-  <div class="card-head">
-    <h2>المجموعات (K-Means)</h2>
-    <span class="badge dev">تطوير، للعرض، داخل العينة</span>
-  </div>
-  <ul class="metric-list">
-    {% for c in clusters %}<li>المجموعة {{ c.cluster }}: {{ c.count }} سجل، المراجعة اليدوية: {{ c.verdict_label }}</li>{% endfor %}
-  </ul>
-  <p class="caption">رقم المجموعة لا يمثل فئة. الحكم من مراجعة يدوية لخمس عينات لكل مجموعة (reports/cluster_review.md).</p>
-</section>
-
-<section class="card">
-  <div class="card-head">
-    <h2>أعلى 50 تنبيهاً{% if selected %} ({{ priority_labels[selected] }}){% endif %}</h2>
-    <span class="badge dev">تطوير، للعرض، داخل العينة</span>
-  </div>
-  <nav class="filters" aria-label="تصفية حسب الأولوية">
-    <a href="{{ url_for('index') }}" class="{{ 'active' if not selected }}">الكل</a>
-    {% for p, label in priority_labels.items() %}
-    <a href="{{ url_for('index', priority=p) }}" class="p-{{ p }} {{ 'active' if selected == p }}">{{ label }}</a>
-    {% endfor %}
-  </nav>
-  <p class="note">الجدول يعرض سجلات التطوير للعرض فقط، وهي داخل العينة ولا تمثل نتيجة تقييم.</p>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>المعرف</th><th>الفئة المتوقعة</th><th>المجموعة</th><th>الأولوية</th><th>السبب</th></tr>
-      </thead>
-      <tbody>
-        {% for r in rows %}
-        <tr>
-          <td class="nowrap"><a href="{{ url_for('alert_detail', record_id=r.record_id) }}">{{ r.record_id }}</a></td>
-          <td>{{ r.predicted_class }}</td>
-          <td>{{ r.cluster }} ({{ r.verdict_label }})</td>
-          <td class="p-{{ r.priority }}">{{ priority_labels.get(r.priority, r.priority) }}</td>
-          <td>{{ r.reason }}</td>
-        </tr>
-        {% else %}
-        <tr><td colspan="5">لا توجد تنبيهات بهذه الأولوية.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</section>
+  <section class="card">
+    <div class="card-head">
+      <h2>أهم 15 ميزة عامة للنموذج</h2>
+      <span class="badge frozen">من النموذج المجمّد</span>
+    </div>
+    {{ chart('chart-features', 'bar', chart_features, 'الميزة', 'نسبة الأهمية') }}
+    <p class="caption">أهمية عامة للنموذج كله، وليست تفسيرًا لقرار سجل واحد. التفاصيل في <a href="{{ url_for('features') }}">صفحة أهمية الميزات</a>.</p>
+  </section>
+</div>
 
 {% endblock %}

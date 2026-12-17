@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chart, term %}
+{% set page_key = 'features' %}
+{% block title %}أهمية الميزات{% endblock %}
+{% block header %}
+<h1>أهمية الميزات</h1>
+<p>أهم 15 ميزة من أصل {{ count }} في {{ term('الغابة العشوائية', 'Random Forest') }} المجمّدة، من {{ term('قيم أهمية الميزات', 'feature_importances_') }}.</p>
+{% endblock %}
+{% block content %}
+
+<div class="callout">
+  <strong>أهمية عامة للنموذج، وليست تفسيرًا لقرار سجل واحد.</strong>
+  هذه الأرقام متوسط انخفاض عدم النقاء عبر 200 شجرة للنموذج كله. لا تقول لماذا صُنّف سجل معيّن بهذه الفئة.
+</div>
+
+<section class="card">
+  <div class="card-head">
+    <h2>أهم 15 ميزة عامة</h2>
+    <span class="badge frozen">من النموذج المجمّد</span>
+  </div>
+  <div class="segmented" role="group" aria-label="تصفية حسب النوع" data-filter-chart="chart-features">
+    <button type="button" class="active" data-tone="" aria-pressed="true">الكل</button>
+    <button type="button" data-tone="mask" aria-pressed="false">رموز إخفاء</button>
+    <button type="button" data-tone="text" aria-pressed="false">كلمات نصية</button>
+    <button type="button" data-tone="operational" aria-pressed="false">ميزات تشغيلية</button>
+  </div>
+  {{ chart('chart-features', 'bar', chart_features, 'الميزة', 'نسبة الأهمية') }}
+  <p class="caption">الميزات النصية تُعرض كما يراها النموذج، فلا تُترجم. <bdi dir="ltr">&lt;IP&gt;</bdi> عنوان شبكة مخفي، و<bdi dir="ltr">&lt;USER&gt;</bdi> مستخدم مخفي، و<bdi dir="ltr">&lt;DEST&gt;</bdi> وجهة مخفية، و<bdi dir="ltr">&lt;NUM&gt;</bdi> رقم مخفي.</p>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>مجموع الأهمية حسب النوع</h2>
+    <ul class="metric-list">
+      <li>ميزات نصية من {{ term('ترميز أهمية الكلمات', 'TF-IDF') }}: {{ '%.1f'|format(kinds.get('text', 0) * 100) }}%</li>
+      <li>ميزات تشغيلية (البروتوكول، التكرار، إخفاقات الدخول، الساعة): {{ '%.1f'|format(kinds.get('operational', 0) * 100) }}%</li>
+    </ul>
+    <p class="caption">الميزتان تدخلان النموذج معًا داخل {{ term('خط معالجة موحّد', 'Pipeline') }} واحد.</p>
+  </section>
+  <section class="card">
+    <h2>الملاحظة الأهم</h2>
+    <p>كثير من الميزات العليا رموز إخفاء مثل <bdi dir="ltr"><code>&lt;DEST&gt;</code></bdi> و<bdi dir="ltr"><code>&lt;USER&gt;</code></bdi> و<bdi dir="ltr"><code>&lt;IP&gt;</code></bdi>. أي أن النموذج يعتمد على شكل الرسالة أكثر من كلماتها، وهذا يتسق مع ضعف التعميم على صياغات الاختبار الجديدة.</p>
+  </section>
+</div>
+
+{% endblock %}

@@ -72,3 +72,20 @@
 - Finding: the top features are masking tokens (<DEST> 5.9%, <USER> 4.1%, <IP> 4.0%) plus failed_login_count (4.6%). Read as a post-freeze observation, not a cause.
 - dashboard_rows.csv gains masked text and operational fields for the detail page /alerts/<record_id>. Raw IPs and user names are never written; a test checks this.
 - Per-alert 'important words' = globally important text features present in the record. Labelled as a reading aid, not attribution.
+
+## 2026-12-17: phase 5 dashboard redesign and walkthrough notebook
+
+- Dashboard split into five pages (overview, evaluation, alerts, K-Means, features) with a sidebar. All values still read from reports/ and the frozen models; no training, no re-evaluation.
+- Charts are local vanilla JavaScript (static/js/charts.js) with tooltips and click-to-filter; no CDN, works offline. Each chart has a data table fallback.
+- /api/alerts serves the alerts table (search, filters, whitelisted sort on record_id, priority, predicted_class, cluster; 50 per page). Only fixed masked columns leave the server.
+- Per-class precision, recall and F1 on the evaluation page are arithmetic on the frozen confusion matrix; their mean equals the frozen macro F1 (0.7485).
+- notebooks/01_project_walkthrough.ipynb reads existing files only and checks SHA-256 of models/ and reports/ before and after. Executed once and saved with outputs.
+- requirements-notebook.txt (ipykernel, jupyterlab) is optional and separate from requirements.txt.
+
+## 2026-12-17: Arabic display localization (phase 5 review)
+
+- Display only. Pages, charts, tables, the alert detail page and the notebook show Arabic first with the original English term or class code in parentheses, e.g. "port scanning" shown as its Arabic name followed by (port_scanning).
+- Unchanged: data files, models, frozen results, numbers, routes and the /api/alerts JSON (class codes stay in English; the alerts table maps them to Arabic in the browser).
+- Masked log text is never translated; a legend explains <IP>, <USER>, <DEST>, <NUM>.
+- Priority reasons stored in English are shown with an Arabic translation beside them; the stored text is not changed.
+- Wording: "records" for data counts, "alerts" only where priority is meant. The 600 high-priority alerts (25% of 2400 development records) are distinct from the 600 independent test records.

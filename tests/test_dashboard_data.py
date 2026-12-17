@@ -162,3 +162,46 @@ def test_alert_rows_hold_masked_text_only():
     assert not text.str.contains(r"\buser\d{2}\b").any()
     assert get_alert(df, "DEV-0001")["event_text_masked"] == "invalid credentials for <USER> on vpn"
     assert get_alert(df, "NOPE") is None
+
+
+# --- Alerts explorer: filters, search, pagination --------------------------
+
+from src.dashboard_data import clean_filters, paginate, search_alerts  # noqa: E402
+
+
+def test_clean_filters_drops_unknown_values():
+    df = load_dashboard_rows()
+    f = clean_filters({"priority": "urgent", "class": "x", "cluster": "9", "q": "a" * 500}, df)
+    assert f == {"priority": "", "class": "", "cluster": "", "q": "a" * 100}
+    f = clean_filters({"priority": "high", "class": "port_scanning", "cluster": "3"}, df)
+    assert f == {"priority": "high", "class": "port_scanning", "cluster": "3", "q": ""}
+
+
+def test_search_combines_filters():
+    df = load_dashboard_rows()
+    f = clean_filters({"class": "port_scanning", "cluster": "3"}, df)
+    out = search_alerts(df, f)
+    assert len(out) > 0
+    assert (out["predicted_class"] == "port_scanning").all() and (out["cluster"] == 3).all()
+
+
+def test_text_search_is_literal_and_case_insensitive():
+    df = load_dashboard_rows()
+    hits = search_alerts(df, clean_filters({"q": "SYN SCAN"}, df))
+    assert len(hits) > 0 and hits["event_text_masked"].str.contains("syn scan").all()
+    # regex metacharacters are treated as text, not patterns
+    assert len(search_alerts(df, clean_filters({"q": ".*"}, df))) == 0
+
+
+def test_paginate_covers_every_row_once():
+    all_rows = load_dashboard_rows()
+    df = search_alerts(all_rows, clean_filters({}, all_rows))
+    seen, page, pages = [], 1, None
+    while True:
+        rows, page, pages = paginate(df, page)
+        seen += [r["record_id"] for r in rows]
+        if page == pages:
+            break
+        page += 1
+    assert pages == 48 and len(seen) == len(set(seen)) == 2400
+    assert paginate(df, "999")[1] == 48 and paginate(df, "abc")[1] == 1

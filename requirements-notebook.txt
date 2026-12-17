@@ -1,0 +1,6 @@
+# Optional: only needed to open and run notebooks/01_project_walkthrough.ipynb.
+# The dashboard and tests use requirements.txt alone.
+# Install into the project venv:
+#   .\.venv\Scripts\python.exe -m pip install -r requirements-notebook.txt
+ipykernel==7.4.0
+jupyterlab==4.7.0

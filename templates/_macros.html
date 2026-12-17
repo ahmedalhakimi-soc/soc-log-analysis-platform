@@ -1,0 +1,50 @@
+{# A chart drawn by static/js/charts.js from embedded JSON, with a data table that
+   works without JavaScript and for screen readers. #}
+{% macro chart(id, kind, items, label, value_label, href=None, height=None) -%}
+<figure class="chart-figure">
+  <div class="chart" data-chart="{{ kind }}" data-src="{{ id }}"{% if href %} data-href="{{ href }}"{% endif %} aria-label="{{ label }}" role="img">
+    <p class="state state-loading">جارٍ رسم المخطط…</p>
+  </div>
+  <script type="application/json" id="{{ id }}">{{ items|tojson }}</script>
+  <details class="chart-table">
+    <summary>عرض البيانات كجدول</summary>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{{ label }}</th><th>{{ value_label }}</th></tr></thead>
+        <tbody>
+          {% for it in items %}<tr><td{% if it.ltr %} dir="ltr"{% endif %}>{{ it.label }}{% if it.code %} (<bdi dir="ltr">{{ it.code }}</bdi>){% endif %}</td><td>{{ it.display if it.display is defined else it.value }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>
+{%- endmacro %}
+
+{% macro kpi(label, value, hint, tone='', en=None) -%}
+<div class="kpi {{ tone }}">
+  <span class="kpi-label">{{ label }}{% if en %} (<bdi dir="ltr">{{ en }}</bdi>){% endif %}</span>
+  <span class="kpi-value" dir="ltr">{{ value }}</span>
+  <span class="kpi-hint">{{ hint }}</span>
+</div>
+{%- endmacro %}
+
+{# Arabic first, then the original English term, isolated so it cannot reorder the sentence. #}
+{% macro term(ar, en) -%}
+{{ ar }} (<bdi dir="ltr">{{ en }}</bdi>)
+{%- endmacro %}
+
+{# A class code shown as its Arabic name plus the original code. #}
+{% macro cls(code) -%}
+<span class="cls">{{ code|ar_class }} <bdi class="code" dir="ltr">({{ code }})</bdi></span>
+{%- endmacro %}
+
+{# Legend for the masking tokens. The masked log text itself is never translated. #}
+{% macro mask_legend() -%}
+<div class="mask-legend" role="note" aria-label="دليل رموز الإخفاء">
+  <span class="mask-legend-title">دليل رموز الإخفاء:</span>
+  {% for token, meaning in MASK_LEGEND %}
+  <span class="mask-item"><code dir="ltr">{{ token }}</code> {{ meaning }}</span>
+  {% endfor %}
+  <span class="mask-note">نص السجل يُعرض كما هو بعد الإخفاء، دون ترجمة.</span>
+</div>
+{%- endmacro %}

@@ -3,26 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}لوحة تنبيه سجلات النظام{% endblock %}</title>
+<title>{% block title %}لوحة المتابعة{% endblock %} · محلل سجلات مركز العمليات الأمنية (AI SOC Log Analyzer)</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+<script src="{{ url_for('static', filename='js/charts.js') }}" defer></script>
+{% block scripts %}{% endblock %}
 </head>
 <body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 <div class="layout">
-  <aside class="sidebar">
-    <div class="brand">AI SOC</div>
-    <nav>
-      <a href="{{ url_for('index') }}" class="active">نظرة عامة</a>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>مركز العمليات الأمنية <bdi dir="ltr">(AI SOC)</bdi><small>محلل سجلات النظام بالذكاء الاصطناعي</small></span>
+      </div>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">القائمة</button>
+    </div>
+    {% set nav = [
+      ('index', 'overview', 'نظرة عامة'),
+      ('evaluation', 'evaluation', 'تقييم النموذج'),
+      ('alerts', 'alerts', 'التنبيهات'),
+      ('clusters', 'clusters', 'التجميع بخوارزمية المتوسطات K (K-Means)'),
+      ('features', 'features', 'أهمية الميزات'),
+    ] %}
+    <nav id="main-nav" aria-label="التنقل الرئيسي">
+      {% for endpoint, key, label in nav %}
+      <a href="{{ url_for(endpoint) }}" class="nav-{{ key }}{{ ' active' if page_key == key }}"{% if page_key == key %} aria-current="page"{% endif %}>{% if key == 'clusters' %}التجميع بخوارزمية المتوسطات K <bdi dir="ltr">(K-Means)</bdi>{% else %}{{ label }}{% endif %}</a>
+      {% endfor %}
     </nav>
+    <div class="sidebar-foot">
+      <span class="dot frozen" aria-hidden="true"></span>
+      نتائج مجمّدة
+    </div>
   </aside>
-  <main class="content">
+  <main class="content" id="main">
+    <div class="frozen-banner" role="note">
+      <strong>نتائج مجمّدة، ليست بيانات لحظية.</strong>
+      كل الأرقام مقروءة من ملفات <bdi dir="ltr">reports/</bdi> المحفوظة بعد التقييم النهائي، ولا يُعاد تدريب أي نموذج أو تقييمه أثناء العرض.
+    </div>
     <header class="page-header">{% block header %}{% endblock %}</header>
     {% block content %}{% endblock %}
     <footer class="notice">
-      بيانات اصطناعية تُستخدم في بيئة أكاديمية، ولا تمثل شبكة أو نظاماً حقيقياً.
+      بيانات اصطناعية تُستخدم في بيئة أكاديمية، ولا تمثل شبكة أو نظامًا حقيقيًا. تُعرض النصوص بعد الإخفاء فقط: لا عناوين شبكة (<bdi dir="ltr">IP</bdi>) ولا أسماء مستخدمين.
     </footer>
   </main>
 </div>
+<div class="tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 </body>
 </html>

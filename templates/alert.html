@@ -1,39 +1,42 @@
 {% extends "base.html" %}
-{% block title %}التنبيه {{ alert.record_id }}{% endblock %}
+{% from "_macros.html" import cls, mask_legend, term %}
+{% block title %}تفاصيل السجل {{ alert.record_id }}{% endblock %}
+{% set page_key = 'alerts' %}
 {% block header %}
-<p><a href="{{ url_for('index') }}">العودة إلى نظرة عامة</a></p>
-<h1>التنبيه {{ alert.record_id }}</h1>
-<p>سجل تطوير، للعرض فقط، داخل العينة</p>
+<p><a href="{{ url_for('alerts') }}">العودة إلى قائمة السجلات</a></p>
+<h1>التنبيه <bdi dir="ltr">{{ alert.record_id }}</bdi></h1>
+<p>سجل من {{ term('بيانات التطوير', 'Development Data') }}، للعرض فقط، داخل العينة.</p>
 {% endblock %}
 {% block content %}
 
 <section class="card">
   <div class="card-head">
-    <h2>القرار</h2>
+    <h2>قرار النظام</h2>
     <span class="badge dev">تطوير، للعرض، داخل العينة</span>
   </div>
   <dl class="facts">
-    <dt>الأولوية</dt><dd class="p-{{ alert.priority }}">{{ priority_labels.get(alert.priority, alert.priority) }}</dd>
-    <dt>السبب</dt><dd>{{ alert.reason }}</dd>
-    <dt>الفئة المتوقعة</dt><dd>{{ alert.predicted_class }}</dd>
-    <dt>المجموعة (K-Means)</dt><dd>{{ alert.cluster }} ({{ alert.verdict_label }})</dd>
+    <dt>أولوية التنبيه</dt><dd><span class="pill p-{{ alert.priority }}">{{ priority_labels.get(alert.priority, alert.priority) }}</span></dd>
+    <dt>سبب الأولوية</dt><dd><ul class="reasons">{% for ar, en in alert.reason|ar_reason %}<li>{{ ar }} <bdi class="code" dir="ltr">({{ en }})</bdi></li>{% endfor %}</ul></dd>
+    <dt>الفئة المتوقعة من {{ term('الغابة العشوائية', 'Random Forest') }}</dt><dd>{{ cls(alert.predicted_class) }}</dd>
+    <dt>المجموعة <bdi dir="ltr">(K-Means)</bdi></dt><dd><a href="{{ url_for('alerts', cluster=alert.cluster) }}">{{ alert.cluster }} ({{ alert.verdict_label }})</a></dd>
   </dl>
 </section>
 
 <section class="card">
-  <h2>السجل بعد الإخفاء</h2>
+  <h2>نص السجل بعد الإخفاء</h2>
   <pre class="log-line" dir="ltr">{{ alert.event_text_masked }}</pre>
-  <p class="caption">تُعرض النسخة المخفاة فقط. عناوين IP وأسماء المستخدمين والوجهات والأرقام مستبدلة برموز، كما يراها النموذج.</p>
+  {{ mask_legend() }}
+  <p class="caption">تُعرض النسخة المخفية فقط، كما يراها النموذج، دون ترجمة أو تعديل.</p>
 </section>
 
 <section class="card">
   <h2>الميزات التشغيلية</h2>
   <dl class="facts">
-    <dt>الخدمة</dt><dd>{{ alert.service }}</dd>
-    <dt>البروتوكول</dt><dd>{{ alert.protocol }}</dd>
-    <dt>عدد التكرار</dt><dd>{{ alert.repetition_count }}</dd>
-    <dt>عدد إخفاقات الدخول</dt><dd>{{ alert.failed_login_count }}</dd>
-    <dt>الساعة</dt><dd>{{ alert.hour }}</dd>
+    <dt>الخدمة <bdi dir="ltr">(service)</bdi></dt><dd><bdi dir="ltr">{{ alert.service }}</bdi></dd>
+    <dt>البروتوكول <bdi dir="ltr">(protocol)</bdi></dt><dd><bdi dir="ltr">{{ alert.protocol }}</bdi></dd>
+    <dt>عدد التكرار <bdi dir="ltr">(repetition_count)</bdi></dt><dd>{{ alert.repetition_count }}</dd>
+    <dt>عدد إخفاقات الدخول <bdi dir="ltr">(failed_login_count)</bdi></dt><dd>{{ alert.failed_login_count }}</dd>
+    <dt>الساعة <bdi dir="ltr">(hour)</bdi></dt><dd>{{ alert.hour }}</dd>
   </dl>
 </section>
 
@@ -46,7 +49,7 @@
   {% else %}
   <p>لا توجد في هذا السجل كلمات من قائمة الميزات الأعلى أهمية.</p>
   {% endif %}
-  <p class="caption">هذه الكلمات من أعلى الميزات أهمية للنموذج كله، وموجودة في نص هذا السجل. هي مساعدة على القراءة، وليست تفسيرًا دقيقًا لقرار هذا السجل بعينه.</p>
+  <p class="caption">هذه الكلمات من أعلى الميزات أهمية للنموذج كله، وموجودة في نص هذا السجل. هي مساعدة على القراءة، فالأهمية عامة للنموذج وليست تفسيرًا لقرار هذا السجل الواحد.</p>
 </section>
 
 {% endblock %}
