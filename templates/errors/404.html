@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}الصفحة غير موجودة{% endblock %}
+{% block header %}{% endblock %}
+{% block content %}
+<section class="error-page" data-page="404">
+  <p class="error-code">404</p>
+  <h1>الصفحة غير موجودة</h1>
+  <p class="caption">الرابط المطلوب غير متوفر في لوحة التحكم.</p>
+  <p><a href="{{ url_for('index') }}">العودة إلى نظرة عامة</a></p>
+</section>
+{% endblock %}

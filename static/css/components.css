@@ -1,0 +1,126 @@
+/* Reusable UI components. Uses tokens from theme.css. */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.card-head h2 {
+  margin: 0;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.badge.frozen {
+  color: var(--frozen);
+}
+
+.badge.dev {
+  color: var(--dev);
+}
+
+.note {
+  background: rgba(245, 158, 11, 0.08);
+  border-right: 3px solid var(--dev);
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.metric-list {
+  margin: 0;
+  padding-right: 20px;
+}
+
+.metric-list li {
+  margin: 4px 0;
+}
+
+.caption {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.p-high,
+.p-medium,
+.p-low {
+  font-weight: 700;
+}
+
+.p-high {
+  color: var(--high);
+}
+
+.p-medium {
+  color: var(--medium);
+}
+
+.p-low {
+  color: var(--low);
+}
+
+.error-page {
+  text-align: center;
+  padding: 48px 0;
+}
+
+.error-code {
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0;
+}

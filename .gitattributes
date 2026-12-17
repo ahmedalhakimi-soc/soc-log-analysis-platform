@@ -1,0 +1,6 @@
+# Normalize line endings in the repository (LF), let Windows check out CRLF.
+* text=auto
+
+# Binary artifacts: never convert.
+*.joblib binary
+*.png binary

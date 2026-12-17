@@ -1,0 +1,51 @@
+/* Phone and small-tablet layout. No horizontal page scroll: wide tables scroll inside .table-wrap. */
+
+img,
+table {
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-left: none;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+
+  .brand {
+    margin-bottom: 10px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .sidebar nav a {
+    display: inline-block;
+  }
+
+  .content {
+    padding: 16px;
+  }
+
+  .page-header h1 {
+    font-size: 20px;
+  }
+
+  th,
+  td {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+
+  .error-code {
+    font-size: 44px;
+  }
+}

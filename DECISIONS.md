@@ -56,3 +56,12 @@
 - Manual cluster review (day 4): samples read by the student via PowerShell; verdicts and reasons were drafted with AI assistance and approved by the student. Not an independent review.
 - Day 6 test result (run once): classifier macro F1 0.7485, accuracy 0.7883; keyword baseline macro F1 0.1142. Gap from validation (1.0) reported as a generalization limitation. No change made after the test run.
 - dashboard_rows.csv uses predictions on all 2400 development records, including the 1920 used for training. These counts are in-sample and are for display only. They are not evaluation results. Test set not used.
+
+## 2026-12-17: cluster wired into the dashboard
+
+- Gap found: README listed the cluster as shown in the dashboard, but dashboard_rows.csv had no cluster column.
+- Fix: build_dashboard_data.py loads the frozen models/cluster.joblib and calls predict only. No refit, cluster.py not re-run.
+- Verified: predicted clusters equal the saved labels_ for all 2400 development records, sizes equal cluster_metrics.json (0:866, 1:1275, 2:113, 3:146), and all 20 records in cluster_samples.csv keep their reviewed cluster. Tests added.
+- cluster_verdict (useful / not_useful) is read from reports/cluster_review.md.
+- Existing dashboard columns are unchanged (same predicted_class, priority, reason for every row). Frozen models and test_evaluation.json untouched.
+- .gitattributes added (text=auto, *.joblib binary) so CRLF-only changes stop showing as modifications.

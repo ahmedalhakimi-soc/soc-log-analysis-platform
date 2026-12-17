@@ -23,3 +23,47 @@ def test_top_alerts_are_sorted_by_priority():
     ranks = [order[r["priority"]] for r in rows]
     assert ranks == sorted(ranks)
     assert len(rows) == 50
+
+# --- Cluster column (frozen K-Means, predict only) -------------------------
+
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import pandas as pd  # noqa: E402
+
+from src.dashboard_data import cluster_summary  # noqa: E402
+
+_REPORTS = Path(__file__).resolve().parents[1] / "reports"
+_DATA = Path(__file__).resolve().parents[1] / "data" / "generated"
+
+
+def test_every_row_has_a_reviewed_cluster():
+    df = load_dashboard_rows()
+    assert df["cluster"].between(0, 3).all()
+    assert set(df["cluster_verdict"]) <= {"useful", "not_useful"}
+
+
+def test_cluster_sizes_match_frozen_cluster_metrics():
+    df = load_dashboard_rows()
+    frozen = json.loads((_REPORTS / "cluster_metrics.json").read_text(encoding="utf-8"))
+    sizes = {str(k): int(v) for k, v in df["cluster"].value_counts().items()}
+    assert sizes == frozen["cluster_sizes"]
+
+
+def test_clusters_match_manually_reviewed_samples():
+    df = load_dashboard_rows().set_index("record_id")
+    samples = pd.read_csv(_REPORTS / "cluster_samples.csv")
+    for rid, cluster in zip(samples["record_id"], samples["cluster"]):
+        assert df.loc[rid, "cluster"] == cluster, rid
+
+
+def test_cluster_verdicts_match_manual_review():
+    by_cluster = {c["cluster"]: c["verdict"] for c in cluster_summary(load_dashboard_rows())}
+    assert by_cluster == {0: "not_useful", 1: "not_useful", 2: "useful", 3: "useful"}
+
+
+def test_dashboard_never_contains_test_records():
+    df = load_dashboard_rows()
+    test_ids = set(pd.read_csv(_DATA / "test_logs.csv")["record_id"])
+    assert not set(df["record_id"]) & test_ids
+    assert (df["source"] == "development_display_only").all()
