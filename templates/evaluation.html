@@ -1,39 +1,59 @@
 {% extends "base.html" %}
 {% from "_macros.html" import kpi, term, cls %}
 {% set page_key = 'evaluation' %}
-{% block title %}تقييم النموذج{% endblock %}
+{% block title %}{{ tr('تقييم النموذج', 'Model Evaluation') }}{% endblock %}
 {% block header %}
-<h1>تقييم النموذج</h1>
-<p>{{ term('الغابة العشوائية', 'Random Forest') }} على {{ term('الاختبار المستقل', 'Independent Test') }} ({{ test.test_records }} سجل). قُيّم مرة واحدة بعد تجميد الإعدادات.</p>
+<span class="eyebrow">{{ tr('سجلات النظام · نموذج اصطناعي', 'Syslog · synthetic model') }}</span>
+<h1>{{ tr('تقييم النموذج', 'Model Evaluation') }}</h1>
+<p>{{ term('الغابة العشوائية', 'Random Forest') }} {{ tr('على', 'on the') }} {{ term('الاختبار المستقل', 'Independent Test') }} ({{ test.test_records }} {{ tr('سجل', 'records') }}){{ tr('. قُيّم مرة واحدة بعد تجميد الإعدادات.', '. Evaluated once, after the settings were frozen.') }}</p>
 {% endblock %}
 {% block content %}
 
-<section class="kpis" aria-label="مقاييس التقييم">
-  {{ kpi('الدقة على الاختبار', '%.4f'|format(test.classifier.accuracy), 'مجمّدة، تُعرض كما هي', 'frozen', en='Accuracy') }}
-  {{ kpi('F1 الكلي المتوازن على الاختبار', '%.4f'|format(test.classifier.macro_f1), 'مجمّدة، تُعرض كما هي', 'frozen', en='Macro F1') }}
-  {{ kpi('خط الأساس بالكلمات المفتاحية', '%.4f'|format(test.keyword_baseline.macro_f1), 'مقياس F1 الكلي على الاختبار نفسه', en='Macro F1') }}
-  {{ kpi('F1 الكلي على مجموعة التحقق', '%.4f'|format(dev.macro_f1), dev.validation_records ~ ' سجل من بيانات التطوير', en='Validation Set') }}
+<section class="kpis" aria-label="{{ tr('مقاييس التقييم', 'Evaluation metrics') }}">
+  {{ kpi(tr('الدقة على الاختبار', 'Test accuracy'), '%.4f'|format(test.classifier.accuracy), tr('مجمّدة، تُعرض كما هي', 'frozen, shown as is'), 'frozen', en='Accuracy') }}
+  {{ kpi(tr('F1 الكلي المتوازن على الاختبار', 'Test Macro F1'), '%.4f'|format(test.classifier.macro_f1), tr('مجمّدة، تُعرض كما هي', 'frozen, shown as is'), 'frozen', en='Macro F1') }}
+  {{ kpi(tr('خط الأساس بالكلمات المفتاحية', 'Keyword baseline'), '%.4f'|format(test.keyword_baseline.macro_f1), tr('مقياس F1 الكلي على الاختبار نفسه', 'Macro F1 on the same test set'), en='Macro F1') }}
+  {{ kpi(tr('F1 الكلي على مجموعة التحقق', 'Validation Macro F1'), '%.4f'|format(dev.macro_f1), dev.validation_records ~ tr(' سجل من بيانات التطوير', ' development records'), en='Validation Set') }}
 </section>
 
 <section class="card">
   <div class="card-head">
-    <h2>مصفوفة الالتباس على {{ term('الاختبار المستقل', 'Independent Test') }}</h2>
-    <span class="badge frozen">مجمّدة، تُعرض كما هي</span>
+    <h2>{{ tr('التحقق مقابل الاختبار المستقل', 'Validation versus independent test') }}</h2>
+    <span class="badge frozen">{{ tr('مجمّدة، تُعرض كما هي', 'frozen, shown as is') }}</span>
+  </div>
+  <div class="table-wrap">
+    <table class="compare">
+      <thead><tr><th>{{ tr('النموذج', 'Model') }}</th><th>{{ tr('المجموعة', 'Set') }}</th><th>{{ tr('عدد السجلات', 'Records') }}</th><th>{{ term('الدقة', 'Accuracy') }}</th><th>{{ term('مقياس F1 الكلي', 'Macro F1') }}</th></tr></thead>
+      <tbody>
+        <tr><td>{{ term('الغابة العشوائية', 'Random Forest') }}</td><td>{{ term('مجموعة التحقق', 'Validation Set') }}</td><td>{{ dev.validation_records }}</td><td>{{ '%.4f'|format(dev.accuracy) }}</td><td>{{ '%.4f'|format(dev.macro_f1) }}</td></tr>
+        <tr class="hl-row"><td>{{ term('الغابة العشوائية', 'Random Forest') }}</td><td>{{ term('الاختبار المستقل', 'Independent Test') }}</td><td>{{ test.test_records }}</td><td>{{ '%.4f'|format(test.classifier.accuracy) }}</td><td>{{ '%.4f'|format(test.classifier.macro_f1) }}</td></tr>
+        <tr><td>{{ tr('خط الأساس بالكلمات المفتاحية', 'Keyword baseline') }}</td><td>{{ term('مجموعة التحقق', 'Validation Set') }}</td><td>{{ baseline_dev.validation_records }}</td><td>{{ '%.4f'|format(baseline_dev.accuracy) }}</td><td>{{ '%.4f'|format(baseline_dev.macro_f1) }}</td></tr>
+        <tr><td>{{ tr('خط الأساس بالكلمات المفتاحية', 'Keyword baseline') }}</td><td>{{ term('الاختبار المستقل', 'Independent Test') }}</td><td>{{ test.test_records }}</td><td>{{ '%.4f'|format(test.keyword_baseline.accuracy) }}</td><td>{{ '%.4f'|format(test.keyword_baseline.macro_f1) }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">{% if lang() == 'en' %}The validation set uses the same development templates, so it reaches {{ '%.1f'|format(dev.macro_f1) }}. The independent test uses templates the model never saw ({{ quality.template_overlap.shared }} shared templates), so it is the number to rely on.{% else %}مجموعة التحقق مأخوذة من قوالب التطوير نفسها، لذلك تصل إلى {{ '%.1f'|format(dev.macro_f1) }}. الاختبار المستقل يستخدم قوالب لم يرها النموذج ({{ quality.template_overlap.shared }} قالب مشترك)، فهو الرقم الذي يُعتمد عليه.{% endif %}</p>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>{{ tr('مصفوفة الالتباس على', 'Confusion matrix on the') }} {{ term('الاختبار المستقل', 'Independent Test') }}</h2>
+    <span class="badge frozen">{{ tr('مجمّدة، تُعرض كما هي', 'frozen, shown as is') }}</span>
   </div>
   <div class="cm-toolbar">
-    <div class="segmented" role="group" aria-label="طريقة العرض">
-      <button type="button" class="active" data-cm-mode="n" aria-pressed="true">الأعداد</button>
-      <button type="button" data-cm-mode="pct" aria-pressed="false">النسبة من الصف</button>
+    <div class="segmented" role="group" aria-label="{{ tr('طريقة العرض', 'Display') }}">
+      <button type="button" class="active" data-cm-mode="n" aria-pressed="true">{{ tr('الأعداد', 'Counts') }}</button>
+      <button type="button" data-cm-mode="pct" aria-pressed="false">{{ tr('النسبة من الصف', 'Row share') }}</button>
     </div>
-    <p class="cm-readout" id="cm-readout" aria-live="polite">مرّر المؤشر على خلية لقراءتها.</p>
+    <p class="cm-readout" id="cm-readout" aria-live="polite">{{ tr('مرّر المؤشر على خلية لقراءتها.', 'Hover a cell to read it.') }}</p>
   </div>
   <div class="table-wrap">
     <table class="confusion" id="confusion">
       <thead>
         <tr>
-          <th class="cm-corner">الحقيقية ↓ \ المتوقعة ←</th>
-          {% for l in confusion.labels %}<th class="cm-col" data-col="{{ loop.index0 }}" title="{{ l }}">{{ l|ar_class }}<bdi class="code" dir="ltr">({{ l }})</bdi></th>{% endfor %}
-          <th>الاسترجاع <bdi dir="ltr">(Recall)</bdi></th>
+          <th class="cm-corner">{{ tr('الحقيقية ↓ \\ المتوقعة ←', 'Actual ↓ \\ Predicted →') }}</th>
+          {% for l in confusion.labels %}<th class="cm-col" data-col="{{ loop.index0 }}" title="{{ l }}">{{ l|cls_label }}<bdi class="code" dir="ltr">({{ l }})</bdi></th>{% endfor %}
+          <th>{{ tr('الاسترجاع', 'Recall') }}{% if lang() != 'en' %} <bdi dir="ltr">(Recall)</bdi>{% endif %}</th>
         </tr>
       </thead>
       <tbody>
@@ -43,7 +63,7 @@
           {% for c in row.cells %}{% set pred = confusion.labels[loop.index0] %}
           <td class="cm-cell {{ 'cm-diag' if c.diag else ('cm-off' if c.n else 'cm-zero') }}" style="--share: {{ c.share }}"
               tabindex="0" data-row="{{ i }}" data-col="{{ loop.index0 }}" data-n="{{ c.n }}" data-pct="{{ (c.share * 100)|round(1) }}%"
-              data-actual="{{ row.label|ar_class }} ({{ row.label }})" data-predicted="{{ pred|ar_class }} ({{ pred }})" data-total="{{ row.total }}">{{ c.n }}</td>
+              data-actual="{{ row.label|cls_label }} ({{ row.label }})" data-predicted="{{ pred|cls_label }} ({{ pred }})" data-total="{{ row.total }}">{{ c.n }}</td>
           {% endfor %}
           <td class="cm-recall">{{ (row.recall * 100)|round(1) }}%</td>
         </tr>
@@ -51,23 +71,23 @@
       </tbody>
     </table>
   </div>
-  <p class="caption">الصفوف هي الفئة الحقيقية، والأعمدة هي الفئة المتوقعة. الخلايا الزرقاء على القطر صحيحة، والخلايا الحمراء أخطاء، وشدة اللون بحسب نسبتها من الصف.</p>
-  <p class="caption">أكبر الأخطاء:</p>
+  <p class="caption">{{ tr('الصفوف هي الفئة الحقيقية، والأعمدة هي الفئة المتوقعة. الخلايا الزرقاء على القطر صحيحة، والخلايا الحمراء أخطاء، وشدة اللون بحسب نسبتها من الصف.', 'Rows are the true class, columns the predicted class. Blue diagonal cells are correct, red cells are errors; the shade follows the share of the row.') }}</p>
+  <p class="caption">{{ tr('أكبر الأخطاء:', 'Largest errors:') }}</p>
   <ul class="metric-list caption">
     {% for c in confusion.top_confusions %}
-    <li>{{ c.n }} سجلًا من {{ cls(c.actual) }} صُنّفت {{ cls(c.predicted) }}</li>
+    <li>{% if lang() == 'en' %}{{ c.n }} {{ cls(c.actual) }} records classified as {{ cls(c.predicted) }}{% else %}{{ c.n }} سجلًا من {{ cls(c.actual) }} صُنّفت {{ cls(c.predicted) }}{% endif %}</li>
     {% endfor %}
   </ul>
 </section>
 
 <section class="card">
   <div class="card-head">
-    <h2>المقاييس لكل فئة</h2>
-    <span class="badge frozen">محسوبة من المصفوفة المجمّدة</span>
+    <h2>{{ tr('المقاييس لكل فئة', 'Per-class metrics') }}</h2>
+    <span class="badge frozen">{{ tr('محسوبة من المصفوفة المجمّدة', 'computed from the frozen matrix') }}</span>
   </div>
   <div class="table-wrap">
     <table class="per-class">
-      <thead><tr><th>الفئة</th><th>عدد السجلات</th><th>الدقة الموجبة <bdi dir="ltr">(Precision)</bdi></th><th>الاسترجاع <bdi dir="ltr">(Recall)</bdi></th><th>مقياس <bdi dir="ltr">F1</bdi></th></tr></thead>
+      <thead><tr><th>{{ tr('الفئة', 'Class') }}</th><th>{{ tr('عدد السجلات', 'Records') }}</th><th>{{ tr('الدقة الموجبة', 'Precision') }}{% if lang() != 'en' %} <bdi dir="ltr">(Precision)</bdi>{% endif %}</th><th>{{ tr('الاسترجاع', 'Recall') }}{% if lang() != 'en' %} <bdi dir="ltr">(Recall)</bdi>{% endif %}</th><th>{{ tr('مقياس', '') }} <bdi dir="ltr">F1</bdi></th></tr></thead>
       <tbody>
         {% for m in per_class %}
         <tr>
@@ -81,17 +101,43 @@
       </tbody>
     </table>
   </div>
-  <p class="caption">متوسط عمود F1 للفئات الثماني يساوي {{ term('مقياس F1 الكلي المتوازن', 'Macro F1') }} المجمّد ({{ '%.4f'|format(test.classifier.macro_f1) }}).</p>
+  <p class="caption">{{ tr('متوسط عمود F1 للفئات الثماني يساوي', 'The mean of the F1 column over the eight classes equals the frozen') }} {{ term('مقياس F1 الكلي المتوازن', 'Macro F1') }} {{ tr('المجمّد', '') }} ({{ '%.4f'|format(test.classifier.macro_f1) }}).</p>
 </section>
 
-<section class="card">
-  <h2>كيف نقرأ النتيجة</h2>
-  <ul class="metric-list">
-    <li>{{ term('مجموعة التحقق', 'Validation Set') }} من بيانات التطوير = {{ '%.1f'|format(dev.macro_f1) }}، و{{ term('الاختبار المستقل', 'Independent Test') }} = {{ '%.4f'|format(test.classifier.macro_f1) }}. الفجوة تعني أن النموذج يتعرف على القوالب التي رآها أكثر مما يعمم على صياغات جديدة.</li>
-    <li>قوالب الاختبار مختلفة كليًا عن قوالب التطوير (0 قالب مشترك)، لذلك هذا اختبار تعميم صارم وليس تكرارًا للبيانات.</li>
-    <li>النموذج أفضل بوضوح من خط الأساس بالكلمات المفتاحية ({{ '%.4f'|format(test.keyword_baseline.macro_f1) }}) على الاختبار نفسه.</li>
-    <li>هذه النتائج قُيّمت مرة واحدة. أي تعديل على النموذج بعدها يجب أن يُذكر كقيد، ولا يُعاد ضبطه على الاختبار.</li>
-  </ul>
-</section>
+<div class="grid-2">
+  <section class="card">
+    <h2>{{ tr('الاستنتاجات', 'Conclusions') }}</h2>
+    <ul class="metric-list">
+      {% if lang() == 'en' %}
+      <li>Validation Set (development) = {{ '%.1f'|format(dev.macro_f1) }} and Independent Test = {{ '%.4f'|format(test.classifier.macro_f1) }}. The gap means the model recognises templates it has seen better than it generalises to new wording.</li>
+      <li>The test templates are completely different from the development templates ({{ quality.template_overlap.shared }} shared), so this is a strict generalisation test, not repeated data.</li>
+      <li>The model is clearly better than the keyword baseline ({{ '%.4f'|format(test.keyword_baseline.macro_f1) }}) on the same test.</li>
+      <li>These results were evaluated once. Any later model change must be reported as a limitation, never tuned on the test set.</li>
+      {% else %}
+      <li>{{ term('مجموعة التحقق', 'Validation Set') }} من بيانات التطوير = {{ '%.1f'|format(dev.macro_f1) }}، و{{ term('الاختبار المستقل', 'Independent Test') }} = {{ '%.4f'|format(test.classifier.macro_f1) }}. الفجوة تعني أن النموذج يتعرف على القوالب التي رآها أكثر مما يعمم على صياغات جديدة.</li>
+      <li>قوالب الاختبار مختلفة كليًا عن قوالب التطوير ({{ quality.template_overlap.shared }} قالب مشترك)، لذلك هذا اختبار تعميم صارم وليس تكرارًا للبيانات.</li>
+      <li>النموذج أفضل بوضوح من خط الأساس بالكلمات المفتاحية ({{ '%.4f'|format(test.keyword_baseline.macro_f1) }}) على الاختبار نفسه.</li>
+      <li>هذه النتائج قُيّمت مرة واحدة. أي تعديل على النموذج بعدها يجب أن يُذكر كقيد، ولا يُعاد ضبطه على الاختبار.</li>
+      {% endif %}
+    </ul>
+  </section>
+  <section class="card">
+    <h2>{{ tr('القيود', 'Limitations') }}</h2>
+    <ul class="metric-list">
+      {% set top = confusion.top_confusions[0] if confusion.top_confusions else none %}
+      {% if lang() == 'en' %}
+      <li>The data is synthetic (seed {{ facts.seed }}), so the numbers do not represent performance on a real network.</li>
+      {% if top %}<li>Largest error: {{ top.n }} {{ cls(top.actual) }} records predicted as {{ cls(top.predicted) }}.</li>{% endif %}
+      {% if missed %}<li>Missed attacks (a security class predicted as a normal class), the most serious kind of error: {% for m in missed[:3] %}{{ m.n }} {{ cls(m.actual) }} → {{ cls(m.predicted) }}{{ '; ' if not loop.last }}{% endfor %}.</li>{% endif %}
+      {% else %}
+      <li>البيانات اصطناعية (بذرة {{ facts.seed }})، فالأرقام لا تمثل أداءً على شبكة حقيقية.</li>
+      {% if top %}<li>أكبر خطأ: {{ top.n }} سجلًا من {{ cls(top.actual) }} صُنّفت {{ cls(top.predicted) }}.</li>{% endif %}
+      {% if missed %}<li>هجمات فاتت (فئة أمنية صُنّفت فئة طبيعية)، وهي أخطر نوع: {% for m in missed[:3] %}{{ m.n }} {{ cls(m.actual) }} ← {{ cls(m.predicted) }}{{ '؛ ' if not loop.last }}{% endfor %}.</li>{% endif %}
+      {% endif %}
+      <li>{{ tr('لا يوجد نموذج كشف شذوذ مقيّم لسجلات syslog، لذلك لا تعرض اللوحة أعداد شذوذ لها. كشف الشذوذ على بيانات BETH الحقيقية مقيّم بشكل مستقل في صفحة كشف الشذوذ.', 'There is no validated anomaly model for the syslog records, so the dashboard shows no anomaly counts for them. Anomaly detection on the real BETH data is evaluated separately on the Anomaly Detection page.') }}</li>
+      <li>{{ tr('أهمية الميزات عامة للنموذج، وأصوات الأشجار في صفحة التفاصيل غير معايَرة.', 'Feature importance is global, and the tree votes on the detail page are not calibrated.') }}</li>
+    </ul>
+  </section>
+</div>
 
 {% endblock %}

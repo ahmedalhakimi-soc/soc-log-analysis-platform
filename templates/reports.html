@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% from "_macros.html" import stat, cls %}
+{% set page_key = 'reports' %}
+{% block title %}{{ tr('التقارير', 'Reports') }}{% endblock %}
+{% block header %}
+<span class="eyebrow">{{ tr('سجلات النظام · نموذج اصطناعي', 'Syslog · synthetic model') }}</span>
+<div class="header-row">
+  <div>
+    <h1>{{ tr('التقارير', 'Reports') }}</h1>
+    {% if source.kind == 'upload' %}
+    <p>{{ tr('تقرير الملف المرفوع', 'Report for the uploaded file') }} <bdi dir="ltr">{{ source.name }}</bdi> · {{ source.records }} {{ tr('سجل', 'records') }} · {{ tr('حُلّل في', 'analysed') }} <bdi dir="ltr">{{ source.created }}</bdi></p>
+    {% else %}
+    <p>{{ tr('تقرير سجلات التطوير المجمّدة (للعرض فقط، داخل العينة). لتقرير عن ملف جديد، حلّله أولًا في', 'Report for the frozen development rows (display only, in-sample). For a report on a new file, analyse it first in the') }} <a href="{{ url_for('analyze') }}">{{ tr('محلل السجلات', 'Log Analyzer') }}</a>.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+
+<section class="stats" aria-label="{{ tr('ملخص', 'Summary') }}">
+  {{ stat('إجمالي السجلات', 'Total records', summary.cards.total, '', 'accent') }}
+  {{ stat('السجلات الطبيعية', 'Normal', summary.cards.normal, '', 'low') }}
+  {{ stat('السجلات المشبوهة', 'Suspicious', summary.cards.suspicious, '', 'medium') }}
+  {{ stat('حالات الشذوذ', 'Anomalies', summary.cards.anomalies, '', 'muted') }}
+  {{ stat('مرتفعة الأولوية', 'High priority', summary.cards.high, '', 'high') }}
+  {{ stat('عدد المجموعات', 'Groups', summary.cards.clusters, '', 'accent') }}
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>{{ tr('التنبيهات حسب الأولوية', 'Alerts by priority') }}</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>{{ tr('الأولوية', 'Priority') }}</th><th>{{ tr('العدد', 'Count') }}</th></tr></thead>
+      <tbody>{% for p in summary.priorities %}<tr><td><span class="pill p-{{ p.key }}">{{ p.label }}</span></td><td>{{ p.count }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  <section class="card">
+    <h2>{{ tr('فئات الأحداث المتوقعة', 'Predicted event classes') }}</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>{{ tr('الفئة', 'Class') }}</th><th>{{ tr('العدد', 'Count') }}</th><th>{{ tr('النوع', 'Kind') }}</th></tr></thead>
+      <tbody>{% for c in summary.classes %}<tr><td>{{ cls(c.code) }}</td><td>{{ c.count }}</td><td>{{ tr('مشبوهة', 'suspicious') if c.suspicious else tr('طبيعية', 'normal') }}</td></tr>{% else %}<tr><td colspan="3">{{ tr('لا توجد بيانات.', 'No data.') }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-head">
+    <h2>{{ tr('التنبيهات مرتفعة الأولوية (أول 15)', 'High-priority alerts (first 15)') }}</h2>
+    <a class="btn-link" href="{{ url_for('alerts', priority='high', **source.args) }}">{{ tr('عرض الكل', 'Show all') }}</a>
+  </div>
+  {% if summary.top_alerts %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>{{ tr('المعرف', 'Id') }}</th><th>{{ tr('الفئة', 'Class') }}</th><th>{{ tr('المجموعة', 'Group') }}</th><th>{{ tr('سبب الأولوية', 'Why this priority') }}</th><th>{{ tr('نص السجل بعد الإخفاء', 'Masked log text') }}</th></tr></thead>
+    <tbody>{% for a in summary.top_alerts %}
+      <tr><td class="nowrap"><a href="{{ url_for('alert_detail', record_id=a.record_id, **source.args) }}">{{ a.record_id }}</a></td><td>{{ cls(a.code) }}</td><td>{{ a.cluster }}</td><td class="reason-cell">{{ a.reason }}</td><td dir="ltr" class="log-cell">{{ a.text }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}
+  <div class="state state-empty">{{ tr('لا توجد تنبيهات مرتفعة الأولوية.', 'There are no high-priority alerts.') }}</div>
+  {% endif %}
+</section>
+
+<div class="export-grid" id="export">
+  <section class="card">
+    <div class="card-head">
+      <h2>{{ tr('التصدير المخفي', 'Masked export') }}</h2>
+      <span class="badge">{{ tr('الافتراضي', 'default') }}</span>
+    </div>
+    <p class="caption">{{ tr('النص بعد الإخفاء والأعمدة التشغيلية فقط؛ لا عناوين IP ولا أسماء مستخدمين ولا النص الأصلي.', 'Masked text and operational columns only: no IP addresses, user names or original text.') }}</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ url_for('export_csv_route', **source.args) }}" download>{{ tr('تنزيل CSV', 'Download CSV') }}</a>
+      <a class="btn" href="{{ url_for('export_pdf_route', **source.args) }}" download>{{ tr('تنزيل PDF', 'Download PDF') }}</a>
+    </div>
+  </section>
+  <section class="card {{ 'analyst' if analyst_on and raw_available else 'locked' }}">
+    <div class="card-head">
+      <h2>{{ tr('تصدير بالحقول الأصلية', 'Export with original fields') }}</h2>
+      <span class="badge {{ 'high' if analyst_on and raw_available else '' }}">{{ tr('وضع المحلل', 'analyst mode') }}</span>
+    </div>
+    {% if analyst_on and raw_available %}
+    <form method="post" action="{{ url_for('export_raw_csv_route', **source.args) }}" class="analyst-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="check"><input type="checkbox" name="confirm_raw" value="1" required>
+        <span>{{ tr('أفهم أن الملف سيحتوي عناوين IP وأسماء مستخدمين حقيقية وسأحفظه في مكان آمن.', 'I understand the file will contain real IP addresses and user names and I will store it safely.') }}</span></label>
+      <div class="actions"><button type="submit" class="btn danger">{{ tr('تنزيل CSV غير مخفي', 'Download unmasked CSV') }}</button></div>
+    </form>
+    {% elif not analyst_on %}
+    <p class="caption">{{ tr('مقفل. فعّل وضع المحلل المحلي من أعلى الصفحة أولًا؛ بعدها يُطلب تأكيد لكل تنزيل. تقرير PDF يبقى مخفيًا دائمًا.', 'Locked. Turn on local analyst mode at the top of the page first; each download then asks for a confirmation. The PDF always stays masked.') }}</p>
+    <div class="actions"><a class="btn" href="{{ url_for('analyst_mode', next=here) }}">{{ tr('وضع المحلل', 'Analyst mode') }}</a></div>
+    {% else %}
+    <p class="caption">{{ tr('لا توجد حقول أصلية لهذا المصدر: الملف رُفع دون اختيار الاحتفاظ بها، فحُذفت بعد الإخفاء.', 'No original fields exist for this source: the file was uploaded without choosing to keep them, so they were dropped after masking.') }}</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="card">
+  <h2>{{ tr('عن ملفات التصدير', 'About the exports') }}</h2>
+  <ul class="metric-list caption">
+    <li>{{ tr('كل خلية تبدأ بـ', 'Every cell that starts with') }} <bdi dir="ltr"><code>= + - @</code></bdi> {{ tr('تُسبق بعلامة', 'is prefixed with') }} <bdi dir="ltr"><code>'</code></bdi> {{ tr('لمنع حقن الصيغ في برامج الجداول', 'to block spreadsheet formula injection') }} <bdi dir="ltr">(CSV Formula Injection)</bdi>.</li>
+    <li>{{ tr('ملف CSV بترميز UTF-8 مع BOM حتى تظهر العربية في Excel. ملف PDF من اليمين إلى اليسار بخط DejaVu Sans المرفق مع matplotlib.', 'The CSV is UTF-8 with a BOM so Arabic shows in Excel. The PDF is right-to-left, drawn with the DejaVu Sans font bundled with matplotlib.') }}</li>
+    <li>{{ tr('النموذج المجمّد على الاختبار المستقل: الدقة', 'Frozen model on the independent test: accuracy') }} {{ '%.4f'|format(summary.model.accuracy) }}{{ tr('، ومقياس F1 الكلي', ', Macro F1') }} {{ '%.4f'|format(summary.model.macro_f1) }}.</li>
+  </ul>
+</section>
+
+{% endblock %}

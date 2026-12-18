@@ -51,20 +51,29 @@ def load_feature_importance():
     return pd.read_csv(IMPORTANCE_PATH)
 
 
-def display_feature(name, kind):
-    """Readable name: operational features in Arabic, mask tokens shown as <IP> etc."""
+OPERATIONAL_LABELS_EN = {
+    "failed_login_count": "Failed logins",
+    "repetition_count": "Repetitions",
+    "hour": "Hour",
+    "proto_TCP": "Protocol TCP",
+    "proto_UDP": "Protocol UDP",
+}
+
+
+def display_feature(name, kind, lang="ar"):
+    """Readable name: operational features in the UI language, mask tokens shown as <IP> etc."""
     if kind == "operational":
-        return OPERATIONAL_LABELS.get(name, name)
+        return (OPERATIONAL_LABELS_EN if lang == "en" else OPERATIONAL_LABELS).get(name, name)
     return " ".join(MASK_TOKENS.get(w, w) for w in name.split())
 
 
-def top_features(imp, limit=15):
+def top_features(imp, limit=15, lang="ar"):
     total = imp["importance"].sum()
     rows = []
     for r in imp.head(limit).itertuples(index=False):
         rows.append({
             "feature": r.feature,
-            "label": display_feature(r.feature, r.kind),
+            "label": display_feature(r.feature, r.kind, lang),
             "kind": r.kind,
             "is_mask": r.kind == "text" and all(w in MASK_TOKENS for w in r.feature.split()),
             "importance": float(r.importance),
@@ -98,17 +107,42 @@ def clean_filters(args, df):
     predicted = args.get("class", "")
     cluster = args.get("cluster", "")
     query = str(args.get("q", "")).strip()[:MAX_QUERY_LENGTH]
-    return {
+    service = str(args.get("service", ""))[:MAX_QUERY_LENGTH]
+    process = str(args.get("process", ""))[:MAX_QUERY_LENGTH]
+    hour = str(args.get("hour", ""))
+    day = str(args.get("day", ""))
+    out = {
         "priority": priority if priority in PRIORITY_ORDER else "",
         "class": predicted if predicted in set(df["predicted_class"]) else "",
         "cluster": cluster if cluster.isdigit() and int(cluster) in set(df["cluster"]) else "",
         "q": query,
     }
+    # Chart drill-down filters (phase 6). Present only when asked for, so the
+    # original four-key shape is unchanged for ordinary searches.
+    extra = {
+        "service": service if "service" in df.columns and service in set(df["service"].astype(str)) else "",
+        "process": process if "process" in df.columns and process in set(df["process"].astype(str)) else "",
+        "hour": hour if hour.isdigit() and "hour" in df.columns and int(hour) in set(df["hour"]) else "",
+        "day": day if _DAY_RE.match(day) and day in set(row_days(df)) else "",
+    }
+    out.update({k: v for k, v in extra.items() if k in args})
+    return out
+
+
+_DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def row_days(df):
+    """YYYY-MM-DD of each row, or an empty series when there is no timestamp column."""
+    if "timestamp" not in df.columns:
+        return pd.Series([], dtype=str)
+    return df["timestamp"].astype(str).str.slice(0, 10)
 
 
 def search_alerts(df, filters):
     """Apply cleaned filters; the text search is a plain, case-insensitive substring
-    match on the masked text and the record id (no regular expressions)."""
+    match on the masked text, the record id and the class (code, Arabic and English
+    names). No regular expressions are built from user input."""
     out = df
     if filters["priority"]:
         out = out[out["priority"] == filters["priority"]]
@@ -116,11 +150,23 @@ def search_alerts(df, filters):
         out = out[out["predicted_class"] == filters["class"]]
     if filters["cluster"]:
         out = out[out["cluster"] == int(filters["cluster"])]
+    if filters.get("service"):
+        out = out[out["service"].astype(str) == filters["service"]]
+    if filters.get("process"):
+        out = out[out["process"].astype(str) == filters["process"]]
+    if filters.get("hour"):
+        out = out[out["hour"] == int(filters["hour"])]
+    if filters.get("day"):
+        out = out[row_days(out) == filters["day"]]
     if filters["q"]:
         q = filters["q"].lower()
+        from src.i18n import CLASS_LABELS_EN
+        names = out["predicted_class"].map(
+            lambda c: f"{c} {CLASS_LABELS_AR.get(c, '')} {CLASS_LABELS_EN.get(c, '')}".lower())
         hit = (
             out["event_text_masked"].str.lower().str.contains(q, regex=False)
             | out["record_id"].str.lower().str.contains(q, regex=False)
+            | names.str.contains(q, regex=False)
         )
         out = out[hit]
     return out.assign(_o=out["priority"].map(PRIORITY_ORDER)).sort_values(
@@ -288,9 +334,10 @@ def overview_kpis(df, quality, test):
     }
 
 
-def priority_items(df):
+def priority_items(df, lang="ar"):
+    from src.i18n import priority_label
     counts = df["priority"].value_counts()
-    return [{"key": p, "label": PRIORITY_LABELS[p], "count": int(counts.get(p, 0))}
+    return [{"key": p, "label": priority_label(p, lang), "count": int(counts.get(p, 0))}
             for p in PRIORITY_ORDER]
 
 
@@ -362,27 +409,33 @@ def api_rows(records):
 
 # Chart series. Each item: key (used for click-to-filter links), label, value,
 # display (text shown in tooltips/tables), and optional ltr/tone/tag.
-def chart_classes(df):
-    return [{"key": c["label"], "label": CLASS_LABELS_AR.get(c["label"], c["label"]),
+def chart_classes(df, lang="ar"):
+    from src.i18n import class_label
+    return [{"key": c["label"], "label": class_label(c["label"], lang),
              "code": c["label"], "value": c["count"], "display": str(c["count"])}
             for c in class_counts(df)]
 
 
-def chart_priorities(df):
+def chart_priorities(df, lang="ar"):
     total = len(df) or 1
     return [{"key": p["key"], "label": p["label"], "value": p["count"], "tone": p["key"],
              "display": f"{p['count']} ({p['count'] * 100 / total:.1f}%)"}
-            for p in priority_items(df)]
+            for p in priority_items(df, lang)]
 
 
-def chart_clusters(df):
-    return [{"key": str(c["cluster"]), "label": f"المجموعة {c['cluster']} ({c['verdict_label']})",
+def chart_clusters(df, lang="ar"):
+    from src.i18n import verdict_label
+    word = "Group" if lang == "en" else "المجموعة"
+    return [{"key": str(c["cluster"]),
+             "label": f"{word} {c['cluster']} ({verdict_label(c['verdict'], lang)})",
              "value": c["count"], "display": str(c["count"]), "tone": c["verdict"]}
             for c in cluster_summary(df)]
 
 
-def chart_features(features):
+def chart_features(features, lang="ar"):
     kind_tags = {"mask": "رمز إخفاء", "text": "كلمة نصية", "operational": "ميزة تشغيلية"}
+    if lang == "en":
+        kind_tags = {"mask": "mask token", "text": "text term", "operational": "operational feature"}
     out = []
     for f in features:
         kind = "mask" if f["is_mask"] else f["kind"]
@@ -445,3 +498,141 @@ def reason_parts_ar(reason):
     """Split a stored priority reason into (Arabic, original English) pairs, for display."""
     parts = [p.strip() for p in str(reason).split(";") if p.strip()]
     return [(REASON_LABELS_AR.get(p, p), p) for p in parts]
+
+
+# ---------------------------------------------------------------------------
+# Phase 6: summary cards, timeline, services/processes and group insights.
+# Same row format for the frozen development rows and for an uploaded analysis.
+# Every number is counted from the rows; nothing is estimated or invented.
+# ---------------------------------------------------------------------------
+DEV_LOGS_PATH = ROOT / "data" / "generated" / "dev_logs.csv"
+
+# Classes the existing priority rules already treat as security-relevant
+# (src/priority.py). "Suspicious" on the dashboard means exactly these.
+from src.priority import HIGH_RISK_CLASSES, MEDIUM_RISK_CLASSES  # noqa: E402
+
+SUSPICIOUS_CLASSES = HIGH_RISK_CLASSES | MEDIUM_RISK_CLASSES
+MAX_CHART_ITEMS = 10
+
+
+def with_timestamps(df, path=DEV_LOGS_PATH):
+    """Add the development timestamp to each dashboard row by record id. Only the
+    record_id and timestamp columns are read, so no raw IP or user name is loaded."""
+    if "timestamp" in df.columns or not Path(path).exists():
+        return df
+    stamps = pd.read_csv(path, usecols=["record_id", "timestamp"])
+    return df.merge(stamps, on="record_id", how="left")
+
+
+def summary_cards(df, duration=None):
+    """Counts for the dashboard cards. `duration` is the measured analysis time in
+    seconds, or None when it was not measured (the frozen development rows)."""
+    total = int(len(df))
+    suspicious = int(df["predicted_class"].isin(SUSPICIOUS_CLASSES).sum()) if total else 0
+    return {
+        "total": total,
+        "normal": total - suspicious,
+        "suspicious": suspicious,
+        "anomalies": None,  # no validated anomaly model in the project (see DECISIONS.md)
+        "high": int((df["priority"] == "high").sum()) if total else 0,
+        "clusters": int(df["cluster"].nunique()) if total else 0,
+        "duration": duration,
+    }
+
+
+def chart_timeline(df, lang="ar"):
+    """Events per day (several days) or per hour (one day), from the timestamp column.
+    Returns (items, filter_param) or ([], None) when there is no usable timestamp."""
+    if df.empty or "timestamp" not in df.columns:
+        return [], None
+    stamps = pd.to_datetime(df["timestamp"], errors="coerce").dropna()
+    if stamps.empty:
+        return [], None
+    days = stamps.dt.strftime("%Y-%m-%d")
+    unit = "records" if lang == "en" else "سجل"
+    if days.nunique() > 1:
+        counts = days.value_counts().sort_index()
+        return ([{"key": d, "label": d[5:], "value": int(n), "display": f"{n} {unit}",
+                  "tip": d, "ltr": True} for d, n in counts.items()], "day")
+    counts = stamps.dt.hour.value_counts().sort_index()
+    return ([{"key": str(h), "label": f"{h:02d}", "value": int(n), "display": f"{n} {unit}",
+              "tip": f"{days.iloc[0]} {h:02d}:00", "ltr": True} for h, n in counts.items()], "hour")
+
+
+def chart_top_values(df, column, limit=MAX_CHART_ITEMS):
+    """Most frequent values of a display column (process when present, else service)."""
+    if df.empty or column not in df.columns:
+        return []
+    counts = df[column].astype(str).value_counts().head(limit)
+    return [{"key": k, "label": k, "value": int(v), "display": str(int(v)), "ltr": True}
+            for k, v in counts.items()]
+
+
+def activity_column(df):
+    """'process' if the data has it, otherwise 'service'. Nothing is invented."""
+    return "process" if "process" in df.columns else "service"
+
+
+_STOP_TERMS = {"for", "from", "to", "on", "of", "the", "and", "in", "by", "at", "with", "via"}
+
+
+def cluster_insights(df, limit=6):
+    """Per group: size, most common predicted classes, services, and the words that
+    are most typical of the group (share inside the group minus share outside)."""
+    out = {}
+    if df.empty:
+        return out
+    term_sets = df["event_text_masked"].map(
+        lambda t: {w for w in _TOKEN_RE.findall(str(t).lower()) if w not in _STOP_TERMS})
+    for cluster, group in df.groupby("cluster"):
+        inside = term_sets[group.index]
+        outside = term_sets.drop(group.index)
+        n_in, n_out = len(inside), max(len(outside), 1)
+        freq_in = pd.Series([w for s in inside for w in s]).value_counts() / n_in
+        freq_out = pd.Series([w for s in outside for w in s]).value_counts() / n_out
+        lift = (freq_in - freq_out.reindex(freq_in.index).fillna(0)).sort_values(ascending=False)
+        terms = [display_feature(w, "text") for w in lift.index[:limit] if lift[w] > 0]
+        classes = group["predicted_class"].value_counts().head(3)
+        out[int(cluster)] = {
+            "terms": terms,
+            "classes": [{"code": c, "count": int(n)} for c, n in classes.items()],
+            "services": group["service"].astype(str).value_counts().head(3).to_dict(),
+            "high": int((group["priority"] == "high").sum()),
+        }
+    return out
+
+
+def run_samples(df, per_cluster=5):
+    """The first masked texts of each group, for an uploaded analysis."""
+    if df.empty:
+        return pd.DataFrame(columns=["cluster", "event_text_masked"])
+    return df.groupby("cluster").head(per_cluster)[["cluster", "event_text_masked"]]
+
+
+def missed_attacks(test, model="classifier"):
+    """Security classes the frozen model predicted as a normal class, from the frozen
+    confusion matrix (largest first). Used for the limitations text; nothing hard-coded."""
+    labels = test["labels"]
+    matrix = test[model]["confusion_matrix"]
+    out = []
+    for i, actual in enumerate(labels):
+        if actual not in SUSPICIOUS_CLASSES:
+            continue
+        for j, predicted in enumerate(labels):
+            n = int(matrix[i][j])
+            if n and predicted not in SUSPICIOUS_CLASSES:
+                out.append({"actual": actual, "predicted": predicted, "n": n})
+    return sorted(out, key=lambda c: -c["n"])
+
+
+def model_facts():
+    """Settings read from the frozen model and the generator, not typed by hand."""
+    from src.generate_logs import SEED
+    facts = {"seed": SEED, "trees": None}
+    try:
+        from src.analyzer import load_models
+        clf, _ = load_models()
+        facts["trees"] = int(getattr(clf.steps[-1][1], "n_estimators", 0)) or None
+    except Exception:  # noqa: BLE001 - the page still renders without the model files
+        pass
+    return facts

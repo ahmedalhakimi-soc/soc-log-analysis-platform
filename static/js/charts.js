@@ -6,6 +6,13 @@
 
   var SVG_NS = "http://www.w3.org/2000/svg";
   var tooltip = null;
+  var T = {};
+
+  function t(key, vars) {
+    var text = T[key] || key;
+    Object.keys(vars || {}).forEach(function (k) { text = text.split("{" + k + "}").join(vars[k]); });
+    return text;
+  }
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -87,7 +94,7 @@
       row.appendChild(label);
       row.appendChild(track);
       row.appendChild(el("span", "bar-value", d.display !== undefined ? d.display : d.value));
-      bindTip(row, full, tipBody(d) + (url ? " · اضغط للتصفية" : ""));
+      bindTip(row, full, tipBody(d) + (url ? " · " + t("click_filter") : ""));
       list.appendChild(row);
     });
     host.appendChild(list);
@@ -122,7 +129,7 @@
     var t1 = svg("text", { x: size / 2, y: size / 2 - 2, "text-anchor": "middle", class: "donut-total" });
     t1.textContent = String(total);
     var t2 = svg("text", { x: size / 2, y: size / 2 + 20, "text-anchor": "middle", class: "donut-sub" });
-    t2.textContent = "سجل تطوير";
+    t2.textContent = t("records");
     root.appendChild(t1); root.appendChild(t2);
     wrap.appendChild(root);
 
@@ -142,8 +149,8 @@
     host.appendChild(wrap);
   }
 
-  /* ---------- vertical columns (SVG), e.g. silhouette by K ---------- */
-  function columnChart(host, items) {
+  /* ---------- vertical columns (SVG): silhouette by K, event timeline ---------- */
+  function columnChart(host, items, href) {
     var W = 420, H = 220, padB = 28, padT = 26, padX = 12;
     var max = Math.max.apply(null, items.map(function (d) { return d.value; })) * 1.1 || 1;
     var root = svg("svg", { viewBox: "0 0 " + W + " " + H, class: "columns", role: "presentation" });
@@ -154,24 +161,105 @@
     items.forEach(function (d, i) {
       var h = (d.value / max) * (base - padT);
       var x = padX + slot * i + (slot - bw) / 2;
-      var g = svg("g", { class: "col" + (d.tone ? " tone-" + d.tone : ""), tabindex: "0" });
+      var url = linkFor(href, d.key);
+      var g = svg("g", { class: "col" + (d.tone ? " tone-" + d.tone : "") + (url ? " link" : ""), tabindex: "0" });
+      if (url) {
+        g.setAttribute("role", "link");
+        g.setAttribute("aria-label", (d.tip || d.label) + ": " + d.display);
+        g.addEventListener("click", function () { window.location.href = url; });
+        g.addEventListener("keydown", function (e) { if (e.key === "Enter") window.location.href = url; });
+      }
       g.appendChild(svg("rect", { x: x - 4, y: padT - 10, width: bw + 8, height: base - padT + 10, class: "hit" }));
       g.appendChild(svg("rect", { x: x, y: base - h, width: bw, height: h, rx: 4, class: "col-bar" }));
       var lbl = svg("text", { x: x + bw / 2, y: base + 18, "text-anchor": "middle", class: "col-label" });
       lbl.textContent = d.label;
       g.appendChild(lbl);
-      if (d.tone === "selected") {
+      if (d.tone === "selected" || (d.tip && items.length <= 14)) {
         var v = svg("text", { x: x + bw / 2, y: base - h - 8, "text-anchor": "middle", class: "col-value" });
-        v.textContent = d.display;
+        v.textContent = d.tip ? String(d.value) : d.display;
         g.appendChild(v);
       }
-      bindTip(g, d.label, "معامل التماسك والانفصال (Silhouette) = " + d.display + (d.tone === "selected" ? " · القيمة المختارة" : ""));
+      if (d.tip) {
+        bindTip(g, d.tip, d.display + (url ? " · " + t("click_filter") : ""));
+      } else {
+        bindTip(g, d.label, t("silhouette") + " = " + d.display + (d.tone === "selected" ? " · " + t("selected") : ""));
+      }
       root.appendChild(g);
     });
     host.appendChild(root);
   }
 
-  var KINDS = { bar: barChart, donut: donutChart, columns: columnChart };
+  /* ---------- histogram (SVG): share of each series per score bin ---------- */
+  function histChart(host, items) {
+    var W = 520, H = 240, padB = 30, padT = 16, padX = 14;
+    var nSeries = items[0].series.length;
+    var max = 0;
+    items.forEach(function (d) { d.series.forEach(function (s) { max = Math.max(max, s.share); }); });
+    max = max * 1.08 || 1;
+    var root = svg("svg", { viewBox: "0 0 " + W + " " + H, class: "hist", role: "presentation" });
+    var base = H - padB;
+    var slot = (W - padX * 2) / items.length;
+    var bw = Math.max(1.5, (slot - 3) / nSeries);
+    root.appendChild(svg("line", { x1: padX, x2: W - padX, y1: base, y2: base, class: "axis" }));
+    var thresholdX = null;
+    items.forEach(function (d, i) {
+      var x0 = padX + slot * i + 1.5;
+      if (d.above && thresholdX === null) thresholdX = padX + slot * i;
+      var g = svg("g", { class: "bin", tabindex: "0" });
+      d.series.forEach(function (s, k) {
+        var h = (s.share / max) * (base - padT);
+        g.appendChild(svg("rect", { x: x0 + k * bw, y: base - h, width: Math.max(1, bw - 0.6), height: Math.max(0, h), class: "s-" + s.tone }));
+      });
+      g.appendChild(svg("rect", { x: padX + slot * i, y: padT, width: slot, height: base - padT, fill: "transparent" }));
+      bindTip(g, d.label, d.series.map(function (s) {
+        return s.name + ": " + s.n + " (" + (s.share * 100).toFixed(1) + "%)";
+      }).join(" · "));
+      root.appendChild(g);
+    });
+    if (thresholdX !== null) {
+      root.appendChild(svg("line", { x1: thresholdX, x2: thresholdX, y1: padT - 6, y2: base, class: "threshold" }));
+      var tl = svg("text", { x: thresholdX + 4, y: padT + 4, class: "threshold-label" });
+      tl.textContent = t("threshold");
+      root.appendChild(tl);
+    }
+    var first = svg("text", { x: padX, y: H - 10, class: "tick" });
+    first.textContent = items[0].from.toFixed(2);
+    var last = svg("text", { x: W - padX, y: H - 10, "text-anchor": "end", class: "tick" });
+    last.textContent = items[items.length - 1].to.toFixed(2);
+    root.appendChild(first);
+    root.appendChild(last);
+    root.setAttribute("direction", "ltr");
+    host.dir = "ltr";
+    host.appendChild(root);
+  }
+
+  /* ---------- ROC curve (SVG) ---------- */
+  function rocChart(host, items) {
+    var S = 260, pad = 34, inner = S - pad - 12;
+    var root = svg("svg", { viewBox: "0 0 " + S + " " + S, class: "roc", role: "presentation" });
+    function px(x) { return pad + x * inner; }
+    function py(y) { return 12 + (1 - y) * inner; }
+    root.appendChild(svg("rect", { x: pad, y: 12, width: inner, height: inner, fill: "none", class: "axis" }));
+    root.appendChild(svg("line", { x1: px(0), y1: py(0), x2: px(1), y2: py(1), class: "diag" }));
+    var pts = items.map(function (d) { return px(d.x) + "," + py(d.y); }).join(" ");
+    root.appendChild(svg("polygon", { points: px(0) + "," + py(0) + " " + pts + " " + px(1) + "," + py(0), class: "area" }));
+    root.appendChild(svg("polyline", { points: pts, class: "curve" }));
+    items.forEach(function (d) {
+      var c = svg("circle", { cx: px(d.x), cy: py(d.y), r: 5, fill: "transparent", tabindex: "-1" });
+      bindTip(c, "FPR " + d.x.toFixed(2), "TPR " + d.y.toFixed(4));
+      root.appendChild(c);
+    });
+    [["0", px(0), S - 14], ["1", px(1), S - 14]].forEach(function (a) {
+      var tx = svg("text", { x: a[1], y: a[2], "text-anchor": "middle", class: "tick" }); tx.textContent = a[0]; root.appendChild(tx);
+    });
+    var xl = svg("text", { x: px(0.5), y: S - 2, "text-anchor": "middle", class: "tick" }); xl.textContent = t("roc_x"); root.appendChild(xl);
+    var yl = svg("text", { x: 12, y: py(0.5), "text-anchor": "middle", class: "tick", transform: "rotate(-90 12 " + py(0.5) + ")" });
+    yl.textContent = t("roc_y"); root.appendChild(yl);
+    host.dir = "ltr";
+    host.appendChild(root);
+  }
+
+  var KINDS = { bar: barChart, donut: donutChart, columns: columnChart, hist: histChart, roc: rocChart };
 
   function renderCharts() {
     document.querySelectorAll(".chart[data-chart]").forEach(function (host) {
@@ -180,14 +268,14 @@
         var items = JSON.parse(src.textContent);
         host.textContent = "";
         if (!items.length) {
-          host.appendChild(el("p", "state state-empty", "لا توجد بيانات لعرضها."));
+          host.appendChild(el("p", "state state-empty", t("no_data")));
           return;
         }
         KINDS[host.dataset.chart](host, items, host.dataset.href);
         host.classList.add("ready");
       } catch (err) {
         host.textContent = "";
-        host.appendChild(el("p", "state state-error", "تعذّر رسم المخطط. البيانات متاحة في الجدول أدناه."));
+        host.appendChild(el("p", "state state-error", t("chart_error")));
         var details = host.parentNode.querySelector("details");
         if (details) details.open = true;
       }
@@ -230,9 +318,9 @@
         .forEach(function (n) { n.classList.add("hl"); });
       td.parentNode.querySelector("th").classList.add("hl");
       var same = td.dataset.actual === td.dataset.predicted;
-      readout.textContent = same
-        ? td.dataset.n + " من " + td.dataset.total + " سجل " + td.dataset.actual + " صُنّفت صحيحًا (" + td.dataset.pct + ")"
-        : td.dataset.n + " من " + td.dataset.total + " سجل " + td.dataset.actual + " صُنّفت " + td.dataset.predicted + " (" + td.dataset.pct + ")";
+      var vars = { n: td.dataset.n, total: td.dataset.total, actual: td.dataset.actual,
+                   predicted: td.dataset.predicted, pct: td.dataset.pct };
+      readout.textContent = t(same ? "cm_correct" : "cm_wrong", vars);
     }
     cells.forEach(function (td) {
       td.addEventListener("mouseenter", function () { focusCell(td); });
@@ -265,6 +353,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     tooltip = document.getElementById("chart-tooltip");
+    try { T = JSON.parse(document.getElementById("i18n").textContent); } catch (e) { T = {}; }
     document.documentElement.classList.add("js");
     renderCharts();
     bindChartFilters();

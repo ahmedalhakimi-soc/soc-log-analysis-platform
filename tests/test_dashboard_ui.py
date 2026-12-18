@@ -41,7 +41,10 @@ def test_every_page_renders_with_sidebar_and_frozen_notice(client, path, key):
     assert response.status_code == 200
     assert "نتائج مجمّدة، ليست بيانات لحظية." in html
     assert f'class="nav-{key} active" aria-current="page"' in html
-    for label in ("نظرة عامة", "تقييم النموذج", "التنبيهات", "التجميع بخوارزمية المتوسطات K", "أهمية الميزات"):
+    # Phase 6 renamed the sidebar (Dashboard, Log Analyzer, Security Events,
+    # Incident Groups, Model Evaluation, Reports); the page keys are unchanged.
+    for label in ("لوحة المعلومات", "محلل السجلات", "الأحداث الأمنية", "مجموعات الحوادث",
+                  "تقييم النموذج", "أهمية الميزات", "التقارير"):
         assert label in html
 
 
@@ -54,8 +57,15 @@ def test_no_external_resources(client, path):
 
 
 def test_static_assets_are_local_and_offline():
-    for name in ("js/charts.js", "js/alerts.js", "css/dashboard.css"):
-        text = (ROOT / "static" / name).read_text(encoding="utf-8")
+    # Every stylesheet, script and image shipped with the dashboard. The bundled font
+    # files are binary and their licence text only cites the licence's web page, so they
+    # are checked by being present locally instead.
+    fonts = ROOT / "static" / "fonts"
+    assert sorted(f.name for f in fonts.glob("*.ttf"))
+    for path in sorted((ROOT / "static").rglob("*.*")):
+        if path.parent == fonts:
+            continue
+        text = path.read_text(encoding="utf-8")
         assert "http://" not in text.replace("http://www.w3.org/2000/svg", "")
         assert "https://" not in text
 

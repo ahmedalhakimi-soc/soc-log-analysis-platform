@@ -1,45 +1,54 @@
 {% extends "base.html" %}
 {% from "_macros.html" import chart, term %}
 {% set page_key = 'features' %}
-{% block title %}أهمية الميزات{% endblock %}
+{% block title %}{{ tr('أهمية الميزات', 'Feature Importance') }}{% endblock %}
 {% block header %}
-<h1>أهمية الميزات</h1>
-<p>أهم 15 ميزة من أصل {{ count }} في {{ term('الغابة العشوائية', 'Random Forest') }} المجمّدة، من {{ term('قيم أهمية الميزات', 'feature_importances_') }}.</p>
+<span class="eyebrow">{{ tr('سجلات النظام · نموذج اصطناعي', 'Syslog · synthetic model') }}</span>
+<h1>{{ tr('أهمية الميزات', 'Feature Importance') }}</h1>
+<p>{{ tr('أهم 15 ميزة من أصل', 'The top 15 of') }} {{ count }} {{ tr('في', 'features in the frozen') }} {{ term('الغابة العشوائية', 'Random Forest') }} {{ tr('المجمّدة، من', ', from') }} {{ term('قيم أهمية الميزات', 'feature_importances_') }}.</p>
 {% endblock %}
 {% block content %}
 
 <div class="callout">
-  <strong>أهمية عامة للنموذج، وليست تفسيرًا لقرار سجل واحد.</strong>
-  هذه الأرقام متوسط انخفاض عدم النقاء عبر 200 شجرة للنموذج كله. لا تقول لماذا صُنّف سجل معيّن بهذه الفئة.
+  <strong>{{ tr('أهمية عامة للنموذج، وليست تفسيرًا لقرار سجل واحد.', 'Global importance for the model, not an explanation of one record.') }}</strong>
+  {{ tr('هذه الأرقام متوسط انخفاض عدم النقاء عبر', 'These numbers are the mean impurity decrease over') }} {{ facts.trees }} {{ tr('شجرة للنموذج كله. لا تقول لماذا صُنّف سجل معيّن بهذه الفئة.', 'trees for the whole model. They do not say why one record got its class.') }}
 </div>
 
 <section class="card">
   <div class="card-head">
-    <h2>أهم 15 ميزة عامة</h2>
-    <span class="badge frozen">من النموذج المجمّد</span>
+    <h2>{{ tr('أهم 15 ميزة عامة', 'Top 15 global features') }}</h2>
+    <span class="badge frozen">{{ tr('من النموذج المجمّد', 'from the frozen model') }}</span>
   </div>
-  <div class="segmented" role="group" aria-label="تصفية حسب النوع" data-filter-chart="chart-features">
-    <button type="button" class="active" data-tone="" aria-pressed="true">الكل</button>
-    <button type="button" data-tone="mask" aria-pressed="false">رموز إخفاء</button>
-    <button type="button" data-tone="text" aria-pressed="false">كلمات نصية</button>
-    <button type="button" data-tone="operational" aria-pressed="false">ميزات تشغيلية</button>
+  <div class="segmented" role="group" aria-label="{{ tr('تصفية حسب النوع', 'Filter by kind') }}" data-filter-chart="chart-features">
+    <button type="button" class="active" data-tone="" aria-pressed="true">{{ tr('الكل', 'All') }}</button>
+    <button type="button" data-tone="mask" aria-pressed="false">{{ tr('رموز إخفاء', 'Mask tokens') }}</button>
+    <button type="button" data-tone="text" aria-pressed="false">{{ tr('كلمات نصية', 'Text terms') }}</button>
+    <button type="button" data-tone="operational" aria-pressed="false">{{ tr('ميزات تشغيلية', 'Operational') }}</button>
   </div>
-  {{ chart('chart-features', 'bar', chart_features, 'الميزة', 'نسبة الأهمية') }}
+  {{ chart('chart-features', 'bar', chart_features, tr('الميزة', 'Feature'), tr('نسبة الأهمية', 'Importance share')) }}
+  {% if lang() == 'en' %}
+  <p class="caption">Text features are shown as the model sees them, untranslated. <bdi dir="ltr">&lt;IP&gt;</bdi> is a masked network address, <bdi dir="ltr">&lt;USER&gt;</bdi> a masked user, <bdi dir="ltr">&lt;DEST&gt;</bdi> a masked destination and <bdi dir="ltr">&lt;NUM&gt;</bdi> a masked number.</p>
+  {% else %}
   <p class="caption">الميزات النصية تُعرض كما يراها النموذج، فلا تُترجم. <bdi dir="ltr">&lt;IP&gt;</bdi> عنوان شبكة مخفي، و<bdi dir="ltr">&lt;USER&gt;</bdi> مستخدم مخفي، و<bdi dir="ltr">&lt;DEST&gt;</bdi> وجهة مخفية، و<bdi dir="ltr">&lt;NUM&gt;</bdi> رقم مخفي.</p>
+  {% endif %}
 </section>
 
 <div class="grid-2">
   <section class="card">
-    <h2>مجموع الأهمية حسب النوع</h2>
+    <h2>{{ tr('مجموع الأهمية حسب النوع', 'Total importance by kind') }}</h2>
     <ul class="metric-list">
-      <li>ميزات نصية من {{ term('ترميز أهمية الكلمات', 'TF-IDF') }}: {{ '%.1f'|format(kinds.get('text', 0) * 100) }}%</li>
-      <li>ميزات تشغيلية (البروتوكول، التكرار، إخفاقات الدخول، الساعة): {{ '%.1f'|format(kinds.get('operational', 0) * 100) }}%</li>
+      <li>{{ tr('ميزات نصية من', 'Text features from') }} {{ term('ترميز أهمية الكلمات', 'TF-IDF') }}: {{ '%.1f'|format(kinds.get('text', 0) * 100) }}%</li>
+      <li>{{ tr('ميزات تشغيلية (البروتوكول، التكرار، إخفاقات الدخول، الساعة)', 'Operational features (protocol, repetitions, failed logins, hour)') }}: {{ '%.1f'|format(kinds.get('operational', 0) * 100) }}%</li>
     </ul>
-    <p class="caption">الميزتان تدخلان النموذج معًا داخل {{ term('خط معالجة موحّد', 'Pipeline') }} واحد.</p>
+    <p class="caption">{{ tr('الميزتان تدخلان النموذج معًا داخل', 'Both enter the model together inside one') }} {{ term('خط معالجة موحّد', 'Pipeline') }}{{ tr(' واحد.', '.') }}</p>
   </section>
   <section class="card">
-    <h2>الملاحظة الأهم</h2>
+    <h2>{{ tr('الملاحظة الأهم', 'Key observation') }}</h2>
+    {% if lang() == 'en' %}
+    <p>Many top features are mask tokens such as <bdi dir="ltr"><code>&lt;DEST&gt;</code></bdi>, <bdi dir="ltr"><code>&lt;USER&gt;</code></bdi> and <bdi dir="ltr"><code>&lt;IP&gt;</code></bdi>: the model relies on the shape of a message more than its words, which fits its weaker generalisation to the new test wording.</p>
+    {% else %}
     <p>كثير من الميزات العليا رموز إخفاء مثل <bdi dir="ltr"><code>&lt;DEST&gt;</code></bdi> و<bdi dir="ltr"><code>&lt;USER&gt;</code></bdi> و<bdi dir="ltr"><code>&lt;IP&gt;</code></bdi>. أي أن النموذج يعتمد على شكل الرسالة أكثر من كلماتها، وهذا يتسق مع ضعف التعميم على صياغات الاختبار الجديدة.</p>
+    {% endif %}
   </section>
 </div>
 

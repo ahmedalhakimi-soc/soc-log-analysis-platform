@@ -23,7 +23,7 @@ TERMS = {
           "الغابة العشوائية (<bdi dir=\"ltr\">Random Forest</bdi>)",
           "بيانات التطوير (<bdi dir=\"ltr\">Development Data</bdi>)",
           "الاختبار المستقل (<bdi dir=\"ltr\">Independent Test</bdi>)",
-          "مركز العمليات الأمنية <bdi dir=\"ltr\">(AI SOC)</bdi>"],
+          "محلل سجلات مركز العمليات الأمنية بالذكاء الاصطناعي"],
     "/evaluation": ["مجموعة التحقق (<bdi dir=\"ltr\">Validation Set</bdi>)",
                     "الاسترجاع <bdi dir=\"ltr\">(Recall)</bdi>"],
     "/clusters": ["التجميع بخوارزمية المتوسطات K (<bdi dir=\"ltr\">K-Means</bdi>)",
@@ -123,7 +123,7 @@ def test_every_stored_reason_has_an_arabic_label():
 def test_record_and_alert_wording(client):
     html = client.get("/").get_data(as_text=True)
     assert "25% من 2400 سجل تطوير محلل" in html
-    assert "مجموعة مستقلة" in html and "ربع سجلات التطوير المحللة" in html
+    assert "مجموعة مستقلة" in html and "25% من سجلات التطوير المحللة" in html
     html = client.get("/alerts").get_data(as_text=True)
     assert "2400 سجل تطوير محلل" in html
     assert "2400 تنبيهًا" not in html

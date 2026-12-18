@@ -1,59 +1,162 @@
 {% extends "base.html" %}
-{% from "_macros.html" import chart, kpi, term %}
+{% from "_macros.html" import chart, kpi, term, stat %}
 {% set page_key = 'overview' %}
-{% block title %}نظرة عامة{% endblock %}
+{% block title %}{{ tr('لوحة المعلومات', 'Dashboard') }}{% endblock %}
 {% block header %}
-<h1>نظرة عامة</h1>
-<p>ملخص مشروع تصنيف سجلات النظام وتحديد أولوية التنبيهات الأمنية.</p>
+<div class="header-row">
+  <div>
+    <h1>{{ tr('لوحة المعلومات', 'Dashboard') }}</h1>
+    {% if source.kind == 'upload' %}
+    <p>{{ tr('نتائج تحليل الملف المرفوع', 'Results for the uploaded file') }} <bdi dir="ltr">{{ source.name }}</bdi> · {{ source.records }} {{ tr('سجل', 'records') }} · <bdi dir="ltr">{{ source.created }}</bdi></p>
+    {% else %}
+    <span class="eyebrow">{{ tr('مركز العمليات الأمنية', 'Security operations') }}</span>
+    <p>{{ tr('مساران منفصلان في لوحة واحدة: كشف الشذوذ على بيانات BETH الحقيقية، وتصنيف سجلات النظام الاصطناعية وتجميعها وتحديد أولويتها لـ', 'Two separate tracks on one board: anomaly detection on real BETH data, and classification, grouping and priority for the synthetic syslog ') }}{{ term('بيانات التطوير', 'Development Data') }}{{ tr('.', '.') }}</p>
+    {% endif %}
+  </div>
+  <a class="btn primary" href="{{ url_for('analyze') }}">{{ tr('تحليل ملف سجلات جديد', 'Analyse a new log file') }}</a>
+</div>
 {% endblock %}
 {% block content %}
+{% if source.kind == 'dev' %}
+<section class="tracks" aria-label="{{ tr('مسارا البيانات', 'The two data tracks') }}">
+  <article class="track real">
+    <div class="track-head">
+      <div><span class="track-kicker">{{ tr('بيانات حقيقية', 'REAL DATA') }} · <bdi dir="ltr">BETH</bdi></span>
+      <h2>{{ tr('كشف الشذوذ في أحداث العمليات', 'Anomaly detection on process events') }}</h2></div>
+      <span class="badge real">{{ term('غابة العزل', 'Isolation Forest') }}</span>
+    </div>
+    {% if beth_result %}
+    {% set bt = beth_result.test %}
+    <p class="track-desc">{{ tr('أحداث نواة نظام حقيقية من أجهزة طُعم، مع تصنيف بشري. دُرّب بلا تسميات، وقُيّم مرة واحدة على', 'Real kernel events from honeypots, labelled by people. Trained without labels and evaluated once on') }} {{ '{:,}'.format(beth_result.splits.test.events) }} {{ tr('حدث اختبار.', 'test events.') }}</p>
+    <div class="track-nums">
+      <div class="track-num"><b dir="ltr">{{ '%.4f'|format(bt.evil.auroc) }}</b><span>AUROC</span></div>
+      <div class="track-num"><b dir="ltr">{{ '%.4f'|format(bt.evil.recall) }}</b><span>{{ tr('الاسترجاع', 'Recall') }}</span></div>
+      <div class="track-num"><b dir="ltr">{{ '%.4f'|format(bt.evil.false_positive_rate) }}</b><span>{{ tr('معدل الإنذار الكاذب', 'False positive rate') }}</span></div>
+    </div>
+    <p class="track-foot"><a href="{{ url_for('anomaly') }}">{{ tr('افتح صفحة BETH', 'Open the BETH page') }}</a>
+      <span>{{ tr('قاعدة بسيطة حققت F1 أعلى:', 'A simple rule reached a higher F1:') }} <bdi dir="ltr">{{ '%.4f'|format(beth_result.baseline_non_system_user.evil.f1) }}</bdi> {{ tr('مقابل', 'vs') }} <bdi dir="ltr">{{ '%.4f'|format(bt.evil.f1) }}</bdi></span></p>
+    {% else %}
+    <div class="state state-empty">{{ tr('لم يُشغَّل تقييم BETH بعد، فلا تُعرض أرقام.', 'The BETH evaluation has not been run yet, so no numbers are shown.') }}</div>
+    {% endif %}
+  </article>
+  <article class="track synthetic">
+    <div class="track-head">
+      <div><span class="track-kicker">{{ tr('بيانات اصطناعية', 'SYNTHETIC DATA') }} · <bdi dir="ltr">syslog</bdi></span>
+      <h2>{{ tr('تصنيف السجلات وتجميعها وأولويتها', 'Log classification, grouping and priority') }}</h2></div>
+      <span class="badge frozen">{{ term('الغابة العشوائية', 'Random Forest') }} + K-Means</span>
+    </div>
+    <p class="track-desc">{{ tr('سجلات نظام مولّدة بالكود. النتيجة الرسمية على', 'Code-generated system logs. The official result is on') }} {{ kpis.test }} {{ tr('سجل اختبار مستقل بقوالب لم يرها النموذج.', 'independent test records with templates the model never saw.') }}</p>
+    <div class="track-nums">
+      <div class="track-num"><b dir="ltr">{{ '%.4f'|format(kpis.macro_f1) }}</b><span>Macro F1</span></div>
+      <div class="track-num"><b dir="ltr">{{ '%.4f'|format(kpis.accuracy) }}</b><span>{{ tr('الدقة', 'Accuracy') }}</span></div>
+      <div class="track-num"><b dir="ltr">{{ '%.4f'|format(test.keyword_baseline.macro_f1) }}</b><span>{{ tr('خط الأساس', 'Baseline') }}</span></div>
+    </div>
+    <p class="track-foot"><a href="{{ url_for('evaluation') }}">{{ tr('افتح تقييم النموذج', 'Open model evaluation') }}</a>
+      <span>{{ tr('الأرقام لا تُقارن بأرقام BETH: بيانات ومهمة مختلفة.', 'Not comparable with BETH: different data and task.') }}</span></p>
+  </article>
+</section>
+<h2 class="section-title">{{ tr('لوحة سجلات النظام الاصطناعية', 'Synthetic syslog board') }}</h2>
+{% endif %}
+{% set alerts_url = url_for('alerts', **source.args) %}
+{% set unit = tr('سجل تطوير محلل', 'analysed development records') if source.kind == 'dev' else tr('سجل من الملف المرفوع', 'records in the uploaded file') %}
 
-<section class="kpis" aria-label="ملخص">
-  {{ kpi('إجمالي السجلات', kpis.total, kpis.dev ~ ' سجل تطوير + ' ~ kpis.test ~ ' سجل اختبار') }}
-  {{ kpi('سجلات الاختبار المستقل', kpis.test, 'مجموعة منفصلة لم تُستخدم في التدريب، قُيّمت مرة واحدة', en='Independent Test') }}
-  {{ kpi('الدقة', '%.4f'|format(kpis.accuracy), 'على الاختبار المستقل، مجمّدة', 'frozen', en='Accuracy') }}
-  {{ kpi('مقياس F1 الكلي المتوازن', '%.4f'|format(kpis.macro_f1), 'خط الأساس: ' ~ '%.4f'|format(test.keyword_baseline.macro_f1), 'frozen', en='Macro F1') }}
-  {{ kpi('التنبيهات المرتفعة', kpis.high, '%.0f%%'|format(kpis.high * 100 / kpis.shown) ~ ' من ' ~ kpis.shown ~ ' سجل تطوير محلل', 'high') }}
+<section class="stats" aria-label="{{ tr('ملخص التحليل', 'Analysis summary') }}">
+  {{ stat('إجمالي السجلات المحللة', 'Total records', cards.total, unit, 'accent', href=alerts_url) }}
+  {{ stat('السجلات الطبيعية', 'Normal records', cards.normal, tr('فئة متوقعة غير أمنية: دخول ناجح أو اتصال اعتيادي', 'Predicted non-security class: successful login or routine connection'), 'low') }}
+  {{ stat('السجلات المشبوهة', 'Suspicious records', cards.suspicious, tr('فئة تعدّها قواعد الأولوية ذات صلة أمنية', 'Class the priority rules treat as security-relevant'), 'medium') }}
+  {{ stat('حالات الشذوذ', 'Anomalies', cards.anomalies, tr('لا يوجد نموذج كشف شذوذ مقيّم لهذه السجلات، فلا يُعرض رقم. كاشف BETH على بيانات حقيقية في صفحة كشف الشذوذ', 'No validated anomaly model for these logs, so no number is shown. The BETH detector on real data is on the Anomaly Detection page'), 'muted', href=url_for('anomaly')) }}
+  {{ stat('تنبيهات مرتفعة الأولوية', 'High-priority alerts', cards.high, ('%.0f%%'|format(cards.high * 100 / cards.total) if cards.total else '0%') ~ tr(' من السجلات المحللة', ' of the analysed records'), 'high', href=hrefs.priority.replace('{key}', 'high')) }}
+  {{ stat('عدد المجموعات', 'Groups', cards.clusters, tr('مجموعات التجميع بخوارزمية K-Means', 'K-Means groups'), 'accent', href=url_for('clusters', **source.args)) }}
+  {{ stat('مدة التحليل', 'Analysis time', ('%.2f'|format(cards.duration) ~ ' ' ~ tr('ثانية', 's')) if cards.duration is not none else tr('غير مسجّلة', 'not recorded'), tr('مقيسة لهذا الملف محليًا', 'measured for this file, locally') if cards.duration is not none else tr('النتائج المجمّدة حُسبت مسبقًا ولم تُسجّل مدتها', 'the frozen rows were computed earlier; their time was not recorded'), 'muted') }}
 </section>
 
-<p class="note">بطاقتا {{ term('الدقة', 'Accuracy') }} و{{ term('مقياس F1 الكلي المتوازن', 'Macro F1') }} من {{ term('الاختبار المستقل', 'Independent Test') }}، مجمّدتان وتُعرضان كما هما. أما الرسوم وبطاقة التنبيهات المرتفعة فمن {{ term('بيانات التطوير', 'Development Data') }} ({{ kpis.shown }} سجل)، للعرض فقط وداخل العينة، وليست نتيجة تقييم. لذلك فإن «{{ kpis.test }} سجل اختبار» مجموعة مستقلة، و«{{ kpis.high }} تنبيه مرتفع» شيء آخر: ربع سجلات التطوير المحللة.</p>
+{% if not cards.total %}
+<div class="state state-empty">{{ tr('لا توجد سجلات لعرضها في هذا المصدر.', 'There are no records to show for this source.') }}</div>
+{% endif %}
 
 <div class="grid-2">
   <section class="card">
     <div class="card-head">
-      <h2>توزيع أولويات التنبيهات</h2>
-      <span class="badge dev">تطوير، للعرض، داخل العينة</span>
+      <h2>{{ tr('توزيع أولويات التنبيهات', 'Alerts by priority') }}</h2>
+      {% if source.kind == 'dev' %}<span class="badge dev">{{ tr('تطوير، للعرض، داخل العينة', 'development, display only, in-sample') }}</span>{% else %}<span class="badge upload">{{ tr('الملف المرفوع', 'uploaded file') }}</span>{% endif %}
     </div>
-    {{ chart('chart-priorities', 'donut', chart_priorities, 'الأولوية', 'عدد التنبيهات', href=url_for('alerts') ~ '?priority={key}') }}
-    <p class="caption">اضغط على أي جزء لفتح السجلات بهذه الأولوية.</p>
+    {{ chart('chart-priorities', 'donut', chart_priorities, tr('الأولوية', 'Priority'), tr('عدد التنبيهات', 'Alerts'), href=hrefs.priority) }}
+    <p class="caption">{{ tr('اضغط على أي جزء لفتح السجلات بهذه الأولوية.', 'Click a segment to open the records with that priority.') }}</p>
   </section>
 
   <section class="card">
     <div class="card-head">
-      <h2>توزيع الفئات المتوقعة</h2>
-      <span class="badge dev">تطوير، للعرض، داخل العينة</span>
+      <h2>{{ tr('أكثر فئات الأحداث تكرارًا', 'Most frequent event classes') }}</h2>
+      {% if source.kind == 'dev' %}<span class="badge dev">{{ tr('تطوير، للعرض، داخل العينة', 'development, display only, in-sample') }}</span>{% else %}<span class="badge upload">{{ tr('الملف المرفوع', 'uploaded file') }}</span>{% endif %}
     </div>
-    {{ chart('chart-classes', 'bar', chart_classes, 'الفئة المتوقعة', 'عدد السجلات', href=url_for('alerts') ~ '?class={key}') }}
-    <p class="caption">تصنيف {{ term('الغابة العشوائية', 'Random Forest') }} لكل سجل تطوير. اضغط على فئة لعرض سجلاتها.</p>
+    {{ chart('chart-classes', 'bar', chart_classes, tr('الفئة المتوقعة', 'Predicted class'), tr('عدد السجلات', 'Records'), href=hrefs['class']) }}
+    <p class="caption">{{ tr('تصنيف', 'Classification by the') }} {{ term('الغابة العشوائية', 'Random Forest') }} {{ tr('لكل سجل. اضغط على فئة لعرض سجلاتها.', 'for each record. Click a class to see its records.') }}</p>
   </section>
 
   <section class="card">
     <div class="card-head">
-      <h2>مجموعات {{ term('التجميع بخوارزمية المتوسطات K', 'K-Means') }}</h2>
-      <span class="badge dev">تطوير، للعرض، داخل العينة</span>
+      <h2>{{ tr('الخط الزمني للأحداث', 'Event timeline') }}{% if lang() != 'en' %} <bdi dir="ltr" class="nav-en">(Event Timeline)</bdi>{% endif %}</h2>
+      <span class="badge">{{ tr('من عمود الوقت', 'from the timestamp column') }} <bdi dir="ltr">timestamp</bdi></span>
     </div>
-    {{ chart('chart-clusters', 'bar', chart_clusters, 'المجموعة', 'عدد السجلات', href=url_for('alerts') ~ '?cluster={key}') }}
-    <p class="caption">رقم المجموعة لا يمثل فئة. التفاصيل في <a href="{{ url_for('clusters') }}">صفحة التجميع</a>.</p>
+    {% if chart_timeline %}
+    {{ chart('chart-timeline', 'columns', chart_timeline, tr('الفترة', 'Period'), tr('عدد السجلات', 'Records'), href=timeline_href) }}
+    <p class="caption">{{ tr('عدد السجلات في كل يوم (أو كل ساعة إذا كانت السجلات من يوم واحد). اضغط على عمود لعرض سجلاته.', 'Records per day (or per hour when all records are from one day). Click a column to see its records.') }}</p>
+    {% else %}
+    <div class="state state-empty">{{ tr('لا يوجد عمود وقت صالح في البيانات، فلا يُرسم خط زمني.', 'There is no usable timestamp column, so no timeline is drawn.') }}</div>
+    {% endif %}
   </section>
 
   <section class="card">
     <div class="card-head">
-      <h2>أهم 15 ميزة عامة للنموذج</h2>
-      <span class="badge frozen">من النموذج المجمّد</span>
+      {% if activity_column == 'process' %}
+      <h2>{{ tr('أكثر العمليات تكرارًا', 'Most frequent processes') }}</h2>
+      <span class="badge">{{ tr('من عمود', 'from column') }} <bdi dir="ltr">process</bdi></span>
+      {% else %}
+      <h2>{{ tr('أكثر الخدمات تكرارًا', 'Most frequent services') }}</h2>
+      <span class="badge">{{ tr('من عمود', 'from column') }} <bdi dir="ltr">service</bdi></span>
+      {% endif %}
     </div>
-    {{ chart('chart-features', 'bar', chart_features, 'الميزة', 'نسبة الأهمية') }}
-    <p class="caption">أهمية عامة للنموذج كله، وليست تفسيرًا لقرار سجل واحد. التفاصيل في <a href="{{ url_for('features') }}">صفحة أهمية الميزات</a>.</p>
+    {{ chart('chart-activity', 'bar', chart_activity, tr('العملية', 'Process') if activity_column == 'process' else tr('الخدمة', 'Service'), tr('عدد السجلات', 'Records'), href=hrefs[activity_column]) }}
+    {% if activity_column != 'process' %}
+    <p class="caption">{{ tr('لا يوجد عمود عمليات', 'There is no') }} <bdi dir="ltr">process</bdi> {{ tr('في البيانات، لذلك تُعرض الخدمات بدلًا منه ولا تُخترع أسماء عمليات.', 'column in the data, so services are shown instead; no process names are invented.') }}</p>
+    {% else %}
+    <p class="caption">{{ tr('أسماء العمليات بعد الإخفاء وحذف أرقام المعالجات.', 'Process names after masking, with process ids removed.') }}</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>{{ tr('مجموعات', 'Groups from') }} {{ term('التجميع بخوارزمية المتوسطات K', 'K-Means') }}</h2>
+      {% if source.kind == 'dev' %}<span class="badge dev">{{ tr('تطوير، للعرض، داخل العينة', 'development, display only, in-sample') }}</span>{% else %}<span class="badge upload">{{ tr('الملف المرفوع', 'uploaded file') }}</span>{% endif %}
+    </div>
+    {{ chart('chart-clusters', 'bar', chart_clusters, tr('المجموعة', 'Group'), tr('عدد السجلات', 'Records'), href=hrefs.cluster) }}
+    <p class="caption">{{ tr('رقم المجموعة لا يمثل فئة. التفاصيل في', 'A group number is not a class. Details on the') }} <a href="{{ url_for('clusters', **source.args) }}">{{ tr('صفحة مجموعات الحوادث', 'Incident Groups page') }}</a>.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>{{ tr('أهم 15 ميزة عامة للنموذج', 'Top 15 global model features') }}</h2>
+      <span class="badge frozen">{{ tr('من النموذج المجمّد', 'from the frozen model') }}</span>
+    </div>
+    {{ chart('chart-features', 'bar', chart_features, tr('الميزة', 'Feature'), tr('نسبة الأهمية', 'Importance share')) }}
+    <p class="caption">{{ tr('أهمية عامة للنموذج كله، وليست تفسيرًا لقرار سجل واحد. التفاصيل في', 'Global importance for the whole model, not an explanation of one record. Details on the') }} <a href="{{ url_for('features') }}">{{ tr('صفحة أهمية الميزات', 'Feature Importance page') }}</a>.</p>
   </section>
 </div>
+
+<section class="frozen-results" aria-label="{{ tr('نتائج النموذج المجمّدة', 'Frozen model results') }}">
+  <h2 class="section-title">{{ tr('نتائج النموذج المجمّدة', 'Frozen model results') }}</h2>
+  <div class="kpis">
+    {{ kpi(tr('إجمالي السجلات', 'Total project records'), kpis.total, kpis.dev ~ tr(' سجل تطوير + ', ' development + ') ~ kpis.test ~ tr(' سجل اختبار', ' test records')) }}
+    {{ kpi(tr('سجلات الاختبار المستقل', 'Independent test records'), kpis.test, tr('مجموعة منفصلة لم تُستخدم في التدريب، قُيّمت مرة واحدة', 'A separate set never used for training, evaluated once'), en='Independent Test') }}
+    {{ kpi(tr('الدقة', 'Accuracy'), '%.4f'|format(kpis.accuracy), tr('على الاختبار المستقل، مجمّدة', 'on the independent test, frozen'), 'frozen', en='Accuracy') }}
+    {{ kpi(tr('مقياس F1 الكلي المتوازن', 'Macro F1'), '%.4f'|format(kpis.macro_f1), tr('خط الأساس: ', 'baseline: ') ~ '%.4f'|format(test.keyword_baseline.macro_f1), 'frozen', en='Macro F1') }}
+    {{ kpi(tr('التنبيهات المرتفعة', 'High alerts (development)'), kpis.high, '%.0f%%'|format(kpis.high * 100 / kpis.shown if kpis.shown else 0) ~ tr(' من ', ' of ') ~ kpis.shown ~ tr(' سجل تطوير محلل', ' analysed development records'), 'high') }}
+  </div>
+  {% if lang() == 'en' %}
+  <p class="note">Accuracy and Macro F1 come from the Independent Test, are frozen and shown as they are. The high-alert card here counts the Development Data ({{ kpis.shown }} records), display only and in-sample, not an evaluation result. The {{ kpis.test }} test records are a separate set; the {{ kpis.high }} high alerts are {{ '%.0f%%'|format(kpis.high * 100 / kpis.shown if kpis.shown else 0) }} of the analysed development records.</p>
+  {% else %}
+  <p class="note">بطاقتا {{ term('الدقة', 'Accuracy') }} و{{ term('مقياس F1 الكلي المتوازن', 'Macro F1') }} من {{ term('الاختبار المستقل', 'Independent Test') }}، مجمّدتان وتُعرضان كما هما. أما بطاقة التنبيهات المرتفعة هنا فمن {{ term('بيانات التطوير', 'Development Data') }} ({{ kpis.shown }} سجل)، للعرض فقط وداخل العينة، وليست نتيجة تقييم. لذلك فإن «{{ kpis.test }} سجل اختبار» مجموعة مستقلة، و«{{ kpis.high }} تنبيه مرتفع» شيء آخر: {{ '%.0f%%'|format(kpis.high * 100 / kpis.shown if kpis.shown else 0) }} من سجلات التطوير المحللة.</p>
+  {% endif %}
+</section>
 
 {% endblock %}

@@ -6,7 +6,16 @@
 
   var form, body, count, pager, loading, errorBox, results, api;
   var classLabels = {};
-  var detailBase = "/alerts/";
+  var detailTemplate = "/alerts/__ID__";
+  var unit = "";
+  var showRaw = false;
+  var T = {};
+
+  function t(key, vars) {
+    var text = T[key] || key;
+    Object.keys(vars || {}).forEach(function (k) { text = text.split("{" + k + "}").join(vars[k]); });
+    return text;
+  }
   var lastQuery = null;
   var timer = null;
   var pending = null;
@@ -43,8 +52,8 @@
     if (!data.rows.length) {
       var tr = el("tr", "empty-row");
       var td = el("td");
-      td.colSpan = 5;
-      td.appendChild(el("div", "state state-empty", "لا توجد سجلات تطابق هذه التصفية. جرّب مسح البحث أو تغيير الفلاتر."));
+      td.colSpan = showRaw ? 6 : 5;
+      td.appendChild(el("div", "state state-empty", t("empty_rows")));
       tr.appendChild(td);
       body.appendChild(tr);
       return;
@@ -53,7 +62,7 @@
       var tr = el("tr");
       var id = el("td", "nowrap");
       var a = el("a", "", r.record_id);
-      a.href = detailBase + encodeURIComponent(r.record_id);
+      a.href = detailTemplate.replace("__ID__", encodeURIComponent(r.record_id));
       id.appendChild(a);
       // Display only: Arabic name first, the API's original class code beside it.
       var cls = el("td");
@@ -67,6 +76,14 @@
       pr.appendChild(el("span", "pill p-" + r.priority, r.priority_label));
       var log = el("td", "log-cell", r.event_text_masked); log.dir = "ltr";
       [id, cls, cl, pr, log].forEach(function (c) { tr.appendChild(c); });
+      if (showRaw && r.raw) {
+        // Local analyst mode only: the server sends raw fields only when it is on.
+        var raw = el("td", "raw-col");
+        raw.dir = "ltr";
+        raw.appendChild(el("span", "raw", (r.raw.source_ip || "—") + " → " + (r.raw.dest_ip || "—") +
+          " · " + (r.raw.user || "—")));
+        tr.appendChild(raw);
+      }
       body.appendChild(tr);
     });
   }
@@ -79,11 +96,11 @@
       a.dataset.page = page;
       return a;
     }
-    if (data.page > 1) pager.appendChild(link(1, "الأولى"));
-    if (data.page > 1) pager.appendChild(link(data.page - 1, "السابقة"));
-    pager.appendChild(el("span", "", "صفحة " + data.page + " من " + data.pages));
-    if (data.page < data.pages) pager.appendChild(link(data.page + 1, "التالية"));
-    if (data.page < data.pages) pager.appendChild(link(data.pages, "الأخيرة"));
+    if (data.page > 1) pager.appendChild(link(1, t("first")));
+    if (data.page > 1) pager.appendChild(link(data.page - 1, t("prev")));
+    pager.appendChild(el("span", "", t("page_of", { page: data.page, pages: data.pages })));
+    if (data.page < data.pages) pager.appendChild(link(data.page + 1, t("next")));
+    if (data.page < data.pages) pager.appendChild(link(data.pages, t("last")));
   }
 
   function renderSortHeaders(data) {
@@ -111,10 +128,10 @@
         renderPager(data);
         renderSortHeaders(data);
         var f = data.filters;
-        var filtered = !!(f.q || f.priority || f["class"] || f.cluster);
+        var filtered = Object.keys(f).some(function (k) { return !!f[k]; });
         count.textContent = filtered
-          ? "السجلات المطابقة: " + data.total + " من " + data.all + " سجل تطوير محلل"
-          : data.total + " سجل تطوير محلل";
+          ? t("matched", { total: data.total, all: data.all, unit: unit })
+          : t("total", { total: data.total, unit: unit });
         history.replaceState(null, "", "?" + query);
         setState("ready");
       })
@@ -128,6 +145,9 @@
     form = document.getElementById("alerts-form");
     if (!form || !window.fetch || !window.URLSearchParams) return;
     api = form.dataset.api;
+    detailTemplate = form.dataset.detail || detailTemplate;
+    unit = form.dataset.unit || "";
+    try { T = JSON.parse(document.getElementById("i18n").textContent); } catch (e) { T = {}; }
     try {
       classLabels = JSON.parse(document.getElementById("class-labels").textContent);
     } catch (e) {
@@ -139,6 +159,7 @@
     loading = document.getElementById("alerts-loading");
     errorBox = document.getElementById("alerts-error");
     results = document.getElementById("alerts-results");
+    showRaw = results.dataset.raw === "1";
 
     form.addEventListener("submit", function (e) { e.preventDefault(); load(1); });
     form.querySelectorAll("select").forEach(function (s) {
@@ -153,6 +174,12 @@
       form.reset();
       form.querySelectorAll("select").forEach(function (s) { s.selectedIndex = 0; });
       form.querySelector('input[name="q"]').value = "";
+      // Chart drill-down filters are removed too; the uploaded-file id is kept.
+      form.querySelectorAll('input[type="hidden"]').forEach(function (h) {
+        if (h.name !== "run") h.remove();
+      });
+      var drill = document.querySelector(".drill");
+      if (drill) drill.remove();
       load(1);
     });
     document.getElementById("alerts-retry").addEventListener("click", function () { load(lastQuery || 1); });

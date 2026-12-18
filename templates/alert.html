@@ -1,55 +1,100 @@
 {% extends "base.html" %}
 {% from "_macros.html" import cls, mask_legend, term %}
-{% block title %}تفاصيل السجل {{ alert.record_id }}{% endblock %}
+{% block title %}{{ tr('تفاصيل السجل', 'Record') }} {{ alert.record_id }}{% endblock %}
 {% set page_key = 'alerts' %}
 {% block header %}
-<p><a href="{{ url_for('alerts') }}">العودة إلى قائمة السجلات</a></p>
-<h1>التنبيه <bdi dir="ltr">{{ alert.record_id }}</bdi></h1>
-<p>سجل من {{ term('بيانات التطوير', 'Development Data') }}، للعرض فقط، داخل العينة.</p>
+<span class="eyebrow">{{ tr('سجلات النظام · نموذج اصطناعي', 'Syslog · synthetic model') }}</span>
+<p><a href="{{ url_for('alerts', **source.args) }}">{{ tr('العودة إلى الأحداث الأمنية', 'Back to security events') }}</a></p>
+<h1>{{ tr('التنبيه', 'Alert') }} <bdi dir="ltr">{{ alert.record_id }}</bdi></h1>
+{% if source.kind == 'dev' %}
+<p>{{ tr('سجل من', 'A record from the') }} {{ term('بيانات التطوير', 'Development Data') }}{{ tr('، للعرض فقط، داخل العينة.', ', display only, in-sample.') }}</p>
+{% else %}
+<p>{{ tr('سجل من الملف المرفوع', 'A record from the uploaded file') }} <bdi dir="ltr">{{ source.name }}</bdi>.</p>
+{% endif %}
 {% endblock %}
 {% block content %}
 
 <section class="card">
   <div class="card-head">
-    <h2>قرار النظام</h2>
-    <span class="badge dev">تطوير، للعرض، داخل العينة</span>
+    <h2>{{ tr('قرار النظام', 'System decision') }}</h2>
+    {% if source.kind == 'dev' %}<span class="badge dev">{{ tr('تطوير، للعرض، داخل العينة', 'development, display only, in-sample') }}</span>{% else %}<span class="badge upload">{{ tr('الملف المرفوع', 'uploaded file') }}</span>{% endif %}
   </div>
   <dl class="facts">
-    <dt>أولوية التنبيه</dt><dd><span class="pill p-{{ alert.priority }}">{{ priority_labels.get(alert.priority, alert.priority) }}</span></dd>
-    <dt>سبب الأولوية</dt><dd><ul class="reasons">{% for ar, en in alert.reason|ar_reason %}<li>{{ ar }} <bdi class="code" dir="ltr">({{ en }})</bdi></li>{% endfor %}</ul></dd>
-    <dt>الفئة المتوقعة من {{ term('الغابة العشوائية', 'Random Forest') }}</dt><dd>{{ cls(alert.predicted_class) }}</dd>
-    <dt>المجموعة <bdi dir="ltr">(K-Means)</bdi></dt><dd><a href="{{ url_for('alerts', cluster=alert.cluster) }}">{{ alert.cluster }} ({{ alert.verdict_label }})</a></dd>
+    <dt>{{ tr('أولوية التنبيه', 'Priority') }}</dt><dd><span class="pill p-{{ alert.priority }}">{{ alert.priority|prio_label }}</span></dd>
+    <dt>{{ tr('سبب الأولوية', 'Why this priority') }}</dt><dd><ul class="reasons">{% for ar, en in alert.reason|ar_reason %}<li>{% if lang() == 'en' %}{{ en }}{% else %}{{ ar }} <bdi class="code" dir="ltr">({{ en }})</bdi>{% endif %}</li>{% endfor %}</ul></dd>
+    <dt>{{ tr('الفئة المتوقعة من', 'Predicted class from the') }} {{ term('الغابة العشوائية', 'Random Forest') }}</dt><dd>{{ cls(alert.predicted_class) }}</dd>
+    <dt>{{ tr('المجموعة', 'Group') }} <bdi dir="ltr">(K-Means)</bdi></dt><dd><a href="{{ url_for('alerts', cluster=alert.cluster, **source.args) }}">{{ alert.cluster }} ({{ alert.verdict_label }})</a></dd>
+    {% if alert.timestamp is defined and alert.timestamp == alert.timestamp %}<dt>{{ tr('الوقت', 'Time') }} <bdi dir="ltr">(timestamp)</bdi></dt><dd><bdi dir="ltr">{{ alert.timestamp }}</bdi></dd>{% endif %}
+    {% if alert.source_id is defined and alert.source_id %}<dt>{{ tr('المعرف في الملف (مخفي)', 'Id in the file (masked)') }}</dt><dd><bdi dir="ltr">{{ alert.source_id }}</bdi></dd>{% endif %}
   </dl>
+  <p class="caption">{{ tr('قواعد الأولوية في', 'Priority rules in') }} <bdi dir="ltr">src/priority.py</bdi>: {{ tr('فئة عالية الخطورة +3، فئة أمنية +1، تكرار 10 أو أكثر +1، دخول فاشل 5 أو أكثر +2، خدمة حساسة +1. المجموع 3 فأكثر مرتفعة، و1 أو 2 متوسطة، وصفر منخفضة.', 'high-risk class +3, security-relevant class +1, 10 or more repetitions +1, 5 or more failed logins +2, sensitive service +1. A total of 3 or more is high, 1 or 2 medium, 0 low.') }}</p>
 </section>
 
 <section class="card">
-  <h2>نص السجل بعد الإخفاء</h2>
+  <div class="card-head">
+    <h2>{{ tr('سبب التصنيف: أصوات أشجار النموذج', 'Why this class: the model’s tree votes') }}</h2>
+    <span class="badge frozen">{{ tr('من النموذج المجمّد، توقع فقط', 'frozen model, prediction only') }}</span>
+  </div>
+  {% if votes %}
+  <ul class="votes">
+    {% for code, share in votes if share > 0 %}
+    <li><span class="vote-label">{{ cls(code) }}</span><span class="meter" style="--v: {{ share }}"></span><bdi dir="ltr">{{ '%.0f'|format(share * 100) }}%</bdi></li>
+    {% endfor %}
+  </ul>
+  <p class="caption">{% if lang() == 'en' %}Share of the {{ facts.trees or '' }} Random Forest trees that voted for each class for this record. An uncalibrated confidence signal, not a guaranteed probability.{% else %}نسبة أشجار الغابة العشوائية ({{ facts.trees or '' }} شجرة) التي صوّتت لكل فئة لهذا السجل. هي مؤشر ثقة غير معايَر، وليست احتمالًا مضمونًا.{% endif %}</p>
+  {% else %}
+  <div class="state state-empty">{{ tr('ملفات النموذج غير متوفرة، فلا تُعرض أصوات الأشجار.', 'The model files are not available, so the votes are not shown.') }}</div>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>{{ tr('نص السجل بعد الإخفاء', 'Masked log text') }}</h2>
   <pre class="log-line" dir="ltr">{{ alert.event_text_masked }}</pre>
   {{ mask_legend() }}
-  <p class="caption">تُعرض النسخة المخفية فقط، كما يراها النموذج، دون ترجمة أو تعديل.</p>
+  <p class="caption">{{ tr('تُعرض النسخة المخفية كما يراها النموذج، دون ترجمة أو تعديل.', 'The masked version is shown as the model sees it, without translation or changes.') }}</p>
 </section>
 
-<section class="card">
-  <h2>الميزات التشغيلية</h2>
+{% if analyst_on %}
+<section class="card analyst">
+  <div class="card-head">
+    <h2>{{ tr('الحقول الأصلية', 'Original fields') }}</h2>
+    <span class="badge analyst">{{ tr('وضع المحلل المحلي', 'local analyst mode') }}</span>
+  </div>
+  {% if alert.raw and (alert.raw.source_ip or alert.raw.event_text) %}
   <dl class="facts">
-    <dt>الخدمة <bdi dir="ltr">(service)</bdi></dt><dd><bdi dir="ltr">{{ alert.service }}</bdi></dd>
-    <dt>البروتوكول <bdi dir="ltr">(protocol)</bdi></dt><dd><bdi dir="ltr">{{ alert.protocol }}</bdi></dd>
-    <dt>عدد التكرار <bdi dir="ltr">(repetition_count)</bdi></dt><dd>{{ alert.repetition_count }}</dd>
-    <dt>عدد إخفاقات الدخول <bdi dir="ltr">(failed_login_count)</bdi></dt><dd>{{ alert.failed_login_count }}</dd>
-    <dt>الساعة <bdi dir="ltr">(hour)</bdi></dt><dd>{{ alert.hour }}</dd>
+    <dt>{{ tr('عنوان المصدر', 'Source address') }} <bdi dir="ltr">(source_ip)</bdi></dt><dd><span class="raw" dir="ltr">{{ alert.raw.source_ip or '—' }}</span></dd>
+    <dt>{{ tr('عنوان الوجهة', 'Destination address') }} <bdi dir="ltr">(dest_ip)</bdi></dt><dd><span class="raw" dir="ltr">{{ alert.raw.dest_ip or '—' }}</span></dd>
+    <dt>{{ tr('المستخدم', 'User') }} <bdi dir="ltr">(user)</bdi></dt><dd><span class="raw" dir="ltr">{{ alert.raw.user or '—' }}</span></dd>
+  </dl>
+  <pre class="log-line raw-line" dir="ltr">{{ alert.raw.event_text }}</pre>
+  {% else %}
+  <div class="state state-empty">{{ tr('لا توجد حقول أصلية لهذا المصدر. للملفات المرفوعة، اختر الاحتفاظ بها عند الرفع.', 'No original fields for this source. For uploaded files, choose to keep them at upload.') }}</div>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>{{ tr('الميزات التشغيلية', 'Operational features') }}</h2>
+  <dl class="facts">
+    <dt>{{ tr('الخدمة', 'Service') }} <bdi dir="ltr">(service)</bdi></dt><dd><bdi dir="ltr">{{ alert.service }}</bdi></dd>
+    {% if alert.process is defined and alert.process %}<dt>{{ tr('العملية', 'Process') }} <bdi dir="ltr">(process)</bdi></dt><dd><bdi dir="ltr">{{ alert.process }}</bdi></dd>{% endif %}
+    <dt>{{ tr('البروتوكول', 'Protocol') }} <bdi dir="ltr">(protocol)</bdi></dt><dd><bdi dir="ltr">{{ alert.protocol }}</bdi></dd>
+    <dt>{{ tr('عدد التكرار', 'Repetitions') }} <bdi dir="ltr">(repetition_count)</bdi></dt><dd>{{ alert.repetition_count }}</dd>
+    <dt>{{ tr('عدد إخفاقات الدخول', 'Failed logins') }} <bdi dir="ltr">(failed_login_count)</bdi></dt><dd>{{ alert.failed_login_count }}</dd>
+    <dt>{{ tr('الساعة', 'Hour') }} <bdi dir="ltr">(hour)</bdi></dt><dd>{{ alert.hour }}</dd>
   </dl>
 </section>
 
 <section class="card">
-  <h2>كلمات مهمة للنموذج ظهرت في هذا السجل</h2>
+  <h2>{{ tr('كلمات مهمة للنموذج ظهرت في هذا السجل', 'Important model terms found in this record') }}</h2>
   {% if terms %}
   <ul class="metric-list" dir="ltr">
     {% for t in terms %}<li>{{ t }}</li>{% endfor %}
   </ul>
   {% else %}
-  <p>لا توجد في هذا السجل كلمات من قائمة الميزات الأعلى أهمية.</p>
+  <p>{{ tr('لا توجد في هذا السجل كلمات من قائمة الميزات الأعلى أهمية.', 'This record has none of the top-importance terms.') }}</p>
   {% endif %}
-  <p class="caption">هذه الكلمات من أعلى الميزات أهمية للنموذج كله، وموجودة في نص هذا السجل. هي مساعدة على القراءة، فالأهمية عامة للنموذج وليست تفسيرًا لقرار هذا السجل الواحد.</p>
+  <p class="caption">{{ tr('هذه الكلمات من أعلى الميزات أهمية للنموذج كله، وموجودة في نص هذا السجل. هي مساعدة على القراءة، فالأهمية عامة للنموذج وليست تفسيرًا لقرار هذا السجل الواحد.', 'These are among the most important features for the whole model and appear in this record. They are a reading aid: the importance is global, not an explanation of this one decision.') }}</p>
 </section>
 
 {% endblock %}

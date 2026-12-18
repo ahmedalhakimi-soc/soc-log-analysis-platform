@@ -1,94 +1,98 @@
-/* Design tokens: dark SOC theme. Colors and sizes only; no data here. */
+/* AI SOC Log Analyzer: design tokens and base styles ("Porcelain Blue").
+ * A calm control room: a cool light page, white panels with soft shadows instead of borders,
+ * a deep-blue navigation column, one accent per data track:
+ *   blue  = synthetic syslog track and primary actions,
+ *   amber = real BETH track,
+ *   red / orange / light blue = high / medium / low priority.
+ * No black ground, no green theme, no purple, no grid background.
+ * Load order: theme.css (fonts, tokens, base) > layout.css (shell) > components.css (parts)
+ *             > pages.css (page-specific) > responsive.css (breakpoints). */
+
+/* IBM Plex Sans Arabic, bundled under static/fonts (SIL OFL 1.1, see static/fonts/OFL.txt)
+   so the dashboard renders the same with no internet connection. */
+@font-face { font-family: "Plex Arabic"; font-weight: 400; font-display: swap; src: url("../fonts/IBMPlexSansArabic-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Plex Arabic"; font-weight: 500 600; font-display: swap; src: url("../fonts/IBMPlexSansArabic-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Plex Arabic"; font-weight: 700 800; font-display: swap; src: url("../fonts/IBMPlexSansArabic-Bold.ttf") format("truetype"); }
+
 :root {
-  --bg: #0b1120;
-  --surface: #111a2e;
-  --surface-2: #17243d;
-  --border: #243552;
-  --text: #e6edf7;
-  --text-muted: #93a4bf;
-  --accent: #3b82f6;
-  --high: #ef4444;
-  --medium: #f59e0b;
-  --low: #22c55e;
-  --dev: #f59e0b;
-  --frozen: #60a5fa;
-  --radius: 10px;
-  --gutter: 24px;
-  --sidebar-width: 220px;
-  --font: "Segoe UI", Tahoma, system-ui, sans-serif;
+  --bg: #F2F5F9;            /* page */
+  --surface: #FFFFFF;       /* panels */
+  --surface-2: #F6F8FB;     /* quiet fills inside panels */
+  --surface-3: #EDF1F7;     /* hover / selected fills */
+  --border: #E6EBF2;        /* hairlines only */
+  --border-strong: #D3DCE8;
+  --text: #14243B;
+  --text-2: #3F5068;
+  --text-muted: #6B7A8F;
+  --text-faint: #8A97A8;
+
+  --nav: #15365E;           /* navigation column */
+  --nav-2: #1D4373;
+  --nav-text: #DCE6F4;
+  --nav-muted: #9FB3CF;
+
+  --accent: #2F6FD0;        /* blue: synthetic syslog track, primary actions */
+  --accent-strong: #1F58AE;
+  --accent-soft: #EAF1FC;
+  --real: #C9851A;          /* amber: real BETH data */
+  --real-ink: #9A6410;      /* amber text on white (contrast) */
+  --real-soft: #FBF1DD;
+  --upload: #1C8FB8;        /* cyan-blue: an uploaded file */
+  --upload-soft: #E5F4FA;
+  --analyst: #D2452E;       /* analyst mode: raw identifiers on screen */
+  --analyst-soft: #FCEBE7;
+
+  --high: #E0573F;
+  --medium: #E99A2C;
+  --low: #86AEE0;
+  --neutral: #C9D4E2;
+  --dev: #B7791F;
+  --frozen: #2F6FD0;
+
+  --radius: 18px;
+  --radius-sm: 10px;
+  --gutter: 44px;
+  --sidebar-width: 256px;
+  --shadow: 0 1px 2px rgba(20, 36, 59, 0.04), 0 8px 28px rgba(20, 36, 59, 0.06);
+  --shadow-hover: 0 2px 4px rgba(20, 36, 59, 0.05), 0 12px 32px rgba(20, 36, 59, 0.10);
+  --font: "Plex Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-html,
-body {
+html, body {
   margin: 0;
-  background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
 }
 
-a {
-  color: var(--accent);
+body { background: var(--bg); }
+
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent-strong); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+h1, h2, h3 { line-height: 1.4; color: var(--text); }
+
+code {
+  font-family: var(--mono);
+  background: var(--surface-3);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.88em;
+  color: var(--text-2);
 }
 
-.layout {
-  display: flex;
-  min-height: 100vh;
-}
+img, svg, table { max-width: 100%; }
 
-.sidebar {
-  width: var(--sidebar-width);
-  flex-shrink: 0;
-  background: var(--surface);
-  border-left: 1px solid var(--border);
-  padding: 20px 14px;
-}
+::selection { background: #CFE0F8; color: var(--text); }
 
-.brand {
-  font-weight: 700;
-  font-size: 18px;
-  margin-bottom: 20px;
-  letter-spacing: 0.5px;
-}
-
-.sidebar nav a {
-  display: block;
-  padding: 8px 12px;
-  border-radius: 8px;
-  color: var(--text-muted);
-  text-decoration: none;
-}
-
-.sidebar nav a.active,
-.sidebar nav a:hover {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.content {
-  flex: 1;
-  min-width: 0;
-  padding: var(--gutter);
-}
-
-.page-header h1 {
-  margin: 0 0 6px;
-  font-size: 24px;
-}
-
-.page-header p {
-  margin: 0 0 16px;
-  color: var(--text-muted);
-}
-
-.notice {
-  margin-top: 32px;
-  padding: 12px 16px;
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 13px;
-}
+.kpi-value, .stat-value, td { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--mono); }
+.nowrap { white-space: nowrap; }
+.muted { color: var(--text-muted); }

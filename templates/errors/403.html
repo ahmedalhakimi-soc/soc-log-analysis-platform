@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('غير مسموح', 'Not allowed') }}{% endblock %}
+{% block header %}{% endblock %}
+{% block content %}
+<section class="error-page" data-page="403">
+  <p class="error-code">403</p>
+  <h1>{{ tr('هذا الطلب غير مسموح', 'This request is not allowed') }}</h1>
+  <p class="caption">{{ tr('التصدير غير المخفي يحتاج وضع المحلل المحلي، وتأكيدًا صريحًا في صفحة التقارير، وبيانات أصلية متوفرة لهذا المصدر.', 'The unmasked export needs the local analyst mode, an explicit confirmation on the Reports page, and original fields available for this source.') }}</p>
+  <p><a href="{{ url_for('reports') }}">{{ tr('العودة إلى التقارير', 'Back to Reports') }}</a></p>
+</section>
+{% endblock %}

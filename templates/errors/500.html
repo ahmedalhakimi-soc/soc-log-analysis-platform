@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}خطأ في الخادم{% endblock %}
+{% block title %}{{ tr('خطأ في الخادم', 'Server error') }}{% endblock %}
 {% block header %}{% endblock %}
 {% block content %}
 <section class="error-page" data-page="500">
   <p class="error-code">500</p>
-  <h1>حدث خطأ داخلي في الخادم</h1>
-  <p class="caption">لم يتم عرض تفاصيل تقنية لأسباب تتعلق بالأمان.</p>
-  <p><a href="{{ url_for('index') }}">العودة إلى نظرة عامة</a></p>
+  <h1>{{ tr('حدث خطأ داخلي في الخادم', 'An internal server error occurred') }}</h1>
+  <p class="caption">{{ tr('لم يتم عرض تفاصيل تقنية لأسباب تتعلق بالأمان.', 'No technical details are shown, for security reasons.') }}</p>
+  <p><a href="{{ url_for('index') }}">{{ tr('العودة إلى لوحة المعلومات', 'Back to the dashboard') }}</a></p>
 </section>
 {% endblock %}

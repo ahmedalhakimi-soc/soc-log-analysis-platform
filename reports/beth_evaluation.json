@@ -1,0 +1,230 @@
+{
+  "dataset": "BETH (Highnam et al., 2021)",
+  "source": "https://www.kaggle.com/datasets/katehighnam/beth-dataset",
+  "model": {
+    "type": "IsolationForest",
+    "n_estimators": 100,
+    "random_state": 28,
+    "features": [
+      "is_system_process",
+      "is_system_parent",
+      "is_system_user",
+      "is_default_mount",
+      "event_id",
+      "args_num",
+      "return_sign"
+    ],
+    "fitted_on": "train"
+  },
+  "threshold": {
+    "rule": "95th percentile of validation scores (5% alert budget)",
+    "value": 0.666564,
+    "chosen_on": "validation"
+  },
+  "splits": {
+    "train": {
+      "events": 763144,
+      "sus": 1269,
+      "evil": 0,
+      "evil_share": 0.0
+    },
+    "validation": {
+      "events": 188967,
+      "sus": 786,
+      "evil": 0,
+      "evil_share": 0.0
+    },
+    "test": {
+      "events": 188967,
+      "sus": 171459,
+      "evil": 158432,
+      "evil_share": 0.8384
+    }
+  },
+  "validation": {
+    "alert_rate": 0.0504,
+    "sus": {
+      "auroc": 0.9074,
+      "average_precision": 0.0294
+    }
+  },
+  "test": {
+    "evil": {
+      "auroc": 0.8944,
+      "average_precision": 0.9789,
+      "tp": 144836,
+      "fp": 3650,
+      "fn": 13596,
+      "tn": 26885,
+      "precision": 0.9754,
+      "recall": 0.9142,
+      "f1": 0.9438,
+      "false_positive_rate": 0.1195
+    },
+    "sus": {
+      "auroc": 0.8272,
+      "average_precision": 0.9792,
+      "tp": 145828,
+      "fp": 2658,
+      "fn": 25631,
+      "tn": 14850,
+      "precision": 0.9821,
+      "recall": 0.8505,
+      "f1": 0.9116,
+      "false_positive_rate": 0.1518
+    },
+    "alert_rate": 0.7858,
+    "roc_evil": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.014,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0339,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0564,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0621,
+        "tpr": 0.0001
+      },
+      {
+        "fpr": 0.0787,
+        "tpr": 0.9141
+      },
+      {
+        "fpr": 0.1297,
+        "tpr": 0.9142
+      },
+      {
+        "fpr": 0.1328,
+        "tpr": 0.9146
+      },
+      {
+        "fpr": 0.1487,
+        "tpr": 0.9318
+      },
+      {
+        "fpr": 0.173,
+        "tpr": 0.9331
+      },
+      {
+        "fpr": 0.1811,
+        "tpr": 0.9335
+      },
+      {
+        "fpr": 0.2049,
+        "tpr": 0.935
+      },
+      {
+        "fpr": 0.2239,
+        "tpr": 0.9351
+      },
+      {
+        "fpr": 0.2329,
+        "tpr": 0.9368
+      },
+      {
+        "fpr": 0.2423,
+        "tpr": 0.9387
+      },
+      {
+        "fpr": 0.2816,
+        "tpr": 0.9393
+      },
+      {
+        "fpr": 0.3311,
+        "tpr": 0.9393
+      },
+      {
+        "fpr": 0.3602,
+        "tpr": 0.9397
+      },
+      {
+        "fpr": 0.3766,
+        "tpr": 0.94
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ]
+  },
+  "baseline_non_system_user": {
+    "evil": {
+      "tp": 157295,
+      "fp": 3956,
+      "fn": 1137,
+      "tn": 26579,
+      "precision": 0.9755,
+      "recall": 0.9928,
+      "f1": 0.9841,
+      "false_positive_rate": 0.1296
+    },
+    "sus": {
+      "tp": 161251,
+      "fp": 0,
+      "fn": 10208,
+      "tn": 17508,
+      "precision": 1.0,
+      "recall": 0.9405,
+      "f1": 0.9693,
+      "false_positive_rate": 0.0
+    }
+  },
+  "top_alert_processes": [
+    {
+      "process": "tsm",
+      "alerts": 144801,
+      "evil": 144801
+    },
+    {
+      "process": "systemd",
+      "alerts": 3037,
+      "evil": 0
+    },
+    {
+      "process": "systemd-journal",
+      "alerts": 312,
+      "evil": 0
+    },
+    {
+      "process": "systemd-user-ru",
+      "alerts": 121,
+      "evil": 0
+    },
+    {
+      "process": "systemd-logind",
+      "alerts": 73,
+      "evil": 0
+    },
+    {
+      "process": "(systemd)",
+      "alerts": 36,
+      "evil": 0
+    },
+    {
+      "process": "sshd",
+      "alerts": 20,
+      "evil": 0
+    },
+    {
+      "process": "systemd-resolve",
+      "alerts": 17,
+      "evil": 0
+    }
+  ],
+  "files_sha256": {
+    "train": "18ceb80a7eb4b71296df13e3967e074a81ed5b80c2212b044c061ac81a1797e2",
+    "validation": "5a08ec47060af1cb8bb24ba632b5db0c2b1ac783aedc72693247b87c1170192e",
+    "test": "e56aad64df13b9dde7be2d333f1f6b7da7f41596cb9b4105deb0fd051900706b"
+  },
+  "seconds": 7.47
+}

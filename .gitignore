@@ -4,3 +4,5 @@ __pycache__/
 models/
 data/generated/*.csv
 reports/*.html
+data/beth/
+.pytest_cache/

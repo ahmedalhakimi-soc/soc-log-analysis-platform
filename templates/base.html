@@ -1,53 +1,142 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="{{ lang() }}" dir="{{ page_dir }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}لوحة المتابعة{% endblock %} · محلل سجلات مركز العمليات الأمنية (AI SOC Log Analyzer)</title>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#15365E">
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}">
+<title>{% block title %}{{ tr('لوحة المعلومات', 'Dashboard') }}{% endblock %} · AI SOC Log Analyzer{{ tr(' · محلل سجلات مركز العمليات الأمنية بالذكاء الاصطناعي', '') }}</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+<script type="application/json" id="i18n">{{ js_strings|tojson }}</script>
 <script src="{{ url_for('static', filename='js/charts.js') }}" defer></script>
 {% block scripts %}{% endblock %}
 </head>
-<body>
-<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+{% set is_upload = source is defined and source and source.kind == 'upload' %}
+<body class="{{ 'mode-analyst' if analyst_on else 'mode-masked' }}">
+<a class="skip-link" href="#main">{{ tr('تخطَّ إلى المحتوى', 'Skip to content') }}</a>
 <div class="layout">
   <aside class="sidebar" id="sidebar">
     <div class="brand-row">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>مركز العمليات الأمنية <bdi dir="ltr">(AI SOC)</bdi><small>محلل سجلات النظام بالذكاء الاصطناعي</small></span>
-      </div>
-      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">القائمة</button>
+      <a class="brand" href="{{ url_for('index') }}" aria-label="{{ tr('AI SOC Log Analyzer، الصفحة الرئيسية', 'AI SOC Log Analyzer, home') }}">
+        <img class="brand-logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="40" height="40">
+        <span>
+          <span class="brand-name" dir="ltr">AI SOC Log Analyzer</span>
+          <span class="brand-sub">{{ tr('محلل سجلات مركز العمليات الأمنية بالذكاء الاصطناعي', 'AI SOC Log Analyzer') }}</span>
+        </span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">{{ tr('القائمة', 'Menu') }}</button>
     </div>
-    {% set nav = [
-      ('index', 'overview', 'نظرة عامة'),
-      ('evaluation', 'evaluation', 'تقييم النموذج'),
-      ('alerts', 'alerts', 'التنبيهات'),
-      ('clusters', 'clusters', 'التجميع بخوارزمية المتوسطات K (K-Means)'),
-      ('features', 'features', 'أهمية الميزات'),
+    {% set groups = [
+      ('', 'نظرة عامة', 'Overview', [
+        ('index', 'overview', 'لوحة المعلومات', 'Dashboard', 'M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z'),
+      ]),
+      ('track-real', 'بيانات حقيقية · BETH', 'Real data · BETH', [
+        ('anomaly', 'anomaly', 'كشف الشذوذ', 'Anomaly Detection', 'M3 12h4l2-6 4 12 2-6h6'),
+      ]),
+      ('track-synthetic', 'سجلات النظام · نموذج اصطناعي', 'Syslog · synthetic model', [
+        ('analyze', 'analyze', 'محلل السجلات', 'Log Analyzer', 'M12 16V4m0 0-4 4m4-4 4 4M5 20h14'),
+        ('alerts', 'alerts', 'الأحداث الأمنية', 'Security Events', 'M12 3 3 19h18zM12 10v4m0 3v.01'),
+        ('clusters', 'clusters', 'مجموعات الحوادث', 'Incident Groups', 'M10 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm10 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm-5 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'),
+        ('evaluation', 'evaluation', 'تقييم النموذج', 'Model Evaluation', 'M4 20V10m6 10V4m6 16v-7m4 7H3'),
+        ('features', 'features', 'أهمية الميزات', 'Feature Importance', 'M4 7h16M4 12h10M4 17h6'),
+      ]),
+      ('', 'المخرجات', 'Output', [
+        ('reports', 'reports', 'التقارير', 'Reports', 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6'),
+      ]),
     ] %}
-    <nav id="main-nav" aria-label="التنقل الرئيسي">
-      {% for endpoint, key, label in nav %}
-      <a href="{{ url_for(endpoint) }}" class="nav-{{ key }}{{ ' active' if page_key == key }}"{% if page_key == key %} aria-current="page"{% endif %}>{% if key == 'clusters' %}التجميع بخوارزمية المتوسطات K <bdi dir="ltr">(K-Means)</bdi>{% else %}{{ label }}{% endif %}</a>
+    <nav id="main-nav" aria-label="{{ tr('التنقل الرئيسي', 'Main navigation') }}">
+      {% for gcls, gar, gen, items in groups %}
+      <div class="nav-group {{ gcls }}">
+        <p class="nav-group-title">{{ tr(gar, gen) }}</p>
+        {% for endpoint, key, ar, en, icon in items %}
+        <a href="{{ url_for(endpoint, **nav_args) }}" class="nav-{{ key }}{{ ' active' if page_key == key }}"{% if page_key == key %} aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg><span>{{ tr(ar, en) }}{% if lang() != 'en' %} <bdi class="nav-en" dir="ltr">{{ en }}</bdi>{% endif %}</span></a>
+        {% endfor %}
+      </div>
       {% endfor %}
+      <div class="lang-switch" role="group" aria-label="{{ tr('اللغة', 'Language') }}">
+        <a href="{{ url_for('set_lang', code='ar', next=here) }}" class="{{ 'active' if lang() == 'ar' }}" lang="ar" hreflang="ar"{% if lang() == 'ar' %} aria-current="true"{% endif %}>العربية</a>
+        <a href="{{ url_for('set_lang', code='en', next=here) }}" class="{{ 'active' if lang() == 'en' }}" lang="en" hreflang="en"{% if lang() == 'en' %} aria-current="true"{% endif %}>English</a>
+      </div>
     </nav>
     <div class="sidebar-foot">
+      {% if is_upload %}
+      <span class="dot upload" aria-hidden="true"></span>
+      {{ tr('ملف مرفوع', 'Uploaded file') }}: <bdi dir="ltr">{{ source.name }}</bdi>
+      <a class="source-reset" href="{{ url_for(request.endpoint if request.endpoint in ('index', 'alerts', 'clusters', 'reports') else 'index') }}">{{ tr('العودة إلى بيانات التطوير', 'Back to development data') }}</a>
+      {% else %}
       <span class="dot frozen" aria-hidden="true"></span>
-      نتائج مجمّدة
+      {{ tr('نتائج مجمّدة، تعمل محليًا', 'Frozen results, running locally') }}
+      {% endif %}
     </div>
   </aside>
   <main class="content" id="main">
-    <div class="frozen-banner" role="note">
-      <strong>نتائج مجمّدة، ليست بيانات لحظية.</strong>
-      كل الأرقام مقروءة من ملفات <bdi dir="ltr">reports/</bdi> المحفوظة بعد التقييم النهائي، ولا يُعاد تدريب أي نموذج أو تقييمه أثناء العرض.
+    <div class="topbar">
+      <div class="track-chips">
+        {% if page_key == 'anomaly' %}
+        <span class="track-chip real">{{ tr('بيانات حقيقية: BETH', 'Real data: BETH') }}</span>
+        {% elif page_key == 'overview' and not is_upload %}
+        <span class="track-chip real">{{ tr('بيانات حقيقية: BETH', 'Real data: BETH') }}</span>
+        <span class="track-chip synthetic">{{ tr('سجلات اصطناعية', 'Synthetic logs') }}</span>
+        {% elif is_upload %}
+        <span class="track-chip upload">{{ tr('ملف مرفوع', 'Uploaded file') }}</span>
+        {% else %}
+        <span class="track-chip synthetic">{{ tr('سجلات اصطناعية', 'Synthetic logs') }}</span>
+        {% endif %}
+      </div>
+      {% if analyst_on %}
+      <form class="mode-switch" method="post" action="{{ url_for('analyst_mode') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="next" value="{{ here }}">
+        <span class="mode-state"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5c-1.7-4.4-6-7.5-11-7.5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>{{ tr('وضع المحلل: البيانات الحساسة ظاهرة', 'Analyst mode: sensitive data shown') }}</span>
+        <button class="btn danger small" type="submit" name="action" value="off">{{ tr('إخفاء البيانات الحساسة', 'Hide sensitive data') }}</button>
+      </form>
+      {% else %}
+      <div class="mode-switch">
+        <span class="mode-state"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9zm-8 0V7a3 3 0 0 1 6 0v2z"/></svg>{{ tr('العرض المخفي', 'Masked view') }}</span>
+        <a class="btn small" href="{{ url_for('analyst_mode', next=here) }}">{{ tr('وضع المحلل المحلي', 'Local analyst mode') }}</a>
+      </div>
+      {% endif %}
     </div>
+    {% if analyst_on %}
+    <div class="analyst-banner" role="note">
+      <span><strong>{{ tr('وضع المحلل المحلي مفعّل.', 'Local analyst mode is on.') }}</strong>
+      {{ tr('تظهر عناوين IP وأسماء المستخدمين والنص الأصلي ومعرّفات أجهزة BETH حيث تتوفر. لا تشارك الشاشة أو لقطاتها.', 'IP addresses, user names, raw log text and BETH host ids are shown where available. Do not share the screen or screenshots.') }}</span>
+    </div>
+    {% endif %}
+    {% if is_upload %}
+    <div class="frozen-banner upload-banner" role="note">
+      <strong>{{ tr('تحليل ملف مرفوع:', 'Uploaded file analysis:') }} <bdi dir="ltr">{{ source.name }}</bdi></strong>
+      {{ tr('حُلّل محليًا بالنماذج المجمّدة دون إعادة تدريب، ولم يُرسل أي شيء إلى الإنترنت. نتائج الاختبار المستقل في صفحة تقييم النموذج لا تتغير.',
+            'Analysed locally with the frozen models, without retraining; nothing was sent to the internet. The independent test results on the evaluation page do not change.') }}
+    </div>
+    {% else %}
+    <div class="frozen-banner" role="note">
+      {% if lang() == 'en' %}
+      <strong>Frozen results, not live data.</strong>
+      Every number is read from the files in <bdi dir="ltr">reports/</bdi> saved by the real model runs; no model is retrained or re-evaluated while the dashboard runs.
+      {% else %}
+      <strong>نتائج مجمّدة، ليست بيانات لحظية.</strong>
+      كل الأرقام مقروءة من ملفات <bdi dir="ltr">reports/</bdi> الناتجة من تشغيل النماذج الحقيقي، ولا يُعاد تدريب أي نموذج أو تقييمه أثناء العرض.
+      {% endif %}
+    </div>
+    {% endif %}
     <header class="page-header">{% block header %}{% endblock %}</header>
     {% block content %}{% endblock %}
     <footer class="notice">
-      بيانات اصطناعية تُستخدم في بيئة أكاديمية، ولا تمثل شبكة أو نظامًا حقيقيًا. تُعرض النصوص بعد الإخفاء فقط: لا عناوين شبكة (<bdi dir="ltr">IP</bdi>) ولا أسماء مستخدمين.
+      {% if page_key == 'anomaly' %}
+      {{ tr('هذه الصفحة تعرض بيانات حقيقية (BETH) من أجهزة طُعم بحثية منشورة. أسماء الأجهزة ومعرّفات العمليات مخفية إلا في وضع المحلل المحلي.', 'This page shows real data (BETH) from published research honeypots. Host names and process ids are hidden except in the local analyst mode.') }}
+      {% elif page_key == 'overview' %}
+      {{ tr('مساران منفصلان: بيانات BETH الحقيقية لكشف الشذوذ، وسجلات نظام اصطناعية للتصنيف والتجميع. لا تُخلط أرقامهما.', 'Two separate tracks: real BETH data for anomaly detection, and synthetic syslog records for classification and grouping. Their numbers are never mixed.') }}
+      {% elif lang() == 'en' %}
+      Synthetic data for an academic setting; it does not represent a real network or system. Log text is shown masked{% if not analyst_on %} only: no network addresses (<bdi dir="ltr">IP</bdi>) and no user names{% endif %}.
+      {% else %}
+      بيانات اصطناعية تُستخدم في بيئة أكاديمية، ولا تمثل شبكة أو نظامًا حقيقيًا. تُعرض النصوص بعد الإخفاء{% if not analyst_on %} فقط: لا عناوين شبكة (<bdi dir="ltr">IP</bdi>) ولا أسماء مستخدمين{% endif %}.
+      {% endif %}
     </footer>
   </main>
 </div>
