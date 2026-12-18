@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة المعلومات · AI SOC Log Analyzer · نموذج 2</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><img src="logo.svg" alt=""><span class="t">AI SOC Log Analyzer</span><button class="menu-btn" aria-expanded="false" aria-controls="side">القائمة</button></header>
+<div class="shell">
+<aside class="side" id="side">
+  <a class="brand" href="index.html"><img src="logo.svg" alt=""><span><strong>AI SOC Log Analyzer</strong><span>محلل سجلات مركز العمليات الأمنية بالذكاء الاصطناعي</span></span></a>
+  <nav aria-label="القائمة الرئيسية">
+    <a href="index.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>لوحة المعلومات</span></a>
+    <h6>بيانات حقيقية · BETH</h6>
+    <a href="beth.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>كشف الشذوذ</span><span class="dot"></span></a>
+    <h6>سجلات النظام · نموذج اصطناعي</h6>
+    <a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 20h14"/></svg><span>محلل السجلات</span></a>
+    <a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 19h18zM12 10v4m0 3v.01"/></svg><span>الأحداث الأمنية</span></a>
+    <a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="17" r="3"/></svg><span>مجموعات الحوادث</span></a>
+    <a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/></svg><span>تقييم النموذج</span></a>
+    <h6>المخرجات</h6>
+    <a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg><span>التقارير</span></a>
+  </nav>
+  <div class="side-foot">
+    <div class="lang"><a class="on" href="#">العربية</a><a href="#">English</a></div>
+    <div>العرض مخفي · وضع المحلل مطفأ</div>
+  </div>
+</aside>
+<main>
+  <div class="head">
+    <div><h1>لوحة المعلومات</h1><p>مساران منفصلان: كشف الشذوذ على بيانات حقيقية، وتصنيف سجلات نظام اصطناعية. لا تُقارن أرقام أحدهما بالآخر.</p></div>
+    <span class="status"><i></i>نتائج مجمّدة من ملفات reports</span>
+  </div>
+
+  <div class="row two">
+    <article class="panel hero real">
+      <span class="label"><i><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></i>بيانات حقيقية · BETH</span>
+      <h2>كشف الشذوذ في أحداث العمليات</h2>
+      <p>غابة العزل بلا تسميات، قُيّمت مرة واحدة على <span data-k="beth.splits.test.events|int"></span> حدث.</p>
+      <div class="big"><b data-k="beth.test.auroc|f4"></b><span>AUROC</span></div>
+      <div class="pair">
+        <div><b data-k="beth.test.recall|f4"></b><span>الاسترجاع</span></div>
+        <div><b data-k="beth.test.false_positive_rate|f4"></b><span>الإنذار الكاذب</span></div>
+        <a href="beth.html">عرض BETH ←</a>
+      </div>
+    </article>
+    <article class="panel hero synthetic">
+      <span class="label"><i><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7"/></svg></i>سجلات النظام · نموذج اصطناعي</span>
+      <h2>تصنيف السجلات وأولويتها</h2>
+      <p>الغابة العشوائية على <span data-k="syslog.test|int"></span> سجل اختبار بصياغات جديدة.</p>
+      <div class="big"><b data-k="syslog.macro_f1|f4"></b><span>Macro F1</span></div>
+      <div class="pair">
+        <div><b data-k="syslog.accuracy|f4"></b><span>الدقة</span></div>
+        <div><b data-k="syslog.baseline_f1|f4"></b><span>خط الأساس</span></div>
+        <a href="#">تقييم النموذج ←</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="row wide">
+    <section class="panel">
+      <h2>الفئات المتوقعة</h2>
+      <p class="sub">الأحمر للفئات الأمنية المشبوهة. سجلات التطوير، للعرض فقط.</p>
+      <div data-chart="classes"></div>
+    </section>
+    <section class="panel">
+      <h2>أولويات المراجعة</h2>
+      <p class="sub">حسب قواعد الأولوية القابلة للتفسير.</p>
+      <div data-chart="donut"></div>
+    </section>
+  </div>
+
+  <div class="row">
+    <section class="panel">
+      <h2>تنبيهات مرتفعة الأولوية</h2>
+      <p class="sub">أول ستة تنبيهات، والنص بعد إخفاء العناوين والمستخدمين.</p>
+      <ul class="alerts" data-chart="alerts"></ul>
+    </section>
+  </div>
+  <p class="foot">لا يُعاد تدريب أي نموذج أثناء العرض. كل رقم مقروء من ملفات النتائج.</p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كشف الشذوذ · BETH · AI SOC Log Analyzer · نموذج 1</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><img src="logo.svg" alt=""><span class="t">AI SOC Log Analyzer</span><button class="menu-btn" aria-expanded="false" aria-controls="side">القائمة</button></header>
+<div class="shell">
+<aside class="side" id="side">
+  <a class="brand" href="index.html"><img src="logo.svg" alt=""><span><strong>AI SOC Log Analyzer</strong><span>محلل سجلات مركز العمليات الأمنية بالذكاء الاصطناعي</span></span></a>
+  <nav aria-label="القائمة الرئيسية">
+    <a href="index.html">لوحة المعلومات</a>
+    <h6>بيانات حقيقية</h6>
+    <a href="beth.html" class="on" aria-current="page">كشف الشذوذ<span class="tag">BETH</span></a>
+    <h6>سجلات النظام · نموذج اصطناعي</h6>
+    <a href="#">محلل السجلات</a>
+    <a href="#">الأحداث الأمنية</a>
+    <a href="#">مجموعات الحوادث</a>
+    <a href="#">تقييم النموذج</a>
+    <h6>المخرجات</h6>
+    <a href="#">التقارير</a>
+  </nav>
+  <div class="side-foot">
+    <p><a class="on" href="#">العربية</a><a href="#">English</a></p>
+    <p>العرض مخفي · وضع المحلل مطفأ</p>
+  </div>
+</aside>
+<main>
+  <p class="eyebrow">بيانات حقيقية · BETH</p>
+  <h1>كشف الشذوذ على أحداث حقيقية</h1>
+  <p class="lead">أحداث نواة نظام من أجهزة طُعم بحثية، وكل حدث موسوم بشريًا. النموذج لم يرَ أي تسمية: تدرّب على <span data-k="beth.splits.train.events|int"></span> حدث سليم، وحُددت عتبته على التحقق، وقُيّم مرة واحدة.</p>
+
+  <div class="kpi-row">
+    <div class="metric"><b data-k="beth.test.auroc|f4"></b><span>AUROC، المقياس الرئيسي</span></div>
+    <div class="metric"><b data-k="beth.test.recall|f4"></b><span>الاسترجاع</span></div>
+    <div class="metric"><b data-k="beth.test.precision|f4"></b><span>الدقة الموجبة</span></div>
+    <div class="metric"><b data-k="beth.test.false_positive_rate|f4"></b><span>الإنذار الكاذب</span></div>
+  </div>
+  <p class="quote">نسبة الأحداث الخبيثة في الاختبار <span data-ratio="beth.splits.test.evil/beth.splits.test.events"></span>، لذلك تقترب الدقة الموجبة من الصدفة. نقرأ AUROC أولًا، ثم الاسترجاع والإنذار الكاذب.</p>
+
+  <section>
+    <h2>أين تقع العتبة؟</h2>
+    <p class="sub">نسبة كل مجموعة في كل فئة من درجة الشذوذ. ما يمين الخط ينبَّه عليه.</p>
+    <div class="split">
+      <div data-chart="hist"></div>
+      <div><h3>منحنى ROC</h3><div data-chart="roc"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split pair">
+      <div>
+        <h2>مصفوفة الالتباس</h2>
+        <p class="sub">على ملف الاختبار.</p>
+        <div data-chart="cm"></div>
+      </div>
+      <div>
+        <h2>مقارنة صادقة</h2>
+        <p class="sub">قاعدة بسيطة بلا تعلّم تتفوق في F1 عند العتبة.</p>
+        <div data-chart="compare"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>العمليات الأكثر إثارة للتنبيه</h2>
+    <p class="sub">الهجوم في الاختبار متركز في عملية واحدة.</p>
+    <div data-chart="processes"></div>
+  </section>
+
+  <section>
+    <h2>حدود النتيجة</h2>
+    <ul class="limits">
+      <li>بيئة طُعم واحدة؛ لا تُعمَّم على شبكة إنتاجية دون اختبار جديد.</li>
+      <li>نسبة التنبيه على الاختبار <span data-k="beth.test_rate|pct"></span> مقابل <span data-k="beth.val_rate|pct"></span> على التحقق: السلوك السليم في جهاز الاختبار يختلف.</li>
+      <li>أرقام BETH لا تُقارن بأرقام سجلات النظام الاصطناعية.</li>
+    </ul>
+  </section>
+  <p class="foot">المصدر: Highnam وآخرون، 2021. النتائج من reports/beth_evaluation.json وreports/beth_views.json.</p>
+</main>
+</div>
+</body>
+</html>
