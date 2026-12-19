@@ -169,10 +169,37 @@ def parse_csv(text):
     return df[keep].reset_index(drop=True)
 
 
+def parse_timestamps(values):
+    """Parse upload timestamps without depending on the pandas version.
+
+    `format="mixed"` exists only in pandas >= 2.0; on older pandas (for example a
+    Python 3.8 environment) it turns every value into NaT, so every row was
+    rejected. Here the common case ("2026-12-08 00:06:57") is parsed in one go,
+    and only the leftovers are retried one by one, which accepts mixed formats
+    on any pandas version. Values that are not dates stay NaT."""
+    text = pd.Series(values, dtype=object).astype(str).str.strip()
+    stamps = pd.to_datetime(text, errors="coerce", format="%Y-%m-%d %H:%M:%S")
+    if not stamps.isna().any():
+        return stamps
+    values = []
+    for value, raw in zip(stamps, text):
+        if pd.isna(value) and raw:
+            try:
+                value = pd.Timestamp(raw)
+            except (ValueError, TypeError, OverflowError):
+                value = pd.NaT
+        if pd.isna(value):
+            values.append(pd.NaT)
+        else:
+            value = pd.Timestamp(value)
+            values.append(value.tz_localize(None) if value.tzinfo is not None else value)
+    return pd.Series(pd.to_datetime(values), index=text.index)
+
+
 def validate_values(df):
     """Every row must be usable by the frozen model as-is; nothing is guessed."""
     bad = []
-    stamps = pd.to_datetime(df["timestamp"].str.strip(), errors="coerce", format="mixed")
+    stamps = parse_timestamps(df["timestamp"])
     for i in range(len(df)):
         line = i + 2  # header is line 1
         if pd.isna(stamps.iloc[i]):
@@ -259,7 +286,7 @@ def analyze_frame(df, stamps=None):
     """Predict class, cluster and priority for validated rows. Returns a frame in
     the dashboard's row format plus timestamp, confidence and optional process."""
     if stamps is None:
-        stamps = pd.to_datetime(df["timestamp"].str.strip(), errors="coerce", format="mixed")
+        stamps = parse_timestamps(df["timestamp"])
     users = _known_values(df, "user", 2)
     ips = _known_values(df, "source_ip", 7) + _known_values(df, "dest_ip", 7)
 

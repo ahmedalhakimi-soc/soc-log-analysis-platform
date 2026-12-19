@@ -174,6 +174,25 @@ def test_invalid_values_report_line_numbers(client):
     assert "السطر 4 (repetition_count)" in body and "السطر 6 (timestamp)" in body
 
 
+def test_parse_timestamps_accepts_generated_and_mixed_formats():
+    values = pd.Series(["2026-12-08 00:06:57", " 2026-12-08 00:08:06 ", "2026-12-08T00:15:04",
+                        "2026-12-08 00:26:09+00:00", "not a date", ""])
+    stamps = analyzer.parse_timestamps(values)
+    assert stamps.iloc[0] == pd.Timestamp("2026-12-08 00:06:57")
+    assert stamps.iloc[1] == pd.Timestamp("2026-12-08 00:08:06")
+    assert stamps.iloc[2] == pd.Timestamp("2026-12-08 00:15:04")
+    assert stamps.iloc[3] == pd.Timestamp("2026-12-08 00:26:09")
+    assert pd.isna(stamps.iloc[4]) and pd.isna(stamps.iloc[5])
+
+
+def test_generated_test_logs_upload_passes_validation():
+    """Regression: every row of data/generated/test_logs.csv was rejected (timestamp)."""
+    text = analyzer.decode_csv((ROOT / "data" / "generated" / "test_logs.csv").read_bytes())
+    df = analyzer.parse_csv(text)
+    stamps = analyzer.validate_values(df)
+    assert stamps.notna().all()
+
+
 def test_empty_and_header_only_files(client):
     assert "الملف فارغ" in upload(client, b"").get_data(as_text=True)
     header = b"timestamp,protocol,service,event_text,repetition_count,failed_login_count\n"
