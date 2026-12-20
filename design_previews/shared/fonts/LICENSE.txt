@@ -1,3 +1,0 @@
-These fonts are from the Google Fonts repository (github.com/google/fonts) under the
-SIL Open Font License 1.1: IBM Plex Sans Arabic, Noto Naskh Arabic, Noto Kufi Arabic,
-Readex Pro, Tajawal. They are bundled so the previews render the same offline.

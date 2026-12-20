@@ -1,8 +1,6 @@
 .venv/
 __pycache__/
 *.pyc
-models/
-data/generated/*.csv
 reports/*.html
 data/beth/
 .pytest_cache/
@@ -10,3 +8,4 @@ data/beth/
 .env.*
 !.env.example
 *.log
+design_previews/

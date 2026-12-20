@@ -1,0 +1,601 @@
+record_id,timestamp,protocol,source_ip,dest_ip,service,user,event_text,repetition_count,failed_login_count,event_class,severity,scenario
+TST-0001,2026-12-08 00:06:57,UDP,203.0.113.247,10.0.3.210,web-admin,user39,heartbeat exchanged between 203.0.113.247 and 10.0.3.210 on web-admin,1,0,routine_connection,low,standard
+TST-0002,2026-12-08 00:08:06,TCP,192.0.2.218,10.0.1.214,db,anonymous,file request escapes docroot via ..%2f sequence from 192.0.2.218,1,0,path_traversal_attempt,high,standard
+TST-0003,2026-12-08 00:15:04,TCP,172.16.25.205,10.0.0.124,web-admin,user23,heartbeat exchanged between 172.16.25.205 and 10.0.0.124 on web-admin,3,0,routine_connection,low,standard
+TST-0004,2026-12-08 00:26:09,TCP,172.16.18.36,10.0.2.235,ftp,user19,login accepted: account user19 via ftp from 172.16.18.36,2,0,successful_login,low,standard
+TST-0005,2026-12-08 00:28:20,TCP,198.51.100.60,10.0.1.139,db,user26,flow closed 198.51.100.60 -> 10.0.1.139 proto=TCP bytes=34361,3,0,routine_connection,low,standard
+TST-0006,2026-12-08 00:29:16,TCP,172.16.10.170,10.0.1.91,ftp,user01,heartbeat exchanged between 172.16.10.170 and 10.0.1.91 on ftp,1,0,routine_connection,low,standard
+TST-0007,2026-12-08 00:35:44,UDP,172.16.14.109,10.0.1.230,http,user24,login accepted: account user24 via http from 172.16.14.109,3,0,successful_login,low,standard
+TST-0008,2026-12-08 00:58:21,UDP,172.16.11.14,10.0.3.190,http,user04,rejected password for user04 origin=172.16.11.14 service=http,1,2,failed_login,medium,standard
+TST-0009,2026-12-08 00:59:33,UDP,203.0.113.55,10.0.3.150,db,user38,flow closed 203.0.113.55 -> 10.0.3.150 proto=UDP bytes=15690,1,0,routine_connection,low,standard
+TST-0010,2026-12-08 01:02:01,UDP,192.0.2.225,10.0.1.212,web-admin,user38,nightly export opened 28 sessions to 10.0.1.212 within a minute,28,0,routine_connection,low,near_miss
+TST-0011,2026-12-08 01:09:38,TCP,172.16.16.173,10.0.1.40,http,user18,logon denied for user18: credential mismatch from 172.16.16.173,1,1,failed_login,medium,standard
+TST-0012,2026-12-08 01:09:42,TCP,172.16.5.169,10.0.2.208,ssh,user11,rejected password for user11 origin=172.16.5.169 service=ssh,3,2,failed_login,medium,standard
+TST-0013,2026-12-08 01:17:38,TCP,203.0.113.27,10.0.0.130,smtp,user39,metadata update applied to /etc/passwd by user39,1,0,file_modification,medium,standard
+TST-0014,2026-12-08 01:18:22,UDP,172.16.11.191,10.0.1.41,smtp,user11,heartbeat exchanged between 172.16.11.191 and 10.0.1.41 on smtp,3,0,routine_connection,low,standard
+TST-0015,2026-12-08 01:25:44,TCP,172.16.5.36,10.0.3.147,web-admin,user12,half-open probes from 172.16.5.36 across 10.0.3.147 port range,55,0,port_scanning,high,standard
+TST-0016,2026-12-08 01:31:45,TCP,172.16.11.197,10.0.1.47,ssh,user20,request parameter holds OR 1 = 1 marker from 172.16.11.197 to ssh,3,0,sql_injection_attempt,high,standard
+TST-0017,2026-12-08 01:34:19,UDP,172.16.3.75,10.0.3.40,ssh,user24,metadata update applied to /var/log/app.log by user24,3,0,file_modification,medium,standard
+TST-0018,2026-12-08 01:39:25,UDP,172.16.18.135,10.0.1.130,db,user34,content of /home/user/report.docx rewritten by user34,3,0,file_modification,medium,standard
+TST-0019,2026-12-08 01:45:40,TCP,172.16.10.146,10.0.3.213,http,user06,session established for user06 service=http remote=172.16.10.146,2,0,successful_login,low,standard
+TST-0020,2026-12-08 01:57:27,TCP,203.0.113.53,10.0.2.137,vpn,user27,half-open probes from 203.0.113.53 across 10.0.2.137 port range,77,0,port_scanning,high,standard
+TST-0021,2026-12-08 01:58:24,TCP,198.51.100.134,10.0.1.240,http,user29,logon denied for user29: credential mismatch from 198.51.100.134,1,1,failed_login,medium,standard
+TST-0022,2026-12-08 02:02:03,TCP,172.16.13.62,10.0.0.214,ssh,user33,user user33 succeeded after 3 mistyped passwords on ssh,2,3,successful_login,low,near_miss
+TST-0023,2026-12-08 02:06:16,UDP,172.16.30.47,10.0.0.3,ftp,user22,metadata update applied to /var/www/config.php by user22,1,0,file_modification,medium,standard
+TST-0024,2026-12-08 02:07:09,TCP,198.51.100.155,10.0.0.171,web-admin,user10,heartbeat exchanged between 198.51.100.155 and 10.0.0.171 on web-admin,2,0,routine_connection,low,standard
+TST-0025,2026-12-08 02:32:30,TCP,172.16.29.213,10.0.3.244,db,user06,rejected password for user06 origin=172.16.29.213 service=db,2,2,failed_login,medium,standard
+TST-0026,2026-12-08 02:44:29,UDP,172.16.28.9,10.0.2.208,db,user36,session established for user36 service=db remote=172.16.28.9,1,0,successful_login,low,standard
+TST-0027,2026-12-08 02:45:02,UDP,198.51.100.250,10.0.3.15,smtp,user30,heartbeat exchanged between 198.51.100.250 and 10.0.3.15 on smtp,2,0,routine_connection,low,standard
+TST-0028,2026-12-08 02:55:01,UDP,192.0.2.67,10.0.1.190,web-admin,user29,session established for user29 service=web-admin remote=192.0.2.67,3,0,successful_login,low,standard
+TST-0029,2026-12-08 03:08:08,TCP,192.0.2.13,10.0.3.19,ftp,user17,rejected password for user17 origin=192.0.2.13 service=ftp,1,3,failed_login,medium,standard
+TST-0030,2026-12-08 03:11:26,TCP,172.16.1.79,10.0.3.44,http,user10,flow closed 172.16.1.79 -> 10.0.3.44 proto=TCP bytes=33007,1,0,routine_connection,low,standard
+TST-0031,2026-12-08 03:15:54,UDP,172.16.24.57,10.0.3.38,db,user01,content of /home/user/report.docx rewritten by user01,2,0,file_modification,medium,standard
+TST-0032,2026-12-08 03:22:10,UDP,192.0.2.22,10.0.0.121,ssh,user19,metadata update applied to /home/user/report.docx by user19,1,0,file_modification,medium,standard
+TST-0033,2026-12-08 03:23:22,TCP,172.16.29.213,10.0.1.201,http,user40,request parameter holds OR 1 = 1 marker from 172.16.29.213 to http,4,0,sql_injection_attempt,high,standard
+TST-0034,2026-12-08 03:45:26,UDP,172.16.6.146,10.0.0.128,smtp,user13,flow closed 172.16.6.146 -> 10.0.0.128 proto=UDP bytes=15966,3,0,routine_connection,low,standard
+TST-0035,2026-12-08 03:57:12,TCP,172.16.11.178,10.0.1.10,ftp,user32,heartbeat exchanged between 172.16.11.178 and 10.0.1.10 on ftp,1,0,routine_connection,low,standard
+TST-0036,2026-12-08 04:01:32,TCP,172.16.30.55,10.0.2.78,smtp,user13,flow closed 172.16.30.55 -> 10.0.2.78 proto=TCP bytes=5170,2,0,routine_connection,low,standard
+TST-0037,2026-12-08 04:09:50,TCP,172.16.14.203,10.0.0.230,ssh,anonymous,resource path climbs with dot-dot segments from 172.16.14.203,3,0,path_traversal_attempt,high,standard
+TST-0038,2026-12-08 04:10:57,UDP,198.51.100.192,10.0.0.239,web-admin,user14,heartbeat exchanged between 198.51.100.192 and 10.0.0.239 on web-admin,2,0,routine_connection,low,standard
+TST-0039,2026-12-08 04:20:04,TCP,203.0.113.24,10.0.2.239,ftp,user31,rejected password for user31 origin=203.0.113.24 service=ftp,1,3,failed_login,medium,standard
+TST-0040,2026-12-08 04:20:27,TCP,203.0.113.194,10.0.0.158,web-admin,user30,10 consecutive wrong passwords for user30 from 203.0.113.194 on web-admin,54,10,password_guessing,high,standard
+TST-0041,2026-12-08 04:47:13,UDP,172.16.15.239,10.0.0.170,db,user33,rejected password for user33 origin=172.16.15.239 service=db,2,1,failed_login,medium,standard
+TST-0042,2026-12-08 04:51:20,TCP,198.51.100.31,10.0.0.191,db,user19,flow closed 198.51.100.31 -> 10.0.0.191 proto=TCP bytes=15726,2,0,routine_connection,low,standard
+TST-0043,2026-12-08 05:02:32,UDP,172.16.7.197,10.0.1.210,ssh,user10,nightly export opened 17 sessions to 10.0.1.210 within a minute,17,0,routine_connection,low,near_miss
+TST-0044,2026-12-08 05:04:20,TCP,192.0.2.140,10.0.2.7,vpn,user01,23 consecutive wrong passwords for user01 from 192.0.2.140 on vpn,37,23,password_guessing,high,standard
+TST-0045,2026-12-08 05:04:23,UDP,192.0.2.24,10.0.0.48,web-admin,user34,metadata update applied to /home/user/report.docx by user34,1,0,file_modification,medium,standard
+TST-0046,2026-12-08 05:08:37,TCP,172.16.22.178,10.0.1.90,vpn,user30,logon denied for user30: credential mismatch from 172.16.22.178,3,3,failed_login,medium,standard
+TST-0047,2026-12-08 05:10:39,TCP,172.16.17.225,10.0.3.155,ftp,user10,"input carries UNION ALL SELECT fragment, origin 172.16.17.225",1,0,sql_injection_attempt,high,standard
+TST-0048,2026-12-08 05:12:16,TCP,192.0.2.91,10.0.2.119,vpn,user36,login accepted: account user36 via vpn from 192.0.2.91,2,0,successful_login,low,standard
+TST-0049,2026-12-08 05:19:47,TCP,172.16.14.15,10.0.2.205,ftp,user06,rejected password for user06 origin=172.16.14.15 service=ftp,3,3,failed_login,medium,standard
+TST-0050,2026-12-08 05:19:55,TCP,198.51.100.109,10.0.0.189,db,user12,half-open probes from 198.51.100.109 across 10.0.0.189 port range,17,0,port_scanning,high,standard
+TST-0051,2026-12-08 05:21:32,TCP,203.0.113.66,10.0.2.27,ssh,user19,"203.0.113.66 touched ports 1006,451,286,1008 on 10.0.2.27 in one sweep",65,0,port_scanning,high,standard
+TST-0052,2026-12-08 05:30:51,TCP,203.0.113.3,10.0.0.158,http,user18,logon denied for user18: credential mismatch from 203.0.113.3,3,1,failed_login,medium,standard
+TST-0053,2026-12-08 05:34:30,UDP,198.51.100.26,10.0.1.146,ftp,user25,heartbeat exchanged between 198.51.100.26 and 10.0.1.146 on ftp,1,0,routine_connection,low,standard
+TST-0054,2026-12-08 05:42:37,TCP,198.51.100.51,10.0.0.33,http,user05,session established for user05 service=http remote=198.51.100.51,2,0,successful_login,low,standard
+TST-0055,2026-12-08 05:44:50,TCP,172.16.25.44,10.0.0.20,http,user35,heartbeat exchanged between 172.16.25.44 and 10.0.0.20 on http,1,0,routine_connection,low,standard
+TST-0056,2026-12-08 05:52:30,UDP,172.16.30.4,10.0.0.180,ssh,user34,session established for user34 service=ssh remote=172.16.30.4,3,0,successful_login,low,standard
+TST-0057,2026-12-08 05:56:39,UDP,172.16.19.128,10.0.0.136,http,user25,heartbeat exchanged between 172.16.19.128 and 10.0.0.136 on http,3,0,routine_connection,low,standard
+TST-0058,2026-12-08 06:04:12,TCP,192.0.2.163,10.0.2.25,ssh,anonymous,file request escapes docroot via ..%2f sequence from 192.0.2.163,2,0,path_traversal_attempt,high,standard
+TST-0059,2026-12-08 06:10:56,TCP,203.0.113.184,10.0.0.231,http,user05,nightly export opened 34 sessions to 10.0.0.231 within a minute,34,0,routine_connection,low,near_miss
+TST-0060,2026-12-08 06:13:10,TCP,203.0.113.56,10.0.1.25,web-admin,anonymous,file request escapes docroot via ..%2f sequence from 203.0.113.56,1,0,path_traversal_attempt,high,standard
+TST-0061,2026-12-08 06:15:07,UDP,198.51.100.83,10.0.2.28,vpn,user35,content of /srv/app/settings.ini rewritten by user35,2,0,file_modification,medium,standard
+TST-0062,2026-12-08 06:20:18,TCP,203.0.113.180,10.0.2.76,web-admin,user38,29 consecutive wrong passwords for user38 from 203.0.113.180 on web-admin,46,29,password_guessing,high,standard
+TST-0063,2026-12-08 06:20:19,TCP,172.16.15.232,10.0.2.205,http,user08,heartbeat exchanged between 172.16.15.232 and 10.0.2.205 on http,3,0,routine_connection,low,standard
+TST-0064,2026-12-08 06:32:32,UDP,192.0.2.63,10.0.3.233,db,user10,login accepted: account user10 via db from 192.0.2.63,1,0,successful_login,low,standard
+TST-0065,2026-12-08 06:47:09,TCP,198.51.100.231,10.0.0.119,vpn,user26,metadata update applied to /home/user/report.docx by user26,3,0,file_modification,medium,standard
+TST-0066,2026-12-08 06:49:39,UDP,198.51.100.184,10.0.1.232,vpn,user30,metadata update applied to /etc/passwd by user30,1,0,file_modification,medium,standard
+TST-0067,2026-12-08 06:56:40,TCP,172.16.3.235,10.0.0.211,web-admin,user17,heartbeat exchanged between 172.16.3.235 and 10.0.0.211 on web-admin,1,0,routine_connection,low,standard
+TST-0068,2026-12-08 07:07:06,TCP,198.51.100.158,10.0.0.90,ftp,user05,content of /home/user/report.docx rewritten by user05,2,0,file_modification,medium,standard
+TST-0069,2026-12-08 07:09:15,UDP,192.0.2.184,10.0.1.114,vpn,user04,heartbeat exchanged between 192.0.2.184 and 10.0.1.114 on vpn,2,0,routine_connection,low,standard
+TST-0070,2026-12-08 07:09:34,TCP,198.51.100.84,10.0.3.99,smtp,user22,"input carries UNION ALL SELECT fragment, origin 198.51.100.84",5,0,sql_injection_attempt,high,standard
+TST-0071,2026-12-08 07:15:46,TCP,198.51.100.51,10.0.2.114,web-admin,user21,request parameter holds OR 1 = 1 marker from 198.51.100.51 to web-admin,3,0,sql_injection_attempt,high,standard
+TST-0072,2026-12-08 07:23:23,UDP,172.16.2.190,10.0.1.55,vpn,user10,session established for user10 service=vpn remote=172.16.2.190,3,0,successful_login,low,standard
+TST-0073,2026-12-08 07:23:36,TCP,198.51.100.22,10.0.3.45,smtp,user30,metadata update applied to /var/www/config.php by user30,2,0,file_modification,medium,standard
+TST-0074,2026-12-08 07:24:09,TCP,172.16.19.8,10.0.2.30,ftp,user17,rejected password for user17 origin=172.16.19.8 service=ftp,3,1,failed_login,medium,standard
+TST-0075,2026-12-08 07:31:27,TCP,198.51.100.167,10.0.1.140,smtp,anonymous,resource path climbs with dot-dot segments from 198.51.100.167,4,0,path_traversal_attempt,high,standard
+TST-0076,2026-12-08 07:35:41,TCP,192.0.2.162,10.0.1.81,vpn,user17,rejected password for user17 origin=192.0.2.162 service=vpn,1,1,failed_login,medium,standard
+TST-0077,2026-12-08 07:36:06,UDP,198.51.100.6,10.0.1.178,ssh,user35,flow closed 198.51.100.6 -> 10.0.1.178 proto=UDP bytes=25929,1,0,routine_connection,low,standard
+TST-0078,2026-12-08 07:41:11,UDP,172.16.22.73,10.0.1.238,db,user31,19 consecutive wrong passwords for user31 from 172.16.22.73 on db,29,19,password_guessing,high,standard
+TST-0079,2026-12-08 07:48:16,TCP,172.16.3.23,10.0.2.117,vpn,user16,nightly export opened 26 sessions to 10.0.2.117 within a minute,26,0,routine_connection,low,near_miss
+TST-0080,2026-12-08 07:48:42,TCP,172.16.2.89,10.0.1.174,vpn,user36,flow closed 172.16.2.89 -> 10.0.1.174 proto=TCP bytes=33560,2,0,routine_connection,low,standard
+TST-0081,2026-12-08 07:59:38,TCP,172.16.31.41,10.0.2.94,http,user28,rejected password for user28 origin=172.16.31.41 service=http,3,1,failed_login,medium,standard
+TST-0082,2026-12-08 08:01:31,UDP,198.51.100.225,10.0.0.28,db,user15,session established for user15 service=db remote=198.51.100.225,2,0,successful_login,low,standard
+TST-0083,2026-12-08 08:20:22,TCP,192.0.2.89,10.0.2.200,ftp,user27,content of /home/user/report.docx rewritten by user27,1,0,file_modification,medium,standard
+TST-0084,2026-12-08 08:30:17,TCP,192.0.2.226,10.0.2.79,web-admin,anonymous,resource path climbs with dot-dot segments from 192.0.2.226,1,0,path_traversal_attempt,high,standard
+TST-0085,2026-12-08 08:39:01,UDP,172.16.31.71,10.0.3.84,smtp,user29,logon denied for user29: credential mismatch from 172.16.31.71,2,1,failed_login,medium,standard
+TST-0086,2026-12-08 08:41:57,TCP,192.0.2.240,10.0.3.193,ftp,user16,flow closed 192.0.2.240 -> 10.0.3.193 proto=TCP bytes=17456,2,0,routine_connection,low,standard
+TST-0087,2026-12-08 08:44:32,TCP,198.51.100.131,10.0.3.246,vpn,user18,rejected password for user18 origin=198.51.100.131 service=vpn,2,1,failed_login,medium,standard
+TST-0088,2026-12-08 08:49:32,TCP,203.0.113.84,10.0.3.69,ftp,user05,rejected password for user05 origin=203.0.113.84 service=ftp,2,2,failed_login,medium,standard
+TST-0089,2026-12-08 08:59:20,TCP,172.16.30.243,10.0.0.68,smtp,user14,rejected password for user14 origin=172.16.30.243 service=smtp,3,2,failed_login,medium,standard
+TST-0090,2026-12-08 09:01:47,UDP,203.0.113.135,10.0.2.221,web-admin,user07,28 consecutive wrong passwords for user07 from 203.0.113.135 on web-admin,23,28,password_guessing,high,standard
+TST-0091,2026-12-08 09:04:12,UDP,198.51.100.71,10.0.3.122,ssh,user08,logon denied for user08: credential mismatch from 198.51.100.71,1,1,failed_login,medium,standard
+TST-0092,2026-12-08 09:23:47,TCP,172.16.26.148,10.0.0.77,vpn,user02,heartbeat exchanged between 172.16.26.148 and 10.0.0.77 on vpn,3,0,routine_connection,low,standard
+TST-0093,2026-12-08 09:26:02,TCP,198.51.100.246,10.0.1.68,http,user14,session established for user14 service=http remote=198.51.100.246,1,0,successful_login,low,standard
+TST-0094,2026-12-08 09:26:29,UDP,172.16.11.75,10.0.0.72,smtp,user13,metadata update applied to /etc/passwd by user13,3,0,file_modification,medium,standard
+TST-0095,2026-12-08 10:07:48,TCP,172.16.10.70,10.0.0.183,http,user06,heartbeat exchanged between 172.16.10.70 and 10.0.0.183 on http,1,0,routine_connection,low,standard
+TST-0096,2026-12-08 10:27:04,TCP,172.16.31.177,10.0.0.76,http,user25,rejected password for user25 origin=172.16.31.177 service=http,3,3,failed_login,medium,standard
+TST-0097,2026-12-08 10:36:00,TCP,172.16.2.138,10.0.0.84,http,anonymous,resource path climbs with dot-dot segments from 172.16.2.138,3,0,path_traversal_attempt,high,standard
+TST-0098,2026-12-08 10:37:28,TCP,203.0.113.224,10.0.0.187,ftp,user20,login accepted: account user20 via ftp from 203.0.113.224,3,0,successful_login,low,standard
+TST-0099,2026-12-08 10:38:30,TCP,172.16.19.98,10.0.0.240,ftp,user36,request parameter holds OR 1 = 1 marker from 172.16.19.98 to ftp,3,0,sql_injection_attempt,high,standard
+TST-0100,2026-12-08 10:47:21,TCP,172.16.8.243,10.0.2.103,ftp,anonymous,resource path climbs with dot-dot segments from 172.16.8.243,1,0,path_traversal_attempt,high,standard
+TST-0101,2026-12-08 10:50:00,UDP,198.51.100.82,10.0.0.182,http,user31,flow closed 198.51.100.82 -> 10.0.0.182 proto=UDP bytes=40205,3,0,routine_connection,low,standard
+TST-0102,2026-12-08 10:50:18,UDP,172.16.18.70,10.0.3.60,ssh,user31,logon denied for user31: credential mismatch from 172.16.18.70,1,1,failed_login,medium,standard
+TST-0103,2026-12-08 11:03:24,UDP,172.16.29.214,10.0.2.7,ssh,user14,content of /srv/app/settings.ini rewritten by user14,1,0,file_modification,medium,standard
+TST-0104,2026-12-08 11:07:44,UDP,172.16.10.8,10.0.2.121,vpn,user11,metadata update applied to /home/user/report.docx by user11,3,0,file_modification,medium,standard
+TST-0105,2026-12-08 11:07:51,TCP,172.16.21.6,10.0.3.3,http,user01,content of /etc/passwd rewritten by user01,2,0,file_modification,medium,standard
+TST-0106,2026-12-08 11:13:08,TCP,192.0.2.27,10.0.0.144,ftp,user07,half-open probes from 192.0.2.27 across 10.0.0.144 port range,50,0,port_scanning,high,standard
+TST-0107,2026-12-08 11:18:15,TCP,172.16.30.14,10.0.2.242,ftp,user14,metadata update applied to /srv/app/settings.ini by user14,1,0,file_modification,medium,standard
+TST-0108,2026-12-08 11:29:13,UDP,192.0.2.87,10.0.0.56,ssh,user31,21 consecutive wrong passwords for user31 from 192.0.2.87 on ssh,49,21,password_guessing,high,standard
+TST-0109,2026-12-08 11:35:21,UDP,172.16.11.156,10.0.2.97,ftp,user23,metadata update applied to /var/www/config.php by user23,1,0,file_modification,medium,standard
+TST-0110,2026-12-08 11:46:05,TCP,172.16.2.185,10.0.2.75,smtp,user39,session established for user39 service=smtp remote=172.16.2.185,3,0,successful_login,low,standard
+TST-0111,2026-12-08 11:57:01,TCP,192.0.2.205,10.0.0.232,vpn,anonymous,resource path climbs with dot-dot segments from 192.0.2.205,1,0,path_traversal_attempt,high,standard
+TST-0112,2026-12-08 12:07:44,TCP,198.51.100.173,10.0.0.95,http,user24,logon denied for user24: credential mismatch from 198.51.100.173,2,3,failed_login,medium,standard
+TST-0113,2026-12-08 12:08:15,UDP,192.0.2.218,10.0.0.198,ssh,user11,rejected password for user11 origin=192.0.2.218 service=ssh,3,3,failed_login,medium,standard
+TST-0114,2026-12-08 12:12:03,UDP,198.51.100.57,10.0.0.151,ftp,user06,user user06 succeeded after 2 mistyped passwords on ftp,2,2,successful_login,low,near_miss
+TST-0115,2026-12-08 12:12:14,TCP,192.0.2.76,10.0.1.166,ftp,user11,logon denied for user11: credential mismatch from 192.0.2.76,1,3,failed_login,medium,standard
+TST-0116,2026-12-08 12:13:56,UDP,198.51.100.176,10.0.0.244,smtp,user23,18 consecutive wrong passwords for user23 from 198.51.100.176 on smtp,25,18,password_guessing,high,standard
+TST-0117,2026-12-08 12:20:41,TCP,172.16.31.165,10.0.2.164,vpn,user32,heartbeat exchanged between 172.16.31.165 and 10.0.2.164 on vpn,1,0,routine_connection,low,standard
+TST-0118,2026-12-08 12:21:54,UDP,172.16.12.218,10.0.0.230,smtp,user16,content of /var/www/config.php rewritten by user16,3,0,file_modification,medium,standard
+TST-0119,2026-12-08 12:31:29,TCP,172.16.20.170,10.0.1.170,db,user38,heartbeat exchanged between 172.16.20.170 and 10.0.1.170 on db,1,0,routine_connection,low,standard
+TST-0120,2026-12-08 12:47:10,UDP,172.16.19.149,10.0.0.126,ftp,user40,flow closed 172.16.19.149 -> 10.0.0.126 proto=UDP bytes=2182,2,0,routine_connection,low,standard
+TST-0121,2026-12-08 12:50:37,TCP,172.16.2.245,10.0.0.27,vpn,user32,half-open probes from 172.16.2.245 across 10.0.0.27 port range,64,0,port_scanning,high,standard
+TST-0122,2026-12-08 12:55:43,TCP,172.16.7.254,10.0.2.243,http,user40,"172.16.7.254 touched ports 847,360,907,195 on 10.0.2.243 in one sweep",38,0,port_scanning,high,standard
+TST-0123,2026-12-08 13:16:26,TCP,172.16.31.7,10.0.3.234,db,anonymous,resource path climbs with dot-dot segments from 172.16.31.7,4,0,path_traversal_attempt,high,standard
+TST-0124,2026-12-08 13:36:26,TCP,172.16.1.177,10.0.1.119,ftp,user24,half-open probes from 172.16.1.177 across 10.0.1.119 port range,70,0,port_scanning,high,standard
+TST-0125,2026-12-08 13:36:53,TCP,172.16.2.119,10.0.0.149,http,user09,dictionary-style login burst against user09 origin 172.16.2.119,15,10,password_guessing,high,standard
+TST-0126,2026-12-08 13:43:23,UDP,172.16.21.207,10.0.0.200,vpn,user09,metadata update applied to /var/log/app.log by user09,3,0,file_modification,medium,standard
+TST-0127,2026-12-08 13:48:28,TCP,172.16.28.197,10.0.0.47,db,user22,session established for user22 service=db remote=172.16.28.197,2,0,successful_login,low,standard
+TST-0128,2026-12-08 13:57:18,UDP,203.0.113.217,10.0.3.87,smtp,user28,flow closed 203.0.113.217 -> 10.0.3.87 proto=UDP bytes=8569,2,0,routine_connection,low,standard
+TST-0129,2026-12-08 14:04:26,TCP,192.0.2.25,10.0.3.160,smtp,anonymous,resource path climbs with dot-dot segments from 192.0.2.25,3,0,path_traversal_attempt,high,standard
+TST-0130,2026-12-08 14:07:51,TCP,172.16.25.99,10.0.0.249,smtp,user21,logon denied for user21: credential mismatch from 172.16.25.99,2,2,failed_login,medium,standard
+TST-0131,2026-12-08 14:16:00,TCP,203.0.113.194,10.0.0.197,smtp,user29,request parameter holds OR 1 = 1 marker from 203.0.113.194 to smtp,4,0,sql_injection_attempt,high,standard
+TST-0132,2026-12-08 14:23:41,TCP,192.0.2.88,10.0.1.249,db,user05,metadata update applied to /var/www/config.php by user05,3,0,file_modification,medium,standard
+TST-0133,2026-12-08 14:24:34,TCP,192.0.2.60,10.0.1.206,http,anonymous,resource path climbs with dot-dot segments from 192.0.2.60,2,0,path_traversal_attempt,high,standard
+TST-0134,2026-12-08 14:30:07,UDP,172.16.22.159,10.0.2.203,smtp,user09,flow closed 172.16.22.159 -> 10.0.2.203 proto=UDP bytes=43635,2,0,routine_connection,low,standard
+TST-0135,2026-12-08 14:40:19,UDP,198.51.100.93,10.0.0.69,ssh,user38,logon denied for user38: credential mismatch from 198.51.100.93,3,1,failed_login,medium,standard
+TST-0136,2026-12-08 14:57:22,TCP,172.16.30.250,10.0.0.31,ftp,user22,"input carries UNION ALL SELECT fragment, origin 172.16.30.250",3,0,sql_injection_attempt,high,standard
+TST-0137,2026-12-08 15:06:17,TCP,198.51.100.51,10.0.1.123,http,user30,"input carries UNION ALL SELECT fragment, origin 198.51.100.51",4,0,sql_injection_attempt,high,standard
+TST-0138,2026-12-08 15:09:14,TCP,192.0.2.129,10.0.1.159,web-admin,user38,heartbeat exchanged between 192.0.2.129 and 10.0.1.159 on web-admin,3,0,routine_connection,low,standard
+TST-0139,2026-12-08 15:10:17,TCP,172.16.22.243,10.0.1.236,db,user21,flow closed 172.16.22.243 -> 10.0.1.236 proto=TCP bytes=18971,3,0,routine_connection,low,standard
+TST-0140,2026-12-08 15:17:20,UDP,172.16.31.168,10.0.3.122,http,user12,heartbeat exchanged between 172.16.31.168 and 10.0.3.122 on http,1,0,routine_connection,low,standard
+TST-0141,2026-12-08 15:17:46,UDP,172.16.9.165,10.0.3.180,vpn,user19,flow closed 172.16.9.165 -> 10.0.3.180 proto=UDP bytes=25916,1,0,routine_connection,low,standard
+TST-0142,2026-12-08 15:19:16,UDP,198.51.100.129,10.0.0.25,http,user30,logon denied for user30: credential mismatch from 198.51.100.129,3,1,failed_login,medium,standard
+TST-0143,2026-12-08 15:26:09,UDP,172.16.16.199,10.0.2.30,db,user19,user user19 succeeded after 2 mistyped passwords on db,2,2,successful_login,low,near_miss
+TST-0144,2026-12-08 15:29:02,TCP,192.0.2.87,10.0.1.151,smtp,user40,flow closed 192.0.2.87 -> 10.0.1.151 proto=TCP bytes=11955,3,0,routine_connection,low,standard
+TST-0145,2026-12-08 15:30:37,UDP,198.51.100.52,10.0.2.63,ftp,user36,flow closed 198.51.100.52 -> 10.0.2.63 proto=UDP bytes=33886,1,0,routine_connection,low,standard
+TST-0146,2026-12-08 15:40:10,UDP,172.16.6.46,10.0.0.193,http,user36,nightly export opened 34 sessions to 10.0.0.193 within a minute,34,0,routine_connection,low,near_miss
+TST-0147,2026-12-08 15:49:38,TCP,203.0.113.213,10.0.0.182,ftp,user35,17 consecutive wrong passwords for user35 from 203.0.113.213 on ftp,14,17,password_guessing,high,standard
+TST-0148,2026-12-08 16:05:50,UDP,172.16.25.202,10.0.3.3,ssh,user34,content of /home/user/report.docx rewritten by user34,1,0,file_modification,medium,standard
+TST-0149,2026-12-08 16:08:02,TCP,172.16.5.142,10.0.0.81,ftp,user38,flow closed 172.16.5.142 -> 10.0.0.81 proto=TCP bytes=20968,3,0,routine_connection,low,standard
+TST-0150,2026-12-08 16:14:32,TCP,203.0.113.52,10.0.2.33,vpn,user30,"input carries UNION ALL SELECT fragment, origin 203.0.113.52",3,0,sql_injection_attempt,high,standard
+TST-0151,2026-12-08 16:15:34,TCP,192.0.2.137,10.0.1.45,vpn,user04,heartbeat exchanged between 192.0.2.137 and 10.0.1.45 on vpn,2,0,routine_connection,low,standard
+TST-0152,2026-12-08 16:16:25,UDP,172.16.3.96,10.0.3.106,http,user19,heartbeat exchanged between 172.16.3.96 and 10.0.3.106 on http,1,0,routine_connection,low,standard
+TST-0153,2026-12-08 16:18:02,TCP,172.16.16.120,10.0.1.56,smtp,user19,session established for user19 service=smtp remote=172.16.16.120,3,0,successful_login,low,standard
+TST-0154,2026-12-08 16:34:15,UDP,172.16.5.153,10.0.3.137,vpn,user18,session established for user18 service=vpn remote=172.16.5.153,2,0,successful_login,low,standard
+TST-0155,2026-12-08 16:50:17,TCP,172.16.8.174,10.0.3.119,vpn,user37,"172.16.8.174 touched ports 658,988,442,269 on 10.0.3.119 in one sweep",23,0,port_scanning,high,standard
+TST-0156,2026-12-08 16:50:23,TCP,198.51.100.51,10.0.3.14,web-admin,user01,session established for user01 service=web-admin remote=198.51.100.51,3,0,successful_login,low,standard
+TST-0157,2026-12-08 16:53:40,TCP,198.51.100.67,10.0.1.135,db,user05,heartbeat exchanged between 198.51.100.67 and 10.0.1.135 on db,1,0,routine_connection,low,standard
+TST-0158,2026-12-08 16:55:59,TCP,172.16.5.90,10.0.2.225,vpn,user36,session established for user36 service=vpn remote=172.16.5.90,3,0,successful_login,low,standard
+TST-0159,2026-12-08 17:12:02,UDP,203.0.113.229,10.0.0.9,web-admin,user31,heartbeat exchanged between 203.0.113.229 and 10.0.0.9 on web-admin,3,0,routine_connection,low,standard
+TST-0160,2026-12-08 17:15:03,UDP,203.0.113.87,10.0.3.64,ftp,user14,heartbeat exchanged between 203.0.113.87 and 10.0.3.64 on ftp,3,0,routine_connection,low,standard
+TST-0161,2026-12-08 17:16:12,UDP,198.51.100.72,10.0.1.67,http,user25,rejected password for user25 origin=198.51.100.72 service=http,3,1,failed_login,medium,standard
+TST-0162,2026-12-08 17:42:45,UDP,203.0.113.67,10.0.2.32,ftp,user22,content of /srv/app/settings.ini rewritten by user22,1,0,file_modification,medium,standard
+TST-0163,2026-12-08 17:44:03,UDP,172.16.12.21,10.0.1.18,ssh,user06,content of /home/user/report.docx rewritten by user06,1,0,file_modification,medium,standard
+TST-0164,2026-12-08 17:46:35,TCP,203.0.113.50,10.0.0.122,vpn,user32,half-open probes from 203.0.113.50 across 10.0.0.122 port range,77,0,port_scanning,high,standard
+TST-0165,2026-12-08 17:52:20,TCP,192.0.2.191,10.0.1.223,http,user13,rejected password for user13 origin=192.0.2.191 service=http,3,3,failed_login,medium,standard
+TST-0166,2026-12-08 17:57:59,TCP,172.16.6.244,10.0.1.224,ftp,user40,"172.16.6.244 touched ports 765,531,463,280 on 10.0.1.224 in one sweep",58,0,port_scanning,high,standard
+TST-0167,2026-12-08 17:59:19,TCP,203.0.113.64,10.0.3.185,ssh,user20,rejected password for user20 origin=203.0.113.64 service=ssh,2,2,failed_login,medium,standard
+TST-0168,2026-12-08 18:00:42,TCP,172.16.29.180,10.0.0.41,http,user02,heartbeat exchanged between 172.16.29.180 and 10.0.0.41 on http,3,0,routine_connection,low,standard
+TST-0169,2026-12-08 18:11:32,UDP,192.0.2.111,10.0.0.247,vpn,user40,dictionary-style login burst against user40 origin 192.0.2.111,18,17,password_guessing,high,standard
+TST-0170,2026-12-08 18:16:12,TCP,172.16.12.32,10.0.0.201,db,user28,nightly export opened 39 sessions to 10.0.0.201 within a minute,39,0,routine_connection,low,near_miss
+TST-0171,2026-12-08 18:16:28,TCP,198.51.100.50,10.0.1.52,ftp,user26,rejected password for user26 origin=198.51.100.50 service=ftp,3,1,failed_login,medium,standard
+TST-0172,2026-12-08 18:26:14,TCP,203.0.113.139,10.0.0.221,db,user22,nightly export opened 31 sessions to 10.0.0.221 within a minute,31,0,routine_connection,low,near_miss
+TST-0173,2026-12-08 18:48:41,TCP,172.16.3.66,10.0.0.67,db,user04,"input carries UNION ALL SELECT fragment, origin 172.16.3.66",3,0,sql_injection_attempt,high,standard
+TST-0174,2026-12-08 18:50:02,TCP,192.0.2.211,10.0.2.235,vpn,anonymous,file request escapes docroot via ..%2f sequence from 192.0.2.211,3,0,path_traversal_attempt,high,standard
+TST-0175,2026-12-08 18:51:00,TCP,172.16.2.110,10.0.3.77,db,user34,login accepted: account user34 via db from 172.16.2.110,3,0,successful_login,low,standard
+TST-0176,2026-12-08 19:00:37,TCP,198.51.100.70,10.0.0.67,vpn,user11,logon denied for user11: credential mismatch from 198.51.100.70,3,3,failed_login,medium,standard
+TST-0177,2026-12-08 19:01:23,TCP,172.16.5.227,10.0.0.133,vpn,user38,request parameter holds OR 1 = 1 marker from 172.16.5.227 to vpn,2,0,sql_injection_attempt,high,standard
+TST-0178,2026-12-08 19:04:48,TCP,172.16.0.109,10.0.1.213,ssh,user29,request parameter holds OR 1 = 1 marker from 172.16.0.109 to ssh,4,0,sql_injection_attempt,high,standard
+TST-0179,2026-12-08 19:12:33,TCP,198.51.100.5,10.0.3.88,web-admin,user23,half-open probes from 198.51.100.5 across 10.0.3.88 port range,50,0,port_scanning,high,standard
+TST-0180,2026-12-08 19:13:39,UDP,203.0.113.16,10.0.3.218,ftp,user06,content of /srv/app/settings.ini rewritten by user06,1,0,file_modification,medium,standard
+TST-0181,2026-12-08 19:13:49,TCP,192.0.2.176,10.0.2.211,vpn,user34,"192.0.2.176 touched ports 653,605,569,724 on 10.0.2.211 in one sweep",49,0,port_scanning,high,standard
+TST-0182,2026-12-08 19:58:16,UDP,198.51.100.122,10.0.1.29,web-admin,user16,rejected password for user16 origin=198.51.100.122 service=web-admin,3,3,failed_login,medium,standard
+TST-0183,2026-12-08 19:59:14,TCP,172.16.25.209,10.0.1.178,http,anonymous,resource path climbs with dot-dot segments from 172.16.25.209,5,0,path_traversal_attempt,high,standard
+TST-0184,2026-12-08 20:01:10,UDP,198.51.100.125,10.0.0.148,http,user15,content of /etc/passwd rewritten by user15,1,0,file_modification,medium,standard
+TST-0185,2026-12-08 20:03:39,TCP,172.16.31.238,10.0.0.115,db,user07,"input carries UNION ALL SELECT fragment, origin 172.16.31.238",1,0,sql_injection_attempt,high,standard
+TST-0186,2026-12-08 20:07:45,UDP,192.0.2.71,10.0.3.193,web-admin,user39,login accepted: account user39 via web-admin from 192.0.2.71,3,0,successful_login,low,standard
+TST-0187,2026-12-08 20:15:04,TCP,198.51.100.151,10.0.0.207,db,user21,content of /home/user/report.docx rewritten by user21,2,0,file_modification,medium,standard
+TST-0188,2026-12-08 20:21:04,TCP,198.51.100.60,10.0.3.171,web-admin,user19,heartbeat exchanged between 198.51.100.60 and 10.0.3.171 on web-admin,1,0,routine_connection,low,standard
+TST-0189,2026-12-08 20:31:50,TCP,172.16.8.25,10.0.3.44,smtp,user02,login accepted: account user02 via smtp from 172.16.8.25,1,0,successful_login,low,standard
+TST-0190,2026-12-08 20:39:28,TCP,172.16.31.147,10.0.0.168,web-admin,user01,15 consecutive wrong passwords for user01 from 172.16.31.147 on web-admin,10,15,password_guessing,high,standard
+TST-0191,2026-12-08 20:46:19,TCP,203.0.113.32,10.0.0.207,web-admin,user25,half-open probes from 203.0.113.32 across 10.0.0.207 port range,21,0,port_scanning,high,standard
+TST-0192,2026-12-08 21:01:08,TCP,172.16.19.207,10.0.3.101,vpn,user16,rejected password for user16 origin=172.16.19.207 service=vpn,1,2,failed_login,medium,standard
+TST-0193,2026-12-08 21:04:49,UDP,198.51.100.88,10.0.1.111,http,user32,heartbeat exchanged between 198.51.100.88 and 10.0.1.111 on http,1,0,routine_connection,low,standard
+TST-0194,2026-12-08 21:11:18,UDP,172.16.17.33,10.0.1.133,ssh,user28,heartbeat exchanged between 172.16.17.33 and 10.0.1.133 on ssh,2,0,routine_connection,low,standard
+TST-0195,2026-12-08 21:15:41,TCP,172.16.1.21,10.0.1.199,smtp,user17,session established for user17 service=smtp remote=172.16.1.21,3,0,successful_login,low,standard
+TST-0196,2026-12-08 21:16:37,TCP,172.16.22.151,10.0.1.187,http,user37,nightly export opened 32 sessions to 10.0.1.187 within a minute,32,0,routine_connection,low,near_miss
+TST-0197,2026-12-08 21:22:53,TCP,192.0.2.98,10.0.3.10,http,user25,half-open probes from 192.0.2.98 across 10.0.3.10 port range,62,0,port_scanning,high,standard
+TST-0198,2026-12-08 21:29:24,TCP,198.51.100.90,10.0.0.119,db,user07,request parameter holds OR 1 = 1 marker from 198.51.100.90 to db,2,0,sql_injection_attempt,high,standard
+TST-0199,2026-12-08 21:30:12,TCP,203.0.113.89,10.0.2.164,http,user28,heartbeat exchanged between 203.0.113.89 and 10.0.2.164 on http,2,0,routine_connection,low,standard
+TST-0200,2026-12-08 21:38:00,TCP,192.0.2.57,10.0.1.200,ssh,user37,logon denied for user37: credential mismatch from 192.0.2.57,3,2,failed_login,medium,standard
+TST-0201,2026-12-08 21:47:15,UDP,203.0.113.238,10.0.0.216,ftp,user31,rejected password for user31 origin=203.0.113.238 service=ftp,2,2,failed_login,medium,standard
+TST-0202,2026-12-08 21:47:37,UDP,198.51.100.49,10.0.2.22,smtp,user09,metadata update applied to /var/log/app.log by user09,3,0,file_modification,medium,standard
+TST-0203,2026-12-08 21:50:43,TCP,172.16.30.183,10.0.2.210,db,user19,heartbeat exchanged between 172.16.30.183 and 10.0.2.210 on db,2,0,routine_connection,low,standard
+TST-0204,2026-12-08 21:53:01,TCP,192.0.2.2,10.0.0.90,ftp,user20,"input carries UNION ALL SELECT fragment, origin 192.0.2.2",3,0,sql_injection_attempt,high,standard
+TST-0205,2026-12-08 21:58:24,UDP,172.16.20.76,10.0.0.25,ftp,user22,logon denied for user22: credential mismatch from 172.16.20.76,2,2,failed_login,medium,standard
+TST-0206,2026-12-08 21:58:26,UDP,198.51.100.138,10.0.2.158,ftp,user09,metadata update applied to /srv/app/settings.ini by user09,2,0,file_modification,medium,standard
+TST-0207,2026-12-08 22:11:40,UDP,192.0.2.126,10.0.1.190,web-admin,user36,5 consecutive wrong passwords for user36 from 192.0.2.126 on web-admin,30,5,password_guessing,high,standard
+TST-0208,2026-12-08 22:15:37,UDP,203.0.113.208,10.0.2.216,http,user39,logon denied for user39: credential mismatch from 203.0.113.208,3,1,failed_login,medium,standard
+TST-0209,2026-12-08 22:20:15,UDP,203.0.113.244,10.0.1.162,web-admin,user10,dictionary-style login burst against user10 origin 203.0.113.244,21,14,password_guessing,high,standard
+TST-0210,2026-12-08 22:26:41,TCP,203.0.113.45,10.0.0.79,db,user28,session established for user28 service=db remote=203.0.113.45,2,0,successful_login,low,standard
+TST-0211,2026-12-08 22:34:12,TCP,172.16.28.74,10.0.2.24,http,user23,content of /var/www/config.php rewritten by user23,3,0,file_modification,medium,standard
+TST-0212,2026-12-08 22:39:15,UDP,172.16.5.112,10.0.0.20,ftp,user04,logon denied for user04: credential mismatch from 172.16.5.112,1,2,failed_login,medium,standard
+TST-0213,2026-12-08 22:52:04,TCP,198.51.100.61,10.0.3.130,smtp,user22,content of /home/user/report.docx rewritten by user22,2,0,file_modification,medium,standard
+TST-0214,2026-12-08 22:56:12,UDP,192.0.2.190,10.0.0.13,ftp,user11,content of /etc/passwd rewritten by user11,2,0,file_modification,medium,standard
+TST-0215,2026-12-08 22:56:20,UDP,192.0.2.119,10.0.2.128,smtp,user36,content of /srv/app/settings.ini rewritten by user36,1,0,file_modification,medium,standard
+TST-0216,2026-12-08 22:57:54,TCP,192.0.2.190,10.0.0.210,http,user36,rejected password for user36 origin=192.0.2.190 service=http,1,2,failed_login,medium,standard
+TST-0217,2026-12-08 23:10:46,UDP,198.51.100.229,10.0.2.137,db,user25,content of /srv/app/settings.ini rewritten by user25,1,0,file_modification,medium,standard
+TST-0218,2026-12-08 23:19:22,UDP,172.16.6.135,10.0.2.179,ftp,user09,heartbeat exchanged between 172.16.6.135 and 10.0.2.179 on ftp,2,0,routine_connection,low,standard
+TST-0219,2026-12-08 23:19:54,TCP,172.16.2.117,10.0.0.143,ssh,user35,dictionary-style login burst against user35 origin 172.16.2.117,46,28,password_guessing,high,standard
+TST-0220,2026-12-08 23:21:53,TCP,172.16.23.195,10.0.2.98,db,user40,login accepted: account user40 via db from 172.16.23.195,3,0,successful_login,low,standard
+TST-0221,2026-12-08 23:26:58,TCP,198.51.100.50,10.0.2.233,ftp,user25,session established for user25 service=ftp remote=198.51.100.50,1,0,successful_login,low,standard
+TST-0222,2026-12-08 23:29:13,TCP,192.0.2.204,10.0.0.137,db,anonymous,file request escapes docroot via ..%2f sequence from 192.0.2.204,4,0,path_traversal_attempt,high,standard
+TST-0223,2026-12-08 23:34:14,UDP,172.16.11.195,10.0.1.114,web-admin,user07,heartbeat exchanged between 172.16.11.195 and 10.0.1.114 on web-admin,1,0,routine_connection,low,standard
+TST-0224,2026-12-08 23:40:21,UDP,192.0.2.156,10.0.3.190,http,user12,logon denied for user12: credential mismatch from 192.0.2.156,3,3,failed_login,medium,standard
+TST-0225,2026-12-08 23:42:39,UDP,172.16.8.158,10.0.2.68,ssh,user12,flow closed 172.16.8.158 -> 10.0.2.68 proto=UDP bytes=13228,3,0,routine_connection,low,standard
+TST-0226,2026-12-08 23:46:06,TCP,172.16.13.64,10.0.0.60,http,anonymous,file request escapes docroot via ..%2f sequence from 172.16.13.64,2,0,path_traversal_attempt,high,standard
+TST-0227,2026-12-08 23:47:08,TCP,203.0.113.196,10.0.3.170,smtp,user10,content of /var/log/app.log rewritten by user10,3,0,file_modification,medium,standard
+TST-0228,2026-12-08 23:50:29,UDP,172.16.10.24,10.0.2.144,smtp,user02,rejected password for user02 origin=172.16.10.24 service=smtp,3,1,failed_login,medium,standard
+TST-0229,2026-12-09 00:03:00,UDP,192.0.2.198,10.0.2.181,db,user12,session established for user12 service=db remote=192.0.2.198,2,0,successful_login,low,standard
+TST-0230,2026-12-09 00:12:56,TCP,198.51.100.112,10.0.0.95,web-admin,user08,nightly export opened 39 sessions to 10.0.0.95 within a minute,39,0,routine_connection,low,near_miss
+TST-0231,2026-12-09 00:13:10,UDP,172.16.11.242,10.0.2.160,http,user20,content of /home/user/report.docx rewritten by user20,2,0,file_modification,medium,standard
+TST-0232,2026-12-09 00:17:44,UDP,203.0.113.101,10.0.1.39,ftp,user32,rejected password for user32 origin=203.0.113.101 service=ftp,3,3,failed_login,medium,standard
+TST-0233,2026-12-09 00:24:27,UDP,172.16.19.207,10.0.1.245,db,user12,session established for user12 service=db remote=172.16.19.207,2,0,successful_login,low,standard
+TST-0234,2026-12-09 00:32:09,TCP,172.16.30.91,10.0.1.147,vpn,user16,half-open probes from 172.16.30.91 across 10.0.1.147 port range,25,0,port_scanning,high,standard
+TST-0235,2026-12-09 00:32:41,TCP,192.0.2.64,10.0.3.73,vpn,user16,login accepted: account user16 via vpn from 192.0.2.64,1,0,successful_login,low,standard
+TST-0236,2026-12-09 00:41:03,UDP,198.51.100.46,10.0.1.9,smtp,user09,session established for user09 service=smtp remote=198.51.100.46,3,0,successful_login,low,standard
+TST-0237,2026-12-09 00:52:13,UDP,172.16.5.171,10.0.2.211,web-admin,user12,logon denied for user12: credential mismatch from 172.16.5.171,1,1,failed_login,medium,standard
+TST-0238,2026-12-09 01:01:43,TCP,172.16.29.144,10.0.1.150,smtp,user07,dictionary-style login burst against user07 origin 172.16.29.144,57,19,password_guessing,high,standard
+TST-0239,2026-12-09 01:16:04,TCP,192.0.2.137,10.0.1.99,ftp,user36,login accepted: account user36 via ftp from 192.0.2.137,1,0,successful_login,low,standard
+TST-0240,2026-12-09 01:17:54,TCP,203.0.113.219,10.0.0.95,smtp,user28,flow closed 203.0.113.219 -> 10.0.0.95 proto=TCP bytes=11937,3,0,routine_connection,low,standard
+TST-0241,2026-12-09 01:25:00,UDP,192.0.2.193,10.0.2.138,http,user22,heartbeat exchanged between 192.0.2.193 and 10.0.2.138 on http,2,0,routine_connection,low,standard
+TST-0242,2026-12-09 01:25:14,UDP,192.0.2.172,10.0.0.92,vpn,user09,dictionary-style login burst against user09 origin 192.0.2.172,34,13,password_guessing,high,standard
+TST-0243,2026-12-09 01:31:58,UDP,192.0.2.190,10.0.3.129,db,user21,session established for user21 service=db remote=192.0.2.190,3,0,successful_login,low,standard
+TST-0244,2026-12-09 01:36:49,TCP,172.16.4.150,10.0.1.232,vpn,user20,rejected password for user20 origin=172.16.4.150 service=vpn,1,1,failed_login,medium,standard
+TST-0245,2026-12-09 01:39:05,UDP,172.16.29.229,10.0.0.161,http,user34,flow closed 172.16.29.229 -> 10.0.0.161 proto=UDP bytes=33226,2,0,routine_connection,low,standard
+TST-0246,2026-12-09 01:53:12,UDP,172.16.2.108,10.0.0.110,smtp,user24,flow closed 172.16.2.108 -> 10.0.0.110 proto=UDP bytes=14228,3,0,routine_connection,low,standard
+TST-0247,2026-12-09 02:00:53,UDP,172.16.17.28,10.0.3.63,ssh,user35,session established for user35 service=ssh remote=172.16.17.28,1,0,successful_login,low,standard
+TST-0248,2026-12-09 02:07:22,UDP,172.16.29.46,10.0.3.60,smtp,user37,login accepted: account user37 via smtp from 172.16.29.46,3,0,successful_login,low,standard
+TST-0249,2026-12-09 02:13:13,UDP,172.16.3.49,10.0.1.20,smtp,user21,heartbeat exchanged between 172.16.3.49 and 10.0.1.20 on smtp,2,0,routine_connection,low,standard
+TST-0250,2026-12-09 02:19:26,UDP,172.16.20.143,10.0.1.216,vpn,user19,logon denied for user19: credential mismatch from 172.16.20.143,1,2,failed_login,medium,standard
+TST-0251,2026-12-09 02:22:44,TCP,198.51.100.210,10.0.3.40,http,user23,user user23 succeeded after 3 mistyped passwords on http,1,3,successful_login,low,near_miss
+TST-0252,2026-12-09 02:34:41,UDP,192.0.2.80,10.0.0.158,smtp,user23,session established for user23 service=smtp remote=192.0.2.80,2,0,successful_login,low,standard
+TST-0253,2026-12-09 02:53:06,TCP,203.0.113.237,10.0.0.7,smtp,user30,session established for user30 service=smtp remote=203.0.113.237,1,0,successful_login,low,standard
+TST-0254,2026-12-09 02:54:24,TCP,172.16.26.250,10.0.1.229,vpn,user03,session established for user03 service=vpn remote=172.16.26.250,3,0,successful_login,low,standard
+TST-0255,2026-12-09 03:07:31,TCP,172.16.19.15,10.0.2.78,vpn,user31,nightly export opened 39 sessions to 10.0.2.78 within a minute,39,0,routine_connection,low,near_miss
+TST-0256,2026-12-09 03:18:05,TCP,172.16.8.186,10.0.3.2,ftp,user19,half-open probes from 172.16.8.186 across 10.0.3.2 port range,64,0,port_scanning,high,standard
+TST-0257,2026-12-09 03:34:03,UDP,172.16.20.200,10.0.2.14,smtp,user27,flow closed 172.16.20.200 -> 10.0.2.14 proto=UDP bytes=4490,1,0,routine_connection,low,standard
+TST-0258,2026-12-09 03:42:37,TCP,172.16.15.24,10.0.2.43,ssh,user06,"input carries UNION ALL SELECT fragment, origin 172.16.15.24",1,0,sql_injection_attempt,high,standard
+TST-0259,2026-12-09 03:44:12,TCP,192.0.2.211,10.0.3.11,db,user39,heartbeat exchanged between 192.0.2.211 and 10.0.3.11 on db,3,0,routine_connection,low,standard
+TST-0260,2026-12-09 03:46:35,UDP,172.16.1.52,10.0.1.17,vpn,user13,metadata update applied to /var/www/config.php by user13,3,0,file_modification,medium,standard
+TST-0261,2026-12-09 04:08:20,UDP,172.16.26.225,10.0.1.213,ftp,user10,session established for user10 service=ftp remote=172.16.26.225,3,0,successful_login,low,standard
+TST-0262,2026-12-09 04:09:31,UDP,198.51.100.209,10.0.0.55,web-admin,user34,heartbeat exchanged between 198.51.100.209 and 10.0.0.55 on web-admin,1,0,routine_connection,low,standard
+TST-0263,2026-12-09 04:11:27,TCP,172.16.1.179,10.0.0.74,web-admin,user19,user user19 succeeded after 2 mistyped passwords on web-admin,2,2,successful_login,low,near_miss
+TST-0264,2026-12-09 04:45:44,UDP,172.16.9.52,10.0.2.143,ssh,user25,nightly export opened 20 sessions to 10.0.2.143 within a minute,20,0,routine_connection,low,near_miss
+TST-0265,2026-12-09 04:52:14,TCP,192.0.2.99,10.0.1.192,smtp,user04,16 consecutive wrong passwords for user04 from 192.0.2.99 on smtp,10,16,password_guessing,high,standard
+TST-0266,2026-12-09 04:54:50,TCP,198.51.100.114,10.0.2.143,vpn,user24,logon denied for user24: credential mismatch from 198.51.100.114,3,2,failed_login,medium,standard
+TST-0267,2026-12-09 05:07:20,UDP,198.51.100.102,10.0.2.208,ssh,user19,logon denied for user19: credential mismatch from 198.51.100.102,1,2,failed_login,medium,standard
+TST-0268,2026-12-09 05:07:52,TCP,198.51.100.219,10.0.0.68,db,user22,half-open probes from 198.51.100.219 across 10.0.0.68 port range,73,0,port_scanning,high,standard
+TST-0269,2026-12-09 05:11:10,UDP,172.16.12.4,10.0.0.197,ssh,user15,heartbeat exchanged between 172.16.12.4 and 10.0.0.197 on ssh,2,0,routine_connection,low,standard
+TST-0270,2026-12-09 05:11:59,TCP,172.16.22.88,10.0.0.42,db,user33,metadata update applied to /etc/passwd by user33,3,0,file_modification,medium,standard
+TST-0271,2026-12-09 05:37:30,UDP,198.51.100.66,10.0.0.248,web-admin,user29,logon denied for user29: credential mismatch from 198.51.100.66,1,1,failed_login,medium,standard
+TST-0272,2026-12-09 05:40:24,TCP,172.16.6.49,10.0.1.152,http,user28,26 consecutive wrong passwords for user28 from 172.16.6.49 on http,19,26,password_guessing,high,standard
+TST-0273,2026-12-09 05:44:29,UDP,198.51.100.41,10.0.1.43,ssh,user31,heartbeat exchanged between 198.51.100.41 and 10.0.1.43 on ssh,3,0,routine_connection,low,standard
+TST-0274,2026-12-09 05:58:47,TCP,172.16.5.217,10.0.2.122,db,user20,session established for user20 service=db remote=172.16.5.217,2,0,successful_login,low,standard
+TST-0275,2026-12-09 06:03:56,TCP,198.51.100.71,10.0.3.61,db,user10,content of /var/log/app.log rewritten by user10,2,0,file_modification,medium,standard
+TST-0276,2026-12-09 06:06:08,UDP,172.16.28.96,10.0.3.17,web-admin,user35,session established for user35 service=web-admin remote=172.16.28.96,2,0,successful_login,low,standard
+TST-0277,2026-12-09 06:10:04,TCP,172.16.28.210,10.0.2.126,smtp,user38,"172.16.28.210 touched ports 353,70,858,45 on 10.0.2.126 in one sweep",39,0,port_scanning,high,standard
+TST-0278,2026-12-09 06:47:07,TCP,172.16.3.55,10.0.3.15,http,user29,dictionary-style login burst against user29 origin 172.16.3.55,13,16,password_guessing,high,standard
+TST-0279,2026-12-09 06:57:48,UDP,172.16.1.57,10.0.0.40,web-admin,user02,login accepted: account user02 via web-admin from 172.16.1.57,1,0,successful_login,low,standard
+TST-0280,2026-12-09 07:17:45,UDP,192.0.2.40,10.0.3.175,http,user19,dictionary-style login burst against user19 origin 192.0.2.40,25,11,password_guessing,high,standard
+TST-0281,2026-12-09 07:18:08,UDP,198.51.100.2,10.0.0.84,http,user22,flow closed 198.51.100.2 -> 10.0.0.84 proto=UDP bytes=9320,3,0,routine_connection,low,standard
+TST-0282,2026-12-09 07:18:37,UDP,198.51.100.79,10.0.3.149,web-admin,user21,rejected password for user21 origin=198.51.100.79 service=web-admin,2,3,failed_login,medium,standard
+TST-0283,2026-12-09 07:24:05,TCP,192.0.2.104,10.0.0.248,ssh,user25,"input carries UNION ALL SELECT fragment, origin 192.0.2.104",3,0,sql_injection_attempt,high,standard
+TST-0284,2026-12-09 07:31:10,UDP,203.0.113.131,10.0.0.105,ssh,user04,dictionary-style login burst against user04 origin 203.0.113.131,27,15,password_guessing,high,standard
+TST-0285,2026-12-09 07:34:49,UDP,172.16.11.197,10.0.2.5,web-admin,user06,login accepted: account user06 via web-admin from 172.16.11.197,2,0,successful_login,low,standard
+TST-0286,2026-12-09 07:53:47,UDP,172.16.29.98,10.0.0.3,smtp,user12,nightly export opened 27 sessions to 10.0.0.3 within a minute,27,0,routine_connection,low,near_miss
+TST-0287,2026-12-09 08:23:51,UDP,192.0.2.4,10.0.3.29,ftp,user14,metadata update applied to /home/user/report.docx by user14,2,0,file_modification,medium,standard
+TST-0288,2026-12-09 08:41:31,UDP,192.0.2.166,10.0.1.19,vpn,user38,rejected password for user38 origin=192.0.2.166 service=vpn,1,1,failed_login,medium,standard
+TST-0289,2026-12-09 08:46:24,TCP,203.0.113.209,10.0.0.233,http,user21,metadata update applied to /etc/passwd by user21,3,0,file_modification,medium,standard
+TST-0290,2026-12-09 08:57:08,UDP,172.16.10.151,10.0.1.227,ftp,user34,flow closed 172.16.10.151 -> 10.0.1.227 proto=UDP bytes=40953,1,0,routine_connection,low,standard
+TST-0291,2026-12-09 09:06:55,UDP,198.51.100.242,10.0.0.15,db,user34,heartbeat exchanged between 198.51.100.242 and 10.0.0.15 on db,1,0,routine_connection,low,standard
+TST-0292,2026-12-09 09:17:05,UDP,172.16.14.30,10.0.2.57,smtp,user01,session established for user01 service=smtp remote=172.16.14.30,3,0,successful_login,low,standard
+TST-0293,2026-12-09 09:27:24,UDP,172.16.4.18,10.0.0.12,db,user40,flow closed 172.16.4.18 -> 10.0.0.12 proto=UDP bytes=35990,3,0,routine_connection,low,standard
+TST-0294,2026-12-09 09:31:41,UDP,192.0.2.154,10.0.3.206,vpn,user12,heartbeat exchanged between 192.0.2.154 and 10.0.3.206 on vpn,1,0,routine_connection,low,standard
+TST-0295,2026-12-09 09:49:32,UDP,172.16.14.101,10.0.0.75,ssh,user21,session established for user21 service=ssh remote=172.16.14.101,1,0,successful_login,low,standard
+TST-0296,2026-12-09 09:50:53,UDP,172.16.27.160,10.0.2.218,vpn,user37,rejected password for user37 origin=172.16.27.160 service=vpn,3,2,failed_login,medium,standard
+TST-0297,2026-12-09 09:56:13,TCP,172.16.13.122,10.0.1.198,ftp,user02,request parameter holds OR 1 = 1 marker from 172.16.13.122 to ftp,3,0,sql_injection_attempt,high,standard
+TST-0298,2026-12-09 09:58:00,UDP,203.0.113.178,10.0.1.205,ftp,user22,heartbeat exchanged between 203.0.113.178 and 10.0.1.205 on ftp,3,0,routine_connection,low,standard
+TST-0299,2026-12-09 10:00:38,TCP,172.16.23.76,10.0.3.117,web-admin,user09,"input carries UNION ALL SELECT fragment, origin 172.16.23.76",1,0,sql_injection_attempt,high,standard
+TST-0300,2026-12-09 10:06:52,TCP,192.0.2.87,10.0.0.107,vpn,user16,"input carries UNION ALL SELECT fragment, origin 192.0.2.87",3,0,sql_injection_attempt,high,standard
+TST-0301,2026-12-09 10:09:55,UDP,198.51.100.134,10.0.2.204,ftp,user01,dictionary-style login burst against user01 origin 198.51.100.134,35,16,password_guessing,high,standard
+TST-0302,2026-12-09 10:18:12,TCP,192.0.2.12,10.0.1.130,db,user24,login accepted: account user24 via db from 192.0.2.12,1,0,successful_login,low,standard
+TST-0303,2026-12-09 10:19:35,UDP,172.16.5.197,10.0.0.179,ssh,user36,flow closed 172.16.5.197 -> 10.0.0.179 proto=UDP bytes=8559,3,0,routine_connection,low,standard
+TST-0304,2026-12-09 10:29:40,TCP,198.51.100.200,10.0.1.167,db,user24,metadata update applied to /var/www/config.php by user24,1,0,file_modification,medium,standard
+TST-0305,2026-12-09 10:33:47,TCP,172.16.2.51,10.0.0.8,ftp,user23,"172.16.2.51 touched ports 671,576,367,753 on 10.0.0.8 in one sweep",73,0,port_scanning,high,standard
+TST-0306,2026-12-09 10:43:14,UDP,172.16.16.173,10.0.3.31,ftp,user11,metadata update applied to /var/log/app.log by user11,2,0,file_modification,medium,standard
+TST-0307,2026-12-09 10:46:42,TCP,172.16.28.21,10.0.2.142,vpn,user31,metadata update applied to /var/log/app.log by user31,3,0,file_modification,medium,standard
+TST-0308,2026-12-09 10:53:01,TCP,203.0.113.167,10.0.3.227,db,user25,dictionary-style login burst against user25 origin 203.0.113.167,16,5,password_guessing,high,standard
+TST-0309,2026-12-09 10:53:26,TCP,172.16.14.172,10.0.3.48,vpn,user40,request parameter holds OR 1 = 1 marker from 172.16.14.172 to vpn,2,0,sql_injection_attempt,high,standard
+TST-0310,2026-12-09 11:01:00,TCP,192.0.2.117,10.0.0.16,db,user15,logon denied for user15: credential mismatch from 192.0.2.117,2,1,failed_login,medium,standard
+TST-0311,2026-12-09 11:09:48,TCP,172.16.8.111,10.0.3.31,web-admin,user37,content of /var/www/config.php rewritten by user37,2,0,file_modification,medium,standard
+TST-0312,2026-12-09 11:26:32,TCP,198.51.100.199,10.0.0.192,ssh,user37,"198.51.100.199 touched ports 903,77,567,49 on 10.0.0.192 in one sweep",47,0,port_scanning,high,standard
+TST-0313,2026-12-09 11:40:15,TCP,172.16.19.7,10.0.1.118,db,user03,"input carries UNION ALL SELECT fragment, origin 172.16.19.7",3,0,sql_injection_attempt,high,standard
+TST-0314,2026-12-09 11:45:14,UDP,172.16.16.101,10.0.1.99,http,user29,heartbeat exchanged between 172.16.16.101 and 10.0.1.99 on http,1,0,routine_connection,low,standard
+TST-0315,2026-12-09 11:59:26,TCP,172.16.2.251,10.0.0.123,db,user33,heartbeat exchanged between 172.16.2.251 and 10.0.0.123 on db,2,0,routine_connection,low,standard
+TST-0316,2026-12-09 11:59:32,UDP,172.16.23.192,10.0.0.18,http,user39,rejected password for user39 origin=172.16.23.192 service=http,3,2,failed_login,medium,standard
+TST-0317,2026-12-09 12:03:27,UDP,203.0.113.90,10.0.3.156,db,user36,18 consecutive wrong passwords for user36 from 203.0.113.90 on db,58,18,password_guessing,high,standard
+TST-0318,2026-12-09 12:09:16,TCP,172.16.1.29,10.0.0.51,smtp,user17,session established for user17 service=smtp remote=172.16.1.29,1,0,successful_login,low,standard
+TST-0319,2026-12-09 12:20:25,UDP,198.51.100.203,10.0.1.126,db,user39,session established for user39 service=db remote=198.51.100.203,1,0,successful_login,low,standard
+TST-0320,2026-12-09 12:22:11,TCP,203.0.113.28,10.0.2.227,vpn,anonymous,resource path climbs with dot-dot segments from 203.0.113.28,3,0,path_traversal_attempt,high,standard
+TST-0321,2026-12-09 12:25:39,TCP,203.0.113.21,10.0.2.223,ftp,anonymous,resource path climbs with dot-dot segments from 203.0.113.21,4,0,path_traversal_attempt,high,standard
+TST-0322,2026-12-09 12:57:25,TCP,172.16.16.147,10.0.3.174,web-admin,user37,28 consecutive wrong passwords for user37 from 172.16.16.147 on web-admin,33,28,password_guessing,high,standard
+TST-0323,2026-12-09 13:08:02,UDP,172.16.29.209,10.0.2.69,ssh,user11,login accepted: account user11 via ssh from 172.16.29.209,3,0,successful_login,low,standard
+TST-0324,2026-12-09 13:29:36,TCP,172.16.11.160,10.0.1.146,ssh,user09,flow closed 172.16.11.160 -> 10.0.1.146 proto=TCP bytes=40528,3,0,routine_connection,low,standard
+TST-0325,2026-12-09 13:31:04,UDP,172.16.8.80,10.0.2.92,vpn,user11,session established for user11 service=vpn remote=172.16.8.80,3,0,successful_login,low,standard
+TST-0326,2026-12-09 13:36:28,UDP,203.0.113.228,10.0.1.122,ssh,user19,session established for user19 service=ssh remote=203.0.113.228,1,0,successful_login,low,standard
+TST-0327,2026-12-09 13:37:51,TCP,172.16.6.86,10.0.1.32,web-admin,anonymous,file request escapes docroot via ..%2f sequence from 172.16.6.86,5,0,path_traversal_attempt,high,standard
+TST-0328,2026-12-09 13:38:45,TCP,172.16.23.30,10.0.3.30,http,user02,"input carries UNION ALL SELECT fragment, origin 172.16.23.30",2,0,sql_injection_attempt,high,standard
+TST-0329,2026-12-09 13:42:27,UDP,203.0.113.130,10.0.2.24,smtp,user07,rejected password for user07 origin=203.0.113.130 service=smtp,3,1,failed_login,medium,standard
+TST-0330,2026-12-09 13:47:05,UDP,172.16.13.170,10.0.2.31,vpn,user29,session established for user29 service=vpn remote=172.16.13.170,1,0,successful_login,low,standard
+TST-0331,2026-12-09 13:51:28,UDP,172.16.28.224,10.0.0.249,ftp,user12,user user12 succeeded after 3 mistyped passwords on ftp,2,3,successful_login,low,near_miss
+TST-0332,2026-12-09 13:55:36,TCP,172.16.21.153,10.0.0.57,ftp,user35,flow closed 172.16.21.153 -> 10.0.0.57 proto=TCP bytes=35113,1,0,routine_connection,low,standard
+TST-0333,2026-12-09 14:26:18,TCP,198.51.100.247,10.0.3.136,db,user13,rejected password for user13 origin=198.51.100.247 service=db,1,1,failed_login,medium,standard
+TST-0334,2026-12-09 14:26:55,TCP,172.16.22.93,10.0.0.233,ftp,user29,heartbeat exchanged between 172.16.22.93 and 10.0.0.233 on ftp,2,0,routine_connection,low,standard
+TST-0335,2026-12-09 15:01:13,TCP,172.16.29.102,10.0.1.9,http,user20,dictionary-style login burst against user20 origin 172.16.29.102,14,22,password_guessing,high,standard
+TST-0336,2026-12-09 15:10:04,UDP,172.16.24.32,10.0.1.82,smtp,user13,heartbeat exchanged between 172.16.24.32 and 10.0.1.82 on smtp,1,0,routine_connection,low,standard
+TST-0337,2026-12-09 15:25:40,TCP,192.0.2.67,10.0.3.210,web-admin,user03,heartbeat exchanged between 192.0.2.67 and 10.0.3.210 on web-admin,1,0,routine_connection,low,standard
+TST-0338,2026-12-09 15:29:23,UDP,203.0.113.45,10.0.3.72,db,user23,nightly export opened 33 sessions to 10.0.3.72 within a minute,33,0,routine_connection,low,near_miss
+TST-0339,2026-12-09 15:32:26,UDP,172.16.20.236,10.0.3.24,web-admin,user34,metadata update applied to /var/www/config.php by user34,2,0,file_modification,medium,standard
+TST-0340,2026-12-09 15:38:30,TCP,172.16.24.42,10.0.1.92,http,user25,request parameter holds OR 1 = 1 marker from 172.16.24.42 to http,2,0,sql_injection_attempt,high,standard
+TST-0341,2026-12-09 15:56:18,UDP,198.51.100.74,10.0.0.13,vpn,user20,rejected password for user20 origin=198.51.100.74 service=vpn,2,3,failed_login,medium,standard
+TST-0342,2026-12-09 16:01:44,UDP,192.0.2.52,10.0.0.211,smtp,user31,metadata update applied to /var/www/config.php by user31,1,0,file_modification,medium,standard
+TST-0343,2026-12-09 16:23:04,TCP,172.16.2.59,10.0.3.151,web-admin,user06,heartbeat exchanged between 172.16.2.59 and 10.0.3.151 on web-admin,2,0,routine_connection,low,standard
+TST-0344,2026-12-09 16:23:55,UDP,172.16.21.185,10.0.1.195,db,user37,content of /srv/app/settings.ini rewritten by user37,2,0,file_modification,medium,standard
+TST-0345,2026-12-09 16:28:52,TCP,192.0.2.115,10.0.1.139,ftp,anonymous,resource path climbs with dot-dot segments from 192.0.2.115,4,0,path_traversal_attempt,high,standard
+TST-0346,2026-12-09 16:38:34,TCP,203.0.113.185,10.0.0.153,ftp,user23,half-open probes from 203.0.113.185 across 10.0.0.153 port range,30,0,port_scanning,high,standard
+TST-0347,2026-12-09 16:48:46,TCP,172.16.3.136,10.0.3.196,db,user29,request parameter holds OR 1 = 1 marker from 172.16.3.136 to db,4,0,sql_injection_attempt,high,standard
+TST-0348,2026-12-09 16:49:39,UDP,203.0.113.214,10.0.0.220,ftp,user07,metadata update applied to /home/user/report.docx by user07,3,0,file_modification,medium,standard
+TST-0349,2026-12-09 17:02:32,UDP,172.16.17.144,10.0.0.249,smtp,user16,dictionary-style login burst against user16 origin 172.16.17.144,53,28,password_guessing,high,standard
+TST-0350,2026-12-09 17:23:34,TCP,192.0.2.40,10.0.3.30,http,user40,"192.0.2.40 touched ports 292,666,677,668 on 10.0.3.30 in one sweep",78,0,port_scanning,high,standard
+TST-0351,2026-12-09 17:40:07,UDP,172.16.18.85,10.0.0.89,vpn,user24,metadata update applied to /var/log/app.log by user24,1,0,file_modification,medium,standard
+TST-0352,2026-12-09 17:42:01,TCP,172.16.27.111,10.0.0.238,ftp,user38,session established for user38 service=ftp remote=172.16.27.111,3,0,successful_login,low,standard
+TST-0353,2026-12-09 17:46:14,TCP,203.0.113.206,10.0.1.143,db,user16,session established for user16 service=db remote=203.0.113.206,1,0,successful_login,low,standard
+TST-0354,2026-12-09 17:46:40,TCP,172.16.6.5,10.0.0.53,db,user32,flow closed 172.16.6.5 -> 10.0.0.53 proto=TCP bytes=28109,3,0,routine_connection,low,standard
+TST-0355,2026-12-09 17:52:00,UDP,172.16.4.127,10.0.3.106,http,user30,rejected password for user30 origin=172.16.4.127 service=http,2,1,failed_login,medium,standard
+TST-0356,2026-12-09 17:53:47,TCP,192.0.2.22,10.0.0.124,smtp,user38,flow closed 192.0.2.22 -> 10.0.0.124 proto=TCP bytes=4441,3,0,routine_connection,low,standard
+TST-0357,2026-12-09 17:55:32,UDP,192.0.2.42,10.0.1.26,smtp,user08,heartbeat exchanged between 192.0.2.42 and 10.0.1.26 on smtp,3,0,routine_connection,low,standard
+TST-0358,2026-12-09 17:58:11,TCP,203.0.113.160,10.0.3.146,ssh,user08,"input carries UNION ALL SELECT fragment, origin 203.0.113.160",4,0,sql_injection_attempt,high,standard
+TST-0359,2026-12-09 18:04:18,UDP,172.16.12.206,10.0.3.101,db,user22,user user22 succeeded after 2 mistyped passwords on db,2,2,successful_login,low,near_miss
+TST-0360,2026-12-09 18:15:42,TCP,192.0.2.206,10.0.0.142,ftp,user12,heartbeat exchanged between 192.0.2.206 and 10.0.0.142 on ftp,3,0,routine_connection,low,standard
+TST-0361,2026-12-09 18:15:58,TCP,172.16.17.173,10.0.0.10,vpn,anonymous,resource path climbs with dot-dot segments from 172.16.17.173,5,0,path_traversal_attempt,high,standard
+TST-0362,2026-12-09 18:22:05,TCP,198.51.100.237,10.0.3.206,vpn,user11,session established for user11 service=vpn remote=198.51.100.237,2,0,successful_login,low,standard
+TST-0363,2026-12-09 18:44:18,TCP,203.0.113.252,10.0.0.102,vpn,user25,flow closed 203.0.113.252 -> 10.0.0.102 proto=TCP bytes=35623,2,0,routine_connection,low,standard
+TST-0364,2026-12-09 18:45:05,TCP,198.51.100.27,10.0.0.206,vpn,anonymous,resource path climbs with dot-dot segments from 198.51.100.27,2,0,path_traversal_attempt,high,standard
+TST-0365,2026-12-09 19:02:36,TCP,198.51.100.91,10.0.3.41,ftp,user12,flow closed 198.51.100.91 -> 10.0.3.41 proto=TCP bytes=29837,1,0,routine_connection,low,standard
+TST-0366,2026-12-09 19:08:14,TCP,172.16.6.45,10.0.3.90,smtp,anonymous,resource path climbs with dot-dot segments from 172.16.6.45,4,0,path_traversal_attempt,high,standard
+TST-0367,2026-12-09 19:17:15,TCP,198.51.100.99,10.0.3.249,vpn,user02,metadata update applied to /etc/passwd by user02,1,0,file_modification,medium,standard
+TST-0368,2026-12-09 19:34:56,TCP,203.0.113.64,10.0.3.129,http,user35,"input carries UNION ALL SELECT fragment, origin 203.0.113.64",1,0,sql_injection_attempt,high,standard
+TST-0369,2026-12-09 19:40:19,UDP,172.16.17.151,10.0.2.137,web-admin,user24,session established for user24 service=web-admin remote=172.16.17.151,1,0,successful_login,low,standard
+TST-0370,2026-12-09 19:41:34,TCP,203.0.113.108,10.0.2.119,ftp,user08,rejected password for user08 origin=203.0.113.108 service=ftp,3,1,failed_login,medium,standard
+TST-0371,2026-12-09 19:42:21,UDP,192.0.2.191,10.0.1.56,ftp,user02,content of /srv/app/settings.ini rewritten by user02,3,0,file_modification,medium,standard
+TST-0372,2026-12-09 19:52:25,TCP,203.0.113.5,10.0.0.177,vpn,user04,"203.0.113.5 touched ports 843,954,121,481 on 10.0.0.177 in one sweep",51,0,port_scanning,high,standard
+TST-0373,2026-12-09 19:53:08,TCP,172.16.22.224,10.0.0.104,http,user25,19 consecutive wrong passwords for user25 from 172.16.22.224 on http,44,19,password_guessing,high,standard
+TST-0374,2026-12-09 19:54:51,TCP,203.0.113.96,10.0.2.137,web-admin,user09,"input carries UNION ALL SELECT fragment, origin 203.0.113.96",4,0,sql_injection_attempt,high,standard
+TST-0375,2026-12-09 19:57:57,UDP,198.51.100.127,10.0.0.158,web-admin,user18,content of /var/log/app.log rewritten by user18,1,0,file_modification,medium,standard
+TST-0376,2026-12-09 19:58:44,TCP,192.0.2.141,10.0.2.67,ftp,user34,heartbeat exchanged between 192.0.2.141 and 10.0.2.67 on ftp,1,0,routine_connection,low,standard
+TST-0377,2026-12-09 20:01:32,TCP,198.51.100.122,10.0.1.146,db,user32,login accepted: account user32 via db from 198.51.100.122,1,0,successful_login,low,standard
+TST-0378,2026-12-09 20:24:44,TCP,203.0.113.79,10.0.3.124,web-admin,user16,session established for user16 service=web-admin remote=203.0.113.79,2,0,successful_login,low,standard
+TST-0379,2026-12-09 20:24:54,UDP,198.51.100.35,10.0.2.137,ssh,user11,flow closed 198.51.100.35 -> 10.0.2.137 proto=UDP bytes=9349,3,0,routine_connection,low,standard
+TST-0380,2026-12-09 20:25:59,TCP,172.16.11.192,10.0.1.175,ssh,user30,"172.16.11.192 touched ports 601,739,861,682 on 10.0.1.175 in one sweep",58,0,port_scanning,high,standard
+TST-0381,2026-12-09 20:35:35,UDP,203.0.113.44,10.0.2.34,web-admin,user13,rejected password for user13 origin=203.0.113.44 service=web-admin,2,2,failed_login,medium,standard
+TST-0382,2026-12-09 20:36:03,UDP,198.51.100.90,10.0.1.56,vpn,user27,15 consecutive wrong passwords for user27 from 198.51.100.90 on vpn,13,15,password_guessing,high,standard
+TST-0383,2026-12-09 20:37:26,UDP,198.51.100.134,10.0.2.241,ssh,user13,user user13 succeeded after 2 mistyped passwords on ssh,2,2,successful_login,low,near_miss
+TST-0384,2026-12-09 20:45:47,UDP,192.0.2.234,10.0.1.22,ftp,user36,heartbeat exchanged between 192.0.2.234 and 10.0.1.22 on ftp,2,0,routine_connection,low,standard
+TST-0385,2026-12-09 20:47:35,TCP,172.16.26.42,10.0.0.56,web-admin,user37,user user37 succeeded after 2 mistyped passwords on web-admin,2,2,successful_login,low,near_miss
+TST-0386,2026-12-09 20:48:28,TCP,172.16.11.198,10.0.0.28,web-admin,user25,login accepted: account user25 via web-admin from 172.16.11.198,3,0,successful_login,low,standard
+TST-0387,2026-12-09 21:12:41,TCP,192.0.2.247,10.0.2.180,db,user18,login accepted: account user18 via db from 192.0.2.247,3,0,successful_login,low,standard
+TST-0388,2026-12-09 21:14:43,TCP,172.16.18.56,10.0.1.125,vpn,user10,content of /srv/app/settings.ini rewritten by user10,3,0,file_modification,medium,standard
+TST-0389,2026-12-09 21:18:03,TCP,203.0.113.20,10.0.1.190,smtp,anonymous,file request escapes docroot via ..%2f sequence from 203.0.113.20,2,0,path_traversal_attempt,high,standard
+TST-0390,2026-12-09 21:38:19,TCP,192.0.2.139,10.0.2.195,smtp,user04,metadata update applied to /home/user/report.docx by user04,1,0,file_modification,medium,standard
+TST-0391,2026-12-09 22:10:42,UDP,192.0.2.63,10.0.3.61,vpn,user23,17 consecutive wrong passwords for user23 from 192.0.2.63 on vpn,55,17,password_guessing,high,standard
+TST-0392,2026-12-09 22:23:46,TCP,172.16.7.222,10.0.2.7,smtp,anonymous,file request escapes docroot via ..%2f sequence from 172.16.7.222,1,0,path_traversal_attempt,high,standard
+TST-0393,2026-12-09 22:44:13,TCP,203.0.113.69,10.0.3.174,ssh,user17,user user17 succeeded after 3 mistyped passwords on ssh,1,3,successful_login,low,near_miss
+TST-0394,2026-12-09 22:46:53,TCP,172.16.18.48,10.0.3.106,vpn,user08,session established for user08 service=vpn remote=172.16.18.48,3,0,successful_login,low,standard
+TST-0395,2026-12-09 22:48:10,UDP,172.16.5.151,10.0.0.8,db,user01,flow closed 172.16.5.151 -> 10.0.0.8 proto=UDP bytes=29604,1,0,routine_connection,low,standard
+TST-0396,2026-12-09 22:55:20,UDP,198.51.100.132,10.0.3.88,vpn,user19,flow closed 198.51.100.132 -> 10.0.3.88 proto=UDP bytes=1512,1,0,routine_connection,low,standard
+TST-0397,2026-12-09 23:06:06,TCP,172.16.3.173,10.0.3.128,web-admin,user03,heartbeat exchanged between 172.16.3.173 and 10.0.3.128 on web-admin,1,0,routine_connection,low,standard
+TST-0398,2026-12-09 23:13:42,TCP,172.16.12.120,10.0.1.107,ftp,user23,flow closed 172.16.12.120 -> 10.0.1.107 proto=TCP bytes=20618,3,0,routine_connection,low,standard
+TST-0399,2026-12-09 23:15:10,TCP,172.16.2.130,10.0.2.34,ssh,user05,dictionary-style login burst against user05 origin 172.16.2.130,22,20,password_guessing,high,standard
+TST-0400,2026-12-09 23:16:36,TCP,172.16.27.155,10.0.0.247,smtp,user11,half-open probes from 172.16.27.155 across 10.0.0.247 port range,54,0,port_scanning,high,standard
+TST-0401,2026-12-09 23:30:47,TCP,198.51.100.99,10.0.2.79,ftp,user12,rejected password for user12 origin=198.51.100.99 service=ftp,3,2,failed_login,medium,standard
+TST-0402,2026-12-09 23:49:30,UDP,172.16.28.68,10.0.1.60,smtp,user34,rejected password for user34 origin=172.16.28.68 service=smtp,3,2,failed_login,medium,standard
+TST-0403,2026-12-09 23:51:13,TCP,198.51.100.181,10.0.0.30,smtp,user15,session established for user15 service=smtp remote=198.51.100.181,2,0,successful_login,low,standard
+TST-0404,2026-12-10 00:01:32,TCP,198.51.100.121,10.0.3.168,ftp,user18,session established for user18 service=ftp remote=198.51.100.121,1,0,successful_login,low,standard
+TST-0405,2026-12-10 00:01:34,UDP,198.51.100.241,10.0.2.152,http,user40,heartbeat exchanged between 198.51.100.241 and 10.0.2.152 on http,3,0,routine_connection,low,standard
+TST-0406,2026-12-10 00:06:50,UDP,172.16.8.149,10.0.2.179,http,user12,metadata update applied to /var/www/config.php by user12,2,0,file_modification,medium,standard
+TST-0407,2026-12-10 00:12:59,TCP,198.51.100.41,10.0.1.3,ftp,user03,request parameter holds OR 1 = 1 marker from 198.51.100.41 to ftp,5,0,sql_injection_attempt,high,standard
+TST-0408,2026-12-10 00:19:00,TCP,172.16.14.122,10.0.2.13,db,user01,flow closed 172.16.14.122 -> 10.0.2.13 proto=TCP bytes=16880,1,0,routine_connection,low,standard
+TST-0409,2026-12-10 00:23:59,TCP,172.16.25.236,10.0.0.199,ssh,user35,request parameter holds OR 1 = 1 marker from 172.16.25.236 to ssh,1,0,sql_injection_attempt,high,standard
+TST-0410,2026-12-10 00:25:31,UDP,203.0.113.79,10.0.1.24,ftp,user32,flow closed 203.0.113.79 -> 10.0.1.24 proto=UDP bytes=12769,1,0,routine_connection,low,standard
+TST-0411,2026-12-10 00:25:49,TCP,198.51.100.78,10.0.1.143,smtp,user23,content of /etc/passwd rewritten by user23,1,0,file_modification,medium,standard
+TST-0412,2026-12-10 00:27:04,UDP,198.51.100.172,10.0.3.208,smtp,user38,heartbeat exchanged between 198.51.100.172 and 10.0.3.208 on smtp,1,0,routine_connection,low,standard
+TST-0413,2026-12-10 00:31:42,TCP,192.0.2.223,10.0.0.244,http,user09,session established for user09 service=http remote=192.0.2.223,3,0,successful_login,low,standard
+TST-0414,2026-12-10 00:32:33,TCP,172.16.19.247,10.0.3.88,ssh,user32,content of /srv/app/settings.ini rewritten by user32,3,0,file_modification,medium,standard
+TST-0415,2026-12-10 00:49:23,TCP,198.51.100.79,10.0.0.176,web-admin,user27,content of /srv/app/settings.ini rewritten by user27,3,0,file_modification,medium,standard
+TST-0416,2026-12-10 00:59:24,TCP,172.16.19.59,10.0.2.169,ssh,user27,content of /etc/passwd rewritten by user27,2,0,file_modification,medium,standard
+TST-0417,2026-12-10 01:02:30,TCP,172.16.26.136,10.0.1.7,web-admin,user02,half-open probes from 172.16.26.136 across 10.0.1.7 port range,68,0,port_scanning,high,standard
+TST-0418,2026-12-10 01:29:55,UDP,172.16.24.164,10.0.0.40,vpn,user23,login accepted: account user23 via vpn from 172.16.24.164,3,0,successful_login,low,standard
+TST-0419,2026-12-10 01:30:44,UDP,172.16.11.5,10.0.0.239,vpn,user40,metadata update applied to /home/user/report.docx by user40,2,0,file_modification,medium,standard
+TST-0420,2026-12-10 01:32:17,UDP,172.16.9.34,10.0.1.67,vpn,user36,heartbeat exchanged between 172.16.9.34 and 10.0.1.67 on vpn,1,0,routine_connection,low,standard
+TST-0421,2026-12-10 01:38:15,TCP,172.16.8.139,10.0.1.52,ftp,user36,"172.16.8.139 touched ports 520,345,243,983 on 10.0.1.52 in one sweep",63,0,port_scanning,high,standard
+TST-0422,2026-12-10 01:40:44,TCP,172.16.3.5,10.0.1.116,http,user07,logon denied for user07: credential mismatch from 172.16.3.5,2,1,failed_login,medium,standard
+TST-0423,2026-12-10 01:41:26,UDP,203.0.113.35,10.0.0.229,vpn,user28,heartbeat exchanged between 203.0.113.35 and 10.0.0.229 on vpn,2,0,routine_connection,low,standard
+TST-0424,2026-12-10 01:45:42,TCP,203.0.113.47,10.0.1.226,smtp,user05,half-open probes from 203.0.113.47 across 10.0.1.226 port range,54,0,port_scanning,high,standard
+TST-0425,2026-12-10 01:46:08,TCP,198.51.100.99,10.0.2.152,ftp,user20,login accepted: account user20 via ftp from 198.51.100.99,3,0,successful_login,low,standard
+TST-0426,2026-12-10 02:00:36,TCP,172.16.21.23,10.0.0.208,http,user10,content of /home/user/report.docx rewritten by user10,1,0,file_modification,medium,standard
+TST-0427,2026-12-10 02:00:44,UDP,172.16.13.141,10.0.2.61,http,user35,logon denied for user35: credential mismatch from 172.16.13.141,3,1,failed_login,medium,standard
+TST-0428,2026-12-10 02:07:19,UDP,203.0.113.182,10.0.1.216,ssh,user35,user user35 succeeded after 2 mistyped passwords on ssh,1,2,successful_login,low,near_miss
+TST-0429,2026-12-10 02:13:26,TCP,172.16.31.220,10.0.1.82,web-admin,anonymous,resource path climbs with dot-dot segments from 172.16.31.220,4,0,path_traversal_attempt,high,standard
+TST-0430,2026-12-10 02:25:26,UDP,172.16.19.242,10.0.2.75,ssh,user37,nightly export opened 38 sessions to 10.0.2.75 within a minute,38,0,routine_connection,low,near_miss
+TST-0431,2026-12-10 02:38:38,TCP,198.51.100.87,10.0.2.84,ftp,user15,nightly export opened 34 sessions to 10.0.2.84 within a minute,34,0,routine_connection,low,near_miss
+TST-0432,2026-12-10 02:40:49,TCP,172.16.5.70,10.0.0.151,ssh,user18,rejected password for user18 origin=172.16.5.70 service=ssh,1,3,failed_login,medium,standard
+TST-0433,2026-12-10 02:48:22,UDP,172.16.14.175,10.0.2.225,ssh,user39,session established for user39 service=ssh remote=172.16.14.175,1,0,successful_login,low,standard
+TST-0434,2026-12-10 02:51:34,UDP,192.0.2.6,10.0.1.32,vpn,user18,logon denied for user18: credential mismatch from 192.0.2.6,2,3,failed_login,medium,standard
+TST-0435,2026-12-10 03:03:47,UDP,192.0.2.228,10.0.2.148,ftp,user22,logon denied for user22: credential mismatch from 192.0.2.228,3,1,failed_login,medium,standard
+TST-0436,2026-12-10 03:19:52,UDP,203.0.113.50,10.0.2.119,vpn,user05,flow closed 203.0.113.50 -> 10.0.2.119 proto=UDP bytes=35818,1,0,routine_connection,low,standard
+TST-0437,2026-12-10 03:26:21,UDP,192.0.2.183,10.0.0.233,http,user16,login accepted: account user16 via http from 192.0.2.183,3,0,successful_login,low,standard
+TST-0438,2026-12-10 03:26:55,TCP,192.0.2.187,10.0.0.182,ftp,user10,metadata update applied to /etc/passwd by user10,3,0,file_modification,medium,standard
+TST-0439,2026-12-10 03:36:40,TCP,172.16.5.214,10.0.2.25,ftp,user22,metadata update applied to /var/www/config.php by user22,3,0,file_modification,medium,standard
+TST-0440,2026-12-10 03:37:23,TCP,172.16.30.172,10.0.1.207,http,user07,dictionary-style login burst against user07 origin 172.16.30.172,52,15,password_guessing,high,standard
+TST-0441,2026-12-10 03:48:51,UDP,203.0.113.40,10.0.0.16,web-admin,user36,metadata update applied to /var/log/app.log by user36,3,0,file_modification,medium,standard
+TST-0442,2026-12-10 04:02:08,UDP,172.16.3.54,10.0.2.202,web-admin,user02,heartbeat exchanged between 172.16.3.54 and 10.0.2.202 on web-admin,3,0,routine_connection,low,standard
+TST-0443,2026-12-10 04:02:08,UDP,203.0.113.94,10.0.3.147,http,user21,flow closed 203.0.113.94 -> 10.0.3.147 proto=UDP bytes=4586,3,0,routine_connection,low,standard
+TST-0444,2026-12-10 04:10:59,TCP,172.16.12.117,10.0.1.103,ssh,user35,half-open probes from 172.16.12.117 across 10.0.1.103 port range,45,0,port_scanning,high,standard
+TST-0445,2026-12-10 04:18:03,TCP,172.16.7.36,10.0.1.145,vpn,user20,session established for user20 service=vpn remote=172.16.7.36,3,0,successful_login,low,standard
+TST-0446,2026-12-10 04:20:57,UDP,172.16.8.144,10.0.0.91,web-admin,user02,heartbeat exchanged between 172.16.8.144 and 10.0.0.91 on web-admin,3,0,routine_connection,low,standard
+TST-0447,2026-12-10 04:36:19,TCP,203.0.113.245,10.0.3.111,db,user06,metadata update applied to /var/log/app.log by user06,2,0,file_modification,medium,standard
+TST-0448,2026-12-10 04:47:15,TCP,172.16.31.143,10.0.1.175,smtp,user28,"input carries UNION ALL SELECT fragment, origin 172.16.31.143",1,0,sql_injection_attempt,high,standard
+TST-0449,2026-12-10 05:05:26,TCP,172.16.7.126,10.0.2.139,vpn,user09,logon denied for user09: credential mismatch from 172.16.7.126,1,2,failed_login,medium,standard
+TST-0450,2026-12-10 05:17:45,TCP,198.51.100.163,10.0.3.57,vpn,user29,flow closed 198.51.100.163 -> 10.0.3.57 proto=TCP bytes=24057,3,0,routine_connection,low,standard
+TST-0451,2026-12-10 05:51:41,TCP,198.51.100.246,10.0.2.163,ftp,user27,user user27 succeeded after 3 mistyped passwords on ftp,1,3,successful_login,low,near_miss
+TST-0452,2026-12-10 05:57:44,TCP,172.16.2.30,10.0.1.230,smtp,user06,metadata update applied to /etc/passwd by user06,2,0,file_modification,medium,standard
+TST-0453,2026-12-10 05:58:21,UDP,203.0.113.239,10.0.1.116,db,user04,session established for user04 service=db remote=203.0.113.239,1,0,successful_login,low,standard
+TST-0454,2026-12-10 06:14:49,TCP,192.0.2.181,10.0.1.46,web-admin,user10,half-open probes from 192.0.2.181 across 10.0.1.46 port range,61,0,port_scanning,high,standard
+TST-0455,2026-12-10 06:29:05,TCP,172.16.15.149,10.0.0.211,web-admin,user35,flow closed 172.16.15.149 -> 10.0.0.211 proto=TCP bytes=35210,1,0,routine_connection,low,standard
+TST-0456,2026-12-10 06:31:47,TCP,172.16.14.215,10.0.0.206,web-admin,user03,flow closed 172.16.14.215 -> 10.0.0.206 proto=TCP bytes=6714,1,0,routine_connection,low,standard
+TST-0457,2026-12-10 06:32:17,UDP,172.16.9.216,10.0.3.6,http,user34,17 consecutive wrong passwords for user34 from 172.16.9.216 on http,29,17,password_guessing,high,standard
+TST-0458,2026-12-10 06:34:06,UDP,172.16.19.219,10.0.0.98,ftp,user12,session established for user12 service=ftp remote=172.16.19.219,3,0,successful_login,low,standard
+TST-0459,2026-12-10 06:39:28,UDP,192.0.2.103,10.0.0.191,db,user17,heartbeat exchanged between 192.0.2.103 and 10.0.0.191 on db,1,0,routine_connection,low,standard
+TST-0460,2026-12-10 06:41:15,TCP,172.16.1.74,10.0.0.124,http,user04,login accepted: account user04 via http from 172.16.1.74,2,0,successful_login,low,standard
+TST-0461,2026-12-10 06:54:24,TCP,172.16.22.111,10.0.2.45,ssh,user16,user user16 succeeded after 2 mistyped passwords on ssh,1,2,successful_login,low,near_miss
+TST-0462,2026-12-10 07:05:24,TCP,192.0.2.82,10.0.2.18,http,anonymous,resource path climbs with dot-dot segments from 192.0.2.82,3,0,path_traversal_attempt,high,standard
+TST-0463,2026-12-10 07:15:45,TCP,203.0.113.180,10.0.3.211,vpn,user28,"input carries UNION ALL SELECT fragment, origin 203.0.113.180",5,0,sql_injection_attempt,high,standard
+TST-0464,2026-12-10 07:28:56,TCP,172.16.10.130,10.0.0.87,ssh,user15,"172.16.10.130 touched ports 661,934,408,60 on 10.0.0.87 in one sweep",62,0,port_scanning,high,standard
+TST-0465,2026-12-10 07:35:07,TCP,192.0.2.148,10.0.1.114,ftp,user29,logon denied for user29: credential mismatch from 192.0.2.148,3,3,failed_login,medium,standard
+TST-0466,2026-12-10 07:39:20,UDP,172.16.24.126,10.0.3.183,db,user10,session established for user10 service=db remote=172.16.24.126,1,0,successful_login,low,standard
+TST-0467,2026-12-10 07:43:23,TCP,203.0.113.66,10.0.1.101,smtp,user23,half-open probes from 203.0.113.66 across 10.0.1.101 port range,42,0,port_scanning,high,standard
+TST-0468,2026-12-10 07:57:03,UDP,192.0.2.196,10.0.2.53,web-admin,user02,login accepted: account user02 via web-admin from 192.0.2.196,1,0,successful_login,low,standard
+TST-0469,2026-12-10 08:11:28,TCP,203.0.113.237,10.0.2.19,db,user03,login accepted: account user03 via db from 203.0.113.237,1,0,successful_login,low,standard
+TST-0470,2026-12-10 08:24:07,TCP,203.0.113.219,10.0.1.26,web-admin,user08,flow closed 203.0.113.219 -> 10.0.1.26 proto=TCP bytes=24133,3,0,routine_connection,low,standard
+TST-0471,2026-12-10 08:28:35,TCP,192.0.2.248,10.0.1.117,smtp,user09,content of /home/user/report.docx rewritten by user09,3,0,file_modification,medium,standard
+TST-0472,2026-12-10 08:29:30,UDP,172.16.24.107,10.0.1.141,db,user10,rejected password for user10 origin=172.16.24.107 service=db,2,1,failed_login,medium,standard
+TST-0473,2026-12-10 08:33:24,UDP,172.16.11.190,10.0.3.141,web-admin,user02,login accepted: account user02 via web-admin from 172.16.11.190,2,0,successful_login,low,standard
+TST-0474,2026-12-10 08:36:33,TCP,172.16.11.238,10.0.3.231,smtp,user29,session established for user29 service=smtp remote=172.16.11.238,2,0,successful_login,low,standard
+TST-0475,2026-12-10 08:38:05,TCP,192.0.2.162,10.0.0.237,smtp,user35,half-open probes from 192.0.2.162 across 10.0.0.237 port range,33,0,port_scanning,high,standard
+TST-0476,2026-12-10 08:39:52,UDP,203.0.113.18,10.0.3.174,ssh,user19,content of /etc/passwd rewritten by user19,3,0,file_modification,medium,standard
+TST-0477,2026-12-10 08:40:40,TCP,192.0.2.184,10.0.1.93,smtp,anonymous,resource path climbs with dot-dot segments from 192.0.2.184,1,0,path_traversal_attempt,high,standard
+TST-0478,2026-12-10 08:52:27,TCP,172.16.9.40,10.0.0.32,ssh,user20,rejected password for user20 origin=172.16.9.40 service=ssh,3,1,failed_login,medium,standard
+TST-0479,2026-12-10 08:53:19,TCP,192.0.2.145,10.0.3.54,db,user27,rejected password for user27 origin=192.0.2.145 service=db,2,3,failed_login,medium,standard
+TST-0480,2026-12-10 08:59:15,TCP,192.0.2.243,10.0.2.8,ssh,user22,dictionary-style login burst against user22 origin 192.0.2.243,40,28,password_guessing,high,standard
+TST-0481,2026-12-10 09:06:07,UDP,198.51.100.121,10.0.1.204,vpn,user24,metadata update applied to /var/log/app.log by user24,2,0,file_modification,medium,standard
+TST-0482,2026-12-10 09:10:04,TCP,172.16.10.30,10.0.2.233,vpn,anonymous,resource path climbs with dot-dot segments from 172.16.10.30,3,0,path_traversal_attempt,high,standard
+TST-0483,2026-12-10 09:22:17,TCP,172.16.6.211,10.0.1.39,db,user14,nightly export opened 18 sessions to 10.0.1.39 within a minute,18,0,routine_connection,low,near_miss
+TST-0484,2026-12-10 09:27:53,TCP,203.0.113.118,10.0.3.211,vpn,user28,logon denied for user28: credential mismatch from 203.0.113.118,3,2,failed_login,medium,standard
+TST-0485,2026-12-10 09:28:41,TCP,198.51.100.99,10.0.1.102,ftp,anonymous,file request escapes docroot via ..%2f sequence from 198.51.100.99,2,0,path_traversal_attempt,high,standard
+TST-0486,2026-12-10 10:03:19,UDP,198.51.100.32,10.0.2.46,vpn,user36,flow closed 198.51.100.32 -> 10.0.2.46 proto=UDP bytes=11292,3,0,routine_connection,low,standard
+TST-0487,2026-12-10 10:03:55,UDP,203.0.113.200,10.0.0.236,smtp,user02,session established for user02 service=smtp remote=203.0.113.200,3,0,successful_login,low,standard
+TST-0488,2026-12-10 10:18:21,TCP,172.16.20.43,10.0.0.231,db,user38,heartbeat exchanged between 172.16.20.43 and 10.0.0.231 on db,3,0,routine_connection,low,standard
+TST-0489,2026-12-10 10:23:08,TCP,198.51.100.7,10.0.2.106,ftp,anonymous,file request escapes docroot via ..%2f sequence from 198.51.100.7,4,0,path_traversal_attempt,high,standard
+TST-0490,2026-12-10 10:24:22,UDP,172.16.21.95,10.0.0.95,db,user40,heartbeat exchanged between 172.16.21.95 and 10.0.0.95 on db,1,0,routine_connection,low,standard
+TST-0491,2026-12-10 10:27:34,UDP,172.16.24.46,10.0.1.178,vpn,user34,heartbeat exchanged between 172.16.24.46 and 10.0.1.178 on vpn,1,0,routine_connection,low,standard
+TST-0492,2026-12-10 10:40:44,UDP,192.0.2.69,10.0.1.7,smtp,user15,27 consecutive wrong passwords for user15 from 192.0.2.69 on smtp,52,27,password_guessing,high,standard
+TST-0493,2026-12-10 10:45:49,TCP,203.0.113.13,10.0.2.82,http,user29,heartbeat exchanged between 203.0.113.13 and 10.0.2.82 on http,2,0,routine_connection,low,standard
+TST-0494,2026-12-10 11:01:13,TCP,172.16.27.7,10.0.0.30,ssh,anonymous,resource path climbs with dot-dot segments from 172.16.27.7,2,0,path_traversal_attempt,high,standard
+TST-0495,2026-12-10 11:05:30,TCP,172.16.29.66,10.0.2.15,db,user06,logon denied for user06: credential mismatch from 172.16.29.66,2,3,failed_login,medium,standard
+TST-0496,2026-12-10 11:12:56,TCP,203.0.113.131,10.0.0.159,web-admin,user21,request parameter holds OR 1 = 1 marker from 203.0.113.131 to web-admin,3,0,sql_injection_attempt,high,standard
+TST-0497,2026-12-10 11:14:36,TCP,172.16.27.207,10.0.0.68,web-admin,user18,metadata update applied to /etc/passwd by user18,3,0,file_modification,medium,standard
+TST-0498,2026-12-10 11:15:09,UDP,192.0.2.224,10.0.2.22,db,user08,metadata update applied to /var/www/config.php by user08,3,0,file_modification,medium,standard
+TST-0499,2026-12-10 11:34:03,TCP,172.16.18.183,10.0.3.241,ftp,user36,login accepted: account user36 via ftp from 172.16.18.183,3,0,successful_login,low,standard
+TST-0500,2026-12-10 11:34:13,TCP,172.16.24.224,10.0.3.33,http,user06,logon denied for user06: credential mismatch from 172.16.24.224,1,2,failed_login,medium,standard
+TST-0501,2026-12-10 11:36:51,TCP,172.16.24.9,10.0.0.14,vpn,user36,user user36 succeeded after 3 mistyped passwords on vpn,2,3,successful_login,low,near_miss
+TST-0502,2026-12-10 11:41:18,UDP,172.16.17.115,10.0.0.181,db,user26,session established for user26 service=db remote=172.16.17.115,2,0,successful_login,low,standard
+TST-0503,2026-12-10 11:41:42,TCP,203.0.113.228,10.0.0.115,db,user22,heartbeat exchanged between 203.0.113.228 and 10.0.0.115 on db,1,0,routine_connection,low,standard
+TST-0504,2026-12-10 11:56:34,TCP,198.51.100.84,10.0.2.24,db,user08,login accepted: account user08 via db from 198.51.100.84,2,0,successful_login,low,standard
+TST-0505,2026-12-10 12:10:10,TCP,172.16.25.248,10.0.1.238,ftp,anonymous,resource path climbs with dot-dot segments from 172.16.25.248,5,0,path_traversal_attempt,high,standard
+TST-0506,2026-12-10 12:11:38,TCP,172.16.17.228,10.0.1.81,vpn,user12,logon denied for user12: credential mismatch from 172.16.17.228,3,3,failed_login,medium,standard
+TST-0507,2026-12-10 12:16:29,TCP,172.16.31.129,10.0.0.72,web-admin,user17,login accepted: account user17 via web-admin from 172.16.31.129,2,0,successful_login,low,standard
+TST-0508,2026-12-10 12:21:51,TCP,172.16.0.164,10.0.3.104,http,user08,"172.16.0.164 touched ports 661,463,447,585 on 10.0.3.104 in one sweep",32,0,port_scanning,high,standard
+TST-0509,2026-12-10 12:26:05,TCP,172.16.22.136,10.0.2.46,smtp,user39,flow closed 172.16.22.136 -> 10.0.2.46 proto=TCP bytes=27168,2,0,routine_connection,low,standard
+TST-0510,2026-12-10 12:26:34,UDP,198.51.100.61,10.0.0.56,http,user38,rejected password for user38 origin=198.51.100.61 service=http,1,1,failed_login,medium,standard
+TST-0511,2026-12-10 12:30:33,TCP,192.0.2.59,10.0.0.208,http,anonymous,file request escapes docroot via ..%2f sequence from 192.0.2.59,1,0,path_traversal_attempt,high,standard
+TST-0512,2026-12-10 12:34:08,TCP,203.0.113.248,10.0.0.65,smtp,anonymous,resource path climbs with dot-dot segments from 203.0.113.248,3,0,path_traversal_attempt,high,standard
+TST-0513,2026-12-10 12:42:23,TCP,172.16.13.177,10.0.2.112,ftp,anonymous,file request escapes docroot via ..%2f sequence from 172.16.13.177,1,0,path_traversal_attempt,high,standard
+TST-0514,2026-12-10 12:51:11,UDP,192.0.2.36,10.0.0.53,smtp,user10,session established for user10 service=smtp remote=192.0.2.36,1,0,successful_login,low,standard
+TST-0515,2026-12-10 12:52:02,TCP,192.0.2.213,10.0.3.11,ssh,user29,"input carries UNION ALL SELECT fragment, origin 192.0.2.213",2,0,sql_injection_attempt,high,standard
+TST-0516,2026-12-10 13:12:13,UDP,203.0.113.11,10.0.0.240,vpn,user28,dictionary-style login burst against user28 origin 203.0.113.11,59,11,password_guessing,high,standard
+TST-0517,2026-12-10 13:14:43,TCP,172.16.5.136,10.0.3.201,smtp,user12,nightly export opened 25 sessions to 10.0.3.201 within a minute,25,0,routine_connection,low,near_miss
+TST-0518,2026-12-10 13:19:12,TCP,203.0.113.200,10.0.2.85,smtp,user29,login accepted: account user29 via smtp from 203.0.113.200,1,0,successful_login,low,standard
+TST-0519,2026-12-10 13:24:51,UDP,198.51.100.5,10.0.2.62,vpn,user22,content of /var/www/config.php rewritten by user22,2,0,file_modification,medium,standard
+TST-0520,2026-12-10 13:25:34,UDP,172.16.1.184,10.0.2.51,vpn,user11,metadata update applied to /etc/passwd by user11,2,0,file_modification,medium,standard
+TST-0521,2026-12-10 13:27:32,UDP,203.0.113.15,10.0.1.234,ftp,user29,rejected password for user29 origin=203.0.113.15 service=ftp,3,2,failed_login,medium,standard
+TST-0522,2026-12-10 13:29:42,UDP,172.16.31.19,10.0.2.5,smtp,user14,logon denied for user14: credential mismatch from 172.16.31.19,2,1,failed_login,medium,standard
+TST-0523,2026-12-10 13:35:10,UDP,172.16.20.5,10.0.3.89,web-admin,user29,16 consecutive wrong passwords for user29 from 172.16.20.5 on web-admin,15,16,password_guessing,high,standard
+TST-0524,2026-12-10 13:46:16,UDP,203.0.113.170,10.0.3.151,ssh,user22,content of /etc/passwd rewritten by user22,3,0,file_modification,medium,standard
+TST-0525,2026-12-10 13:54:00,TCP,198.51.100.236,10.0.3.29,ftp,user01,logon denied for user01: credential mismatch from 198.51.100.236,1,1,failed_login,medium,standard
+TST-0526,2026-12-10 14:21:07,TCP,172.16.21.70,10.0.2.80,db,user04,rejected password for user04 origin=172.16.21.70 service=db,1,2,failed_login,medium,standard
+TST-0527,2026-12-10 14:35:28,TCP,172.16.27.73,10.0.2.32,db,user37,logon denied for user37: credential mismatch from 172.16.27.73,2,2,failed_login,medium,standard
+TST-0528,2026-12-10 14:39:33,UDP,172.16.1.215,10.0.1.96,http,user19,flow closed 172.16.1.215 -> 10.0.1.96 proto=UDP bytes=27480,3,0,routine_connection,low,standard
+TST-0529,2026-12-10 14:39:36,UDP,172.16.25.69,10.0.1.138,vpn,user20,heartbeat exchanged between 172.16.25.69 and 10.0.1.138 on vpn,2,0,routine_connection,low,standard
+TST-0530,2026-12-10 14:46:37,UDP,172.16.19.88,10.0.3.135,ssh,user24,flow closed 172.16.19.88 -> 10.0.3.135 proto=UDP bytes=35439,1,0,routine_connection,low,standard
+TST-0531,2026-12-10 15:04:03,TCP,203.0.113.221,10.0.0.228,db,user23,metadata update applied to /srv/app/settings.ini by user23,3,0,file_modification,medium,standard
+TST-0532,2026-12-10 15:07:27,TCP,172.16.25.127,10.0.2.63,web-admin,user03,rejected password for user03 origin=172.16.25.127 service=web-admin,3,2,failed_login,medium,standard
+TST-0533,2026-12-10 15:22:18,TCP,203.0.113.7,10.0.3.187,db,user15,"203.0.113.7 touched ports 694,702,282,367 on 10.0.3.187 in one sweep",56,0,port_scanning,high,standard
+TST-0534,2026-12-10 15:38:25,TCP,203.0.113.15,10.0.2.8,http,user14,half-open probes from 203.0.113.15 across 10.0.2.8 port range,48,0,port_scanning,high,standard
+TST-0535,2026-12-10 15:42:26,TCP,172.16.13.171,10.0.1.12,smtp,user05,"input carries UNION ALL SELECT fragment, origin 172.16.13.171",4,0,sql_injection_attempt,high,standard
+TST-0536,2026-12-10 15:46:52,UDP,203.0.113.110,10.0.1.109,vpn,user11,metadata update applied to /srv/app/settings.ini by user11,3,0,file_modification,medium,standard
+TST-0537,2026-12-10 15:51:19,TCP,203.0.113.217,10.0.2.112,ftp,anonymous,resource path climbs with dot-dot segments from 203.0.113.217,5,0,path_traversal_attempt,high,standard
+TST-0538,2026-12-10 15:52:30,TCP,172.16.14.205,10.0.2.74,ssh,user19,metadata update applied to /var/log/app.log by user19,1,0,file_modification,medium,standard
+TST-0539,2026-12-10 16:04:15,TCP,172.16.2.129,10.0.2.221,vpn,user09,"input carries UNION ALL SELECT fragment, origin 172.16.2.129",3,0,sql_injection_attempt,high,standard
+TST-0540,2026-12-10 16:12:00,UDP,192.0.2.192,10.0.3.88,vpn,user33,login accepted: account user33 via vpn from 192.0.2.192,3,0,successful_login,low,standard
+TST-0541,2026-12-10 16:16:15,UDP,172.16.7.66,10.0.3.16,vpn,user36,flow closed 172.16.7.66 -> 10.0.3.16 proto=UDP bytes=8344,2,0,routine_connection,low,standard
+TST-0542,2026-12-10 16:16:24,UDP,172.16.29.102,10.0.0.58,http,user32,metadata update applied to /var/log/app.log by user32,3,0,file_modification,medium,standard
+TST-0543,2026-12-10 16:29:52,TCP,172.16.22.177,10.0.1.39,ssh,user18,dictionary-style login burst against user18 origin 172.16.22.177,51,9,password_guessing,high,standard
+TST-0544,2026-12-10 16:36:18,TCP,192.0.2.80,10.0.1.12,ssh,user07,session established for user07 service=ssh remote=192.0.2.80,3,0,successful_login,low,standard
+TST-0545,2026-12-10 16:48:23,UDP,172.16.10.203,10.0.1.23,vpn,user26,nightly export opened 18 sessions to 10.0.1.23 within a minute,18,0,routine_connection,low,near_miss
+TST-0546,2026-12-10 16:49:16,TCP,192.0.2.155,10.0.0.172,web-admin,user17,"input carries UNION ALL SELECT fragment, origin 192.0.2.155",2,0,sql_injection_attempt,high,standard
+TST-0547,2026-12-10 16:50:50,UDP,172.16.12.165,10.0.0.183,http,user32,metadata update applied to /etc/passwd by user32,3,0,file_modification,medium,standard
+TST-0548,2026-12-10 17:03:31,UDP,192.0.2.32,10.0.0.151,db,user24,metadata update applied to /var/www/config.php by user24,2,0,file_modification,medium,standard
+TST-0549,2026-12-10 17:14:58,UDP,192.0.2.141,10.0.3.5,vpn,user37,flow closed 192.0.2.141 -> 10.0.3.5 proto=UDP bytes=39432,3,0,routine_connection,low,standard
+TST-0550,2026-12-10 17:36:43,TCP,203.0.113.75,10.0.3.71,vpn,user27,content of /home/user/report.docx rewritten by user27,3,0,file_modification,medium,standard
+TST-0551,2026-12-10 17:41:38,TCP,172.16.12.224,10.0.3.79,vpn,user12,metadata update applied to /var/www/config.php by user12,2,0,file_modification,medium,standard
+TST-0552,2026-12-10 17:43:10,UDP,172.16.12.31,10.0.1.144,vpn,user07,content of /home/user/report.docx rewritten by user07,1,0,file_modification,medium,standard
+TST-0553,2026-12-10 17:49:22,TCP,192.0.2.215,10.0.0.219,vpn,user39,flow closed 192.0.2.215 -> 10.0.0.219 proto=TCP bytes=44507,3,0,routine_connection,low,standard
+TST-0554,2026-12-10 18:10:48,TCP,192.0.2.239,10.0.0.209,ftp,user10,content of /var/log/app.log rewritten by user10,2,0,file_modification,medium,standard
+TST-0555,2026-12-10 18:39:24,UDP,198.51.100.173,10.0.1.7,web-admin,user01,login accepted: account user01 via web-admin from 198.51.100.173,3,0,successful_login,low,standard
+TST-0556,2026-12-10 18:42:35,TCP,172.16.28.144,10.0.2.122,ftp,user38,"input carries UNION ALL SELECT fragment, origin 172.16.28.144",3,0,sql_injection_attempt,high,standard
+TST-0557,2026-12-10 18:44:32,TCP,172.16.23.142,10.0.0.29,smtp,user21,flow closed 172.16.23.142 -> 10.0.0.29 proto=TCP bytes=37586,2,0,routine_connection,low,standard
+TST-0558,2026-12-10 18:58:14,UDP,172.16.1.30,10.0.1.106,ssh,user09,session established for user09 service=ssh remote=172.16.1.30,2,0,successful_login,low,standard
+TST-0559,2026-12-10 19:11:43,TCP,198.51.100.127,10.0.2.24,ftp,user30,flow closed 198.51.100.127 -> 10.0.2.24 proto=TCP bytes=3419,1,0,routine_connection,low,standard
+TST-0560,2026-12-10 19:27:21,UDP,192.0.2.254,10.0.3.91,smtp,user20,session established for user20 service=smtp remote=192.0.2.254,3,0,successful_login,low,standard
+TST-0561,2026-12-10 19:35:16,UDP,172.16.24.221,10.0.3.40,ftp,user33,rejected password for user33 origin=172.16.24.221 service=ftp,2,2,failed_login,medium,standard
+TST-0562,2026-12-10 19:38:17,TCP,192.0.2.30,10.0.0.205,web-admin,user01,"192.0.2.30 touched ports 940,449,351,323 on 10.0.0.205 in one sweep",21,0,port_scanning,high,standard
+TST-0563,2026-12-10 19:58:50,UDP,172.16.4.196,10.0.2.249,web-admin,user29,dictionary-style login burst against user29 origin 172.16.4.196,31,14,password_guessing,high,standard
+TST-0564,2026-12-10 20:04:58,UDP,172.16.4.235,10.0.3.10,ftp,user19,login accepted: account user19 via ftp from 172.16.4.235,1,0,successful_login,low,standard
+TST-0565,2026-12-10 20:10:26,UDP,172.16.28.136,10.0.2.5,http,user18,logon denied for user18: credential mismatch from 172.16.28.136,1,2,failed_login,medium,standard
+TST-0566,2026-12-10 20:14:11,TCP,203.0.113.44,10.0.2.85,db,user09,heartbeat exchanged between 203.0.113.44 and 10.0.2.85 on db,3,0,routine_connection,low,standard
+TST-0567,2026-12-10 20:20:56,UDP,203.0.113.127,10.0.2.79,ssh,user05,content of /var/log/app.log rewritten by user05,2,0,file_modification,medium,standard
+TST-0568,2026-12-10 20:28:02,TCP,172.16.12.31,10.0.0.161,db,user37,session established for user37 service=db remote=172.16.12.31,3,0,successful_login,low,standard
+TST-0569,2026-12-10 20:30:49,TCP,172.16.22.61,10.0.2.74,db,user39,half-open probes from 172.16.22.61 across 10.0.2.74 port range,31,0,port_scanning,high,standard
+TST-0570,2026-12-10 20:39:56,TCP,198.51.100.83,10.0.0.210,db,user36,nightly export opened 20 sessions to 10.0.0.210 within a minute,20,0,routine_connection,low,near_miss
+TST-0571,2026-12-10 20:49:58,TCP,198.51.100.171,10.0.2.64,web-admin,user18,metadata update applied to /var/www/config.php by user18,2,0,file_modification,medium,standard
+TST-0572,2026-12-10 20:58:04,TCP,198.51.100.134,10.0.2.122,smtp,anonymous,file request escapes docroot via ..%2f sequence from 198.51.100.134,4,0,path_traversal_attempt,high,standard
+TST-0573,2026-12-10 21:00:23,UDP,203.0.113.232,10.0.3.249,web-admin,user39,logon denied for user39: credential mismatch from 203.0.113.232,1,2,failed_login,medium,standard
+TST-0574,2026-12-10 21:07:15,TCP,203.0.113.157,10.0.2.142,http,user18,heartbeat exchanged between 203.0.113.157 and 10.0.2.142 on http,2,0,routine_connection,low,standard
+TST-0575,2026-12-10 21:24:31,UDP,192.0.2.47,10.0.0.75,web-admin,user32,login accepted: account user32 via web-admin from 192.0.2.47,1,0,successful_login,low,standard
+TST-0576,2026-12-10 21:26:50,TCP,172.16.2.124,10.0.2.114,ftp,user31,heartbeat exchanged between 172.16.2.124 and 10.0.2.114 on ftp,3,0,routine_connection,low,standard
+TST-0577,2026-12-10 21:48:35,TCP,172.16.18.136,10.0.1.111,vpn,user27,heartbeat exchanged between 172.16.18.136 and 10.0.1.111 on vpn,3,0,routine_connection,low,standard
+TST-0578,2026-12-10 22:04:21,TCP,172.16.22.206,10.0.2.139,ssh,user27,heartbeat exchanged between 172.16.22.206 and 10.0.2.139 on ssh,2,0,routine_connection,low,standard
+TST-0579,2026-12-10 22:06:02,TCP,203.0.113.37,10.0.0.73,db,user28,login accepted: account user28 via db from 203.0.113.37,2,0,successful_login,low,standard
+TST-0580,2026-12-10 22:10:59,TCP,172.16.12.100,10.0.3.96,http,user26,half-open probes from 172.16.12.100 across 10.0.3.96 port range,29,0,port_scanning,high,standard
+TST-0581,2026-12-10 22:20:44,UDP,192.0.2.49,10.0.2.99,ssh,user34,rejected password for user34 origin=192.0.2.49 service=ssh,1,2,failed_login,medium,standard
+TST-0582,2026-12-10 22:22:54,UDP,203.0.113.105,10.0.3.55,smtp,user25,flow closed 203.0.113.105 -> 10.0.3.55 proto=UDP bytes=9732,1,0,routine_connection,low,standard
+TST-0583,2026-12-10 22:25:35,UDP,172.16.13.250,10.0.3.245,vpn,user24,flow closed 172.16.13.250 -> 10.0.3.245 proto=UDP bytes=46326,1,0,routine_connection,low,standard
+TST-0584,2026-12-10 22:41:12,TCP,172.16.22.69,10.0.2.125,smtp,user11,user user11 succeeded after 3 mistyped passwords on smtp,2,3,successful_login,low,near_miss
+TST-0585,2026-12-10 22:45:58,TCP,203.0.113.200,10.0.3.35,smtp,user29,metadata update applied to /var/www/config.php by user29,1,0,file_modification,medium,standard
+TST-0586,2026-12-10 22:52:22,TCP,172.16.11.210,10.0.2.147,ssh,user09,heartbeat exchanged between 172.16.11.210 and 10.0.2.147 on ssh,1,0,routine_connection,low,standard
+TST-0587,2026-12-10 23:04:11,TCP,192.0.2.231,10.0.2.50,ftp,anonymous,file request escapes docroot via ..%2f sequence from 192.0.2.231,3,0,path_traversal_attempt,high,standard
+TST-0588,2026-12-10 23:06:13,TCP,198.51.100.22,10.0.1.89,ftp,user39,flow closed 198.51.100.22 -> 10.0.1.89 proto=TCP bytes=8257,3,0,routine_connection,low,standard
+TST-0589,2026-12-10 23:08:11,TCP,198.51.100.142,10.0.2.128,ftp,user04,heartbeat exchanged between 198.51.100.142 and 10.0.2.128 on ftp,3,0,routine_connection,low,standard
+TST-0590,2026-12-10 23:10:26,TCP,192.0.2.251,10.0.3.230,vpn,user16,login accepted: account user16 via vpn from 192.0.2.251,1,0,successful_login,low,standard
+TST-0591,2026-12-10 23:11:33,TCP,198.51.100.199,10.0.3.239,smtp,user30,rejected password for user30 origin=198.51.100.199 service=smtp,2,2,failed_login,medium,standard
+TST-0592,2026-12-10 23:15:18,TCP,198.51.100.234,10.0.1.24,db,user01,nightly export opened 19 sessions to 10.0.1.24 within a minute,19,0,routine_connection,low,near_miss
+TST-0593,2026-12-10 23:17:02,TCP,172.16.17.144,10.0.3.209,ftp,user33,logon denied for user33: credential mismatch from 172.16.17.144,1,1,failed_login,medium,standard
+TST-0594,2026-12-10 23:23:57,TCP,203.0.113.172,10.0.2.80,web-admin,user02,dictionary-style login burst against user02 origin 203.0.113.172,40,23,password_guessing,high,standard
+TST-0595,2026-12-10 23:28:42,TCP,172.16.12.159,10.0.3.125,web-admin,anonymous,resource path climbs with dot-dot segments from 172.16.12.159,2,0,path_traversal_attempt,high,standard
+TST-0596,2026-12-10 23:30:48,UDP,172.16.10.142,10.0.3.182,web-admin,user30,session established for user30 service=web-admin remote=172.16.10.142,3,0,successful_login,low,standard
+TST-0597,2026-12-10 23:34:11,TCP,192.0.2.108,10.0.2.63,db,user09,request parameter holds OR 1 = 1 marker from 192.0.2.108 to db,2,0,sql_injection_attempt,high,standard
+TST-0598,2026-12-10 23:42:59,TCP,172.16.25.219,10.0.1.58,smtp,user14,metadata update applied to /var/log/app.log by user14,2,0,file_modification,medium,standard
+TST-0599,2026-12-10 23:51:43,UDP,203.0.113.210,10.0.2.35,vpn,user40,rejected password for user40 origin=203.0.113.210 service=vpn,1,3,failed_login,medium,standard
+TST-0600,2026-12-10 23:59:07,TCP,192.0.2.232,10.0.0.247,db,user19,session established for user19 service=db remote=192.0.2.232,3,0,successful_login,low,standard

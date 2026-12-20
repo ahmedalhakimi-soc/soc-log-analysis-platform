@@ -52,11 +52,13 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-المتوقع: `201 passed`.
+المتوقع: `203 passed`.
 
 ## 5. إعادة الإنتاج (في نسخة منفصلة فقط)
 
 **لا تشغّل هذه الأوامر داخل النسخة المجمّدة.** انسخ المشروع إلى مجلد جديد (دون `.venv` و`models` و`data/generated` و`reports`)، ثم أنشئ `.venv` فيه، وشغّل بالترتيب:
+
+```powershell
 .\.venv\Scripts\python.exe src\generate_logs.py
 .\.venv\Scripts\python.exe scripts\quality_check.py
 .\.venv\Scripts\python.exe -m pytest -q
@@ -121,8 +123,16 @@ Remove-Item reports\test_evaluation.json   # في النسخة المنفصلة 
 
 جزء مستقل لا يغيّر نموذج syslog أو نتائجه المجمّدة. BETH (Highnam وآخرون، 2021) أحداث عمليات من نواة النظام سُجّلت على أجهزة طُعم حقيقية، مع تسميتين بشريتين `sus` و`evil`.
 
-1. حمّل من https://www.kaggle.com/datasets/katehighnam/beth-dataset الملفات `labelled_training_data.csv` و`labelled_validation_data.csv` و`labelled_testing_data.csv` وضعها في `data\beth\` (المجلد في `.gitignore`).
-2. شغّل:
+1. حمّل من https://www.kaggle.com/datasets/katehighnam/beth-dataset الملفات `labelled_training_data.csv` و`labelled_validation_data.csv` و`labelled_testing_data.csv` وضعها في `data\beth\` داخل مجلد المشروع (أنشئ المجلد إن لم يكن موجودًا):
+
+```
+data/beth/labelled_training_data.csv      (حوالي 189 ميغابايت)
+data/beth/labelled_validation_data.csv    (حوالي 44 ميغابايت)
+data/beth/labelled_testing_data.csv       (حوالي 55 ميغابايت)
+```
+
+   هذه الملفات غير مرفوعة في المستودع (المجلد في `.gitignore`) لأن حجمها كبير وأحدها يتجاوز حد GitHub ‏(100 ميغابايت للملف). **لا تحتاجها لتشغيل اللوحة أو صفحة `/anomaly`**، فالنموذج والنتائج المحفوظة موجودة في `models/` و`reports/`. تحتاجها فقط لإعادة التدريب أو إعادة بناء ملفات العرض.
+2. لإعادة التدريب والتقييم شغّل الأمر التالي. النتيجة المحفوظة `reports/beth_evaluation.json` موجودة في المستودع، لذلك سيرفض السكربت الكتابة فوقها. لإعادة التشغيل عمدًا، ويفضّل في نسخة منفصلة، أضف `--force`:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\run_beth.py

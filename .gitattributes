@@ -4,3 +4,6 @@
 # Binary artifacts: never convert.
 *.joblib binary
 *.png binary
+
+# Frozen synthetic data: keep byte-for-byte.
+data/generated/*.csv -text
