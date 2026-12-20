@@ -104,7 +104,7 @@ Requirements: Windows 10 or 11, Python 3.12 and Git.
 Check `python --version` first. The pinned packages do not install on older versions such as Python 3.8. If `python` points to another version, use the full path to your Python 3.12 `python.exe` in the `venv` command below.
 
 ```powershell
-git clone https://github.com/ahmedalhakimi08-del/soc-log-analysis-platform.git
+git clone https://github.com/ahmedalhakimi-soc/soc-log-analysis-platform.git
 cd soc-log-analysis-platform
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
