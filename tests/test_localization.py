@@ -23,7 +23,7 @@ TERMS = {
           "الغابة العشوائية (<bdi dir=\"ltr\">Random Forest</bdi>)",
           "بيانات التطوير (<bdi dir=\"ltr\">Development Data</bdi>)",
           "الاختبار المستقل (<bdi dir=\"ltr\">Independent Test</bdi>)",
-          "محلل سجلات مركز العمليات الأمنية بالذكاء الاصطناعي"],
+          "منصة تحليل سجلات مركز العمليات الأمنية"],
     "/evaluation": ["مجموعة التحقق (<bdi dir=\"ltr\">Validation Set</bdi>)",
                     "الاسترجاع <bdi dir=\"ltr\">(Recall)</bdi>"],
     "/clusters": ["التجميع بخوارزمية المتوسطات K (<bdi dir=\"ltr\">K-Means</bdi>)",

@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#15365E">
 <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}">
-<title>{% block title %}{{ tr('لوحة المعلومات', 'Dashboard') }}{% endblock %} · AI SOC Log Analyzer{{ tr(' · محلل سجلات مركز العمليات الأمنية بالذكاء الاصطناعي', '') }}</title>
+<title>{% block title %}{{ tr('لوحة المعلومات', 'Dashboard') }}{% endblock %} · SOC Log Analysis Platform{{ tr(' · منصة تحليل سجلات مركز العمليات الأمنية', '') }}</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
@@ -22,11 +22,11 @@
 <div class="layout">
   <aside class="sidebar" id="sidebar">
     <div class="brand-row">
-      <a class="brand" href="{{ url_for('index') }}" aria-label="{{ tr('AI SOC Log Analyzer، الصفحة الرئيسية', 'AI SOC Log Analyzer, home') }}">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="{{ tr('SOC Log Analysis Platform، الصفحة الرئيسية', 'SOC Log Analysis Platform, home') }}">
         <img class="brand-logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="40" height="40">
         <span>
-          <span class="brand-name" dir="ltr">AI SOC Log Analyzer</span>
-          <span class="brand-sub">{{ tr('محلل سجلات مركز العمليات الأمنية بالذكاء الاصطناعي', 'AI SOC Log Analyzer') }}</span>
+          <span class="brand-name" dir="ltr">SOC Log Analysis Platform</span>
+          {% if lang() == 'ar' %}<span class="brand-sub">منصة تحليل سجلات مركز العمليات الأمنية</span>{% endif %}
         </span>
       </a>
       <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">{{ tr('القائمة', 'Menu') }}</button>

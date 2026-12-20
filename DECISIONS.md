@@ -121,7 +121,7 @@
 - Only the look changed: static/css/theme.css, layout.css, components.css, pages.css, responsive.css and presentation.css were rewritten with the same class names, so templates, JavaScript, routes, models, frozen results and the analyst mode work as before. The previous templates and static files are kept in design_previews/_backup_dark_ui/.
 - Light page (#F2F5F9), white panels separated by soft shadows instead of borders, deep-blue navigation column (#15365E) with line icons, no grid background, no black, green or purple. Blue = synthetic syslog track, amber = real BETH track, red/orange/light blue = high/medium/low priority. Each track on the overview leads with one large number (AUROC for BETH, Macro F1 for syslog).
 - The page has a single scrollbar: the navigation column is sticky and hides its own scrollbar; on phones it becomes a top bar whose menu opens in place.
-- The name RASD was dropped everywhere; the official name is "AI SOC Log Analyzer — محلل سجلات مركز العمليات الأمنية بالذكاء الاصطناعي". New logo: shield with a pulse line.
+- The name RASD was dropped everywhere; the official name is recorded in the 2026-12-20 entry below. New logo: shield with a pulse line.
 - IBM Plex Sans Arabic (SIL OFL 1.1, static/fonts/OFL.txt) is bundled so the dashboard renders the same offline; the presentation inlines it. tests/test_dashboard_ui.py now skips the binary font folder when scanning static files for remote URLs.
 
 ## 2026-12-18: final version (interface, analyst mode, presentation)
@@ -134,3 +134,9 @@
 - Final presentation is generated (scripts/build_presentation.py) from reports/ and the frozen models; the slide template holds no result numbers (tested).
 - Notebook: section 13 added for BETH, reading the JSON files only; the frozen-file fingerprint check still passes.
 - No model, data or frozen result changed. Tests: 201 passed.
+
+## 2026-12-20: final product name
+
+- The official name is now "SOC Log Analysis Platform" (منصة تحليل سجلات مركز العمليات الأمنية). Only the product name changed, in the interface, page titles, logo label, report, notebook, presentation and documentation. The machine-learning explanations and the AI-use disclosure are unchanged.
+- No model, data or frozen result changed. The presentation was rebuilt from the same result files with new screenshots.
+- README.md is now in English, with final English screenshots in docs/screenshots/. Tests: 203 passed.

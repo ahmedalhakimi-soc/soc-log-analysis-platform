@@ -1,4 +1,4 @@
-"""Synthetic system-log generator for project 28 (AI SOC Log Analyzer).
+"""Synthetic system-log generator for project 28 (SOC Log Analysis Platform).
 
 Order is fixed on purpose:
 1. Test templates are declared and checked against development templates.

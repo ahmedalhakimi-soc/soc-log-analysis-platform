@@ -9,3 +9,4 @@ data/beth/
 !.env.example
 *.log
 design_previews/
+docs/screenshots_ar/

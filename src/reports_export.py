@@ -102,7 +102,7 @@ def export_csv(df, lang="ar", raw=False):
 def _pdf_texts(lang):
     if lang == "en":
         return {
-            "title": "AI SOC Log Analyzer",
+            "title": "SOC Log Analysis Platform",
             "subtitle": "Analysis report",
             "source_dev": "Source: frozen development rows (display only, in-sample)",
             "source_up": "Source: uploaded file {name} (analysed {created})",
@@ -119,7 +119,7 @@ def _pdf_texts(lang):
                       "synthetic logs; predictions on other log formats need review.",
         }
     return {
-        "title": "محلل سجلات مركز العمليات الأمنية (AI SOC Log Analyzer)",
+        "title": "منصة تحليل سجلات مركز العمليات الأمنية (SOC Log Analysis Platform)",
         "subtitle": "تقرير التحليل",
         "source_dev": "المصدر: سجلات التطوير المجمّدة (للعرض فقط، داخل العينة)",
         "source_up": "المصدر: الملف المرفوع {name} (حُلّل في {created})",
