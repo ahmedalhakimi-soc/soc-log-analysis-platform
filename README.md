@@ -35,6 +35,39 @@
 
 قاعدة بسيطة بلا تعلّم (`userId >= 1000`) حققت F1 = 0.9841، أي أعلى من النموذج عند العتبة المختارة.
 
+## صور الواجهة
+
+اضغط على أي صورة لفتحها بالحجم الكامل.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/01-dashboard.png"><img src="docs/screenshots/preview/01-dashboard.png" alt="لوحة المعلومات"></a><br>لوحة المعلومات</td>
+    <td align="center" width="50%"><a href="docs/screenshots/02-anomaly-beth.png"><img src="docs/screenshots/preview/02-anomaly-beth.png" alt="كشف الشذوذ على بيانات BETH"></a><br>كشف الشذوذ على بيانات BETH</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/03-log-analyzer.png"><img src="docs/screenshots/preview/03-log-analyzer.png" alt="محلل السجلات: رفع ملف CSV"></a><br>محلل السجلات: رفع ملف CSV</td>
+    <td align="center" width="50%"><a href="docs/screenshots/04-upload-result.png"><img src="docs/screenshots/preview/04-upload-result.png" alt="نتيجة تحليل test_logs.csv"></a><br>نتيجة تحليل test_logs.csv</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/05-security-events.png"><img src="docs/screenshots/preview/05-security-events.png" alt="الأحداث الأمنية"></a><br>الأحداث الأمنية</td>
+    <td align="center" width="50%"><a href="docs/screenshots/06-event-details.png"><img src="docs/screenshots/preview/06-event-details.png" alt="تفاصيل حدث وسبب أولويته"></a><br>تفاصيل حدث وسبب أولويته</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/07-incident-groups.png"><img src="docs/screenshots/preview/07-incident-groups.png" alt="مجموعات الحوادث (K-Means)"></a><br>مجموعات الحوادث (K-Means)</td>
+    <td align="center" width="50%"><a href="docs/screenshots/08-model-evaluation.png"><img src="docs/screenshots/preview/08-model-evaluation.png" alt="تقييم النموذج"></a><br>تقييم النموذج</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/09-feature-importance.png"><img src="docs/screenshots/preview/09-feature-importance.png" alt="أهمية الميزات"></a><br>أهمية الميزات</td>
+    <td align="center" width="50%"><a href="docs/screenshots/10-reports.png"><img src="docs/screenshots/preview/10-reports.png" alt="التقارير والتصدير"></a><br>التقارير والتصدير</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/11-analyst-mode.png"><img src="docs/screenshots/preview/11-analyst-mode.png" alt="وضع المحلل: صفحة التأكيد"></a><br>وضع المحلل: صفحة التأكيد</td>
+    <td align="center" width="50%"><a href="docs/screenshots/12-analyst-mode-events.png"><img src="docs/screenshots/preview/12-analyst-mode-events.png" alt="وضع المحلل مفعّلًا (بيانات اصطناعية)"></a><br>وضع المحلل مفعّلًا (بيانات اصطناعية)</td>
+  </tr>
+</table>
+
+صور إضافية: [الواجهة بالإنجليزية](docs/screenshots/13-dashboard-english.png) · [عرض الجوال](docs/screenshots/14-mobile.png)
+
 ## التثبيت والتشغيل
 
 المتطلبات: Windows 10 أو 11، وPython 3.12.
