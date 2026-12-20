@@ -6,3 +6,7 @@ data/generated/*.csv
 reports/*.html
 data/beth/
 .pytest_cache/
+.env
+.env.*
+!.env.example
+*.log
