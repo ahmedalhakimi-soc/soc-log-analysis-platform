@@ -6,6 +6,7 @@
 - **النسخة المجمّدة للتقييم:** commit `bac07a1`
 - **التقييم المستقل:** commit `3b3f069`
 - **التقرير الكامل:** `reports/REPORT.md`
+- **شرح المشروع (PDF):** [`reports/project_explanation_ar.pdf`](reports/project_explanation_ar.pdf)
 - **دفتر العرض:** `notebooks/01_project_walkthrough.ipynb`
 - **العرض التقديمي النهائي:** `presentation/final_presentation.html` و`presentation/final_presentation.pdf`
 - **الإفصاح عن الذكاء الاصطناعي:** القسم 13 في التقرير
