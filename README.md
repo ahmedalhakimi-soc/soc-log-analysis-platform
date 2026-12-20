@@ -8,7 +8,7 @@ A local web platform that helps a Security Operations Center (SOC) analyst triag
 
 ## Contents
 
-[Project Overview](#project-overview) · [Key Features](#key-features) · [System Architecture](#system-architecture) · [Datasets](#datasets) · [Models](#models) · [Verified Results](#verified-results) · [Installation](#installation) · [Running the Application](#running-the-application) · [Testing a CSV File](#testing-a-csv-file) · [BETH Setup](#beth-setup) · [Project Structure](#project-structure) · [Documentation](#documentation) · [Limitations and Privacy](#limitations-and-privacy)
+[Project Overview](#project-overview) · [Key Features](#key-features) · [System Architecture](#system-architecture) · [Datasets](#datasets) · [Models](#models) · [Verified Results](#verified-results) · [Installation](#installation) · [Running the Application](#running-the-application) · [Testing a CSV File](#testing-a-csv-file) · [BETH Setup](#beth-setup) · [Project Structure](#project-structure) · [Documentation](#documentation) · [Limitations and Privacy](#limitations-and-privacy) · [References](#references)
 
 ## Project Overview
 
@@ -204,3 +204,23 @@ These documents are in Arabic:
 - Priorities depend on the predicted class, so classification errors affect them. The priority rules were not evaluated on the test set.
 - The server listens on `127.0.0.1` only and has no login, so it is not meant to be deployed on a network.
 - IP addresses and user names are masked by default. Uploaded files are not sent to the internet, the temporary copy is deleted after analysis, and results stay in memory until the server stops.
+
+## References
+
+**Dataset**
+
+1. Highnam, K., Arulkumaran, K., Hanif, Z., & Jennings, N. R. (2021). *BETH Dataset: Real Cybersecurity Data for Anomaly Detection Research*. ICML 2021 Workshop on Uncertainty and Robustness in Deep Learning. [Paper](http://www.gatsby.ucl.ac.uk/~balaji/udl2021/accepted-papers/UDL2021-paper-033.pdf) · [Dataset](https://www.kaggle.com/datasets/katehighnam/beth-dataset)
+
+**Methods**
+
+2. Breiman, L. (2001). Random Forests. *Machine Learning*, 45(1), 5–32. [doi:10.1023/A:1010933404324](https://doi.org/10.1023/A:1010933404324)
+3. Salton, G., & Buckley, C. (1988). Term-weighting approaches in automatic text retrieval. *Information Processing & Management*, 24(5), 513–523. [doi:10.1016/0306-4573(88)90021-0](https://doi.org/10.1016/0306-4573%2888%2990021-0)
+4. Lloyd, S. (1982). Least squares quantization in PCM. *IEEE Transactions on Information Theory*, 28(2), 129–137. [doi:10.1109/TIT.1982.1056489](https://doi.org/10.1109/TIT.1982.1056489)
+5. Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics*, 20, 53–65. [doi:10.1016/0377-0427(87)90125-7](https://doi.org/10.1016/0377-0427%2887%2990125-7)
+6. Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation Forest. *2008 Eighth IEEE International Conference on Data Mining*, 413–422. [doi:10.1109/ICDM.2008.17](https://doi.org/10.1109/ICDM.2008.17)
+
+**Software and standards**
+
+7. Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830. [Paper](https://www.jmlr.org/papers/v12/pedregosa11a.html)
+8. [Flask documentation](https://flask.palletsprojects.com/) · [pandas documentation](https://pandas.pydata.org/)
+9. Address ranges used in the synthetic logs: [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737) (documentation) and [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918) (private networks)
