@@ -21,11 +21,11 @@
 <div class="grid-2">
   <section class="card">
     <div class="card-head">
-      <h2>{{ tr('اختيار', 'Choosing') }} <bdi dir="ltr">K</bdi> {{ tr('بـ', 'with') }}{{ term('معامل التماسك والانفصال', 'Silhouette') }}</h2>
+      <h2>{{ tr('اختيار', 'Choosing') }} <bdi dir="ltr">K</bdi> {{ tr('بـ', 'with ') }}{{ term('معامل التماسك والانفصال', 'Silhouette') }}</h2>
       <span class="badge frozen">{{ tr('مجمّدة، تُعرض كما هي', 'frozen, shown as is') }}</span>
     </div>
     {{ chart('chart-silhouette', 'columns', chart_silhouette, tr('عدد المجموعات', 'Number of groups'), tr('معامل التماسك والانفصال (Silhouette)', 'Silhouette')) }}
-    <p class="caption">{{ tr('اختير', 'Chosen:') }} <bdi dir="ltr">K = {{ metrics.selected_k }}</bdi> {{ tr('لأنه أعلى قيمة لمعامل التماسك والانفصال بين', 'the highest Silhouette between') }} {% set ks = metrics.silhouette_scores.keys()|map('int')|list %}<bdi dir="ltr">K = {{ ks|min }}</bdi> {{ tr('و', 'and') }}<bdi dir="ltr">K = {{ ks|max }}</bdi>{{ tr('. القيمة الأعلى تعني مجموعات أكثر تماسكًا وانفصالًا عن غيرها.', '. Higher means tighter, better separated groups.') }}</p>
+    <p class="caption">{{ tr('اختير', 'Chosen:') }} <bdi dir="ltr">K = {{ metrics.selected_k }}</bdi> {{ tr('لأنه أعلى قيمة لمعامل التماسك والانفصال بين', 'the highest Silhouette between') }} {% set ks = metrics.silhouette_scores.keys()|map('int')|list %}<bdi dir="ltr">K = {{ ks|min }}</bdi> {{ tr('و', 'and ') }}<bdi dir="ltr">K = {{ ks|max }}</bdi>{{ tr('. القيمة الأعلى تعني مجموعات أكثر تماسكًا وانفصالًا عن غيرها.', '. Higher means tighter, better separated groups.') }}</p>
   </section>
 
   <section class="card">
