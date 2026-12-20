@@ -8,7 +8,7 @@ A local web platform that helps a Security Operations Center (SOC) analyst triag
 
 ## Contents
 
-[Project Overview](#project-overview) · [Key Features](#key-features) · [System Architecture](#system-architecture) · [Datasets](#datasets) · [Models](#models) · [Verified Results](#verified-results) · [Installation](#installation) · [Running the Application](#running-the-application) · [Testing a CSV File](#testing-a-csv-file) · [BETH Setup](#beth-setup) · [Project Structure](#project-structure) · [Documentation](#documentation) · [Limitations and Privacy](#limitations-and-privacy) · [References](#references)
+[Project Overview](#project-overview) · [Key Features](#key-features) · [System Architecture](#system-architecture) · [Datasets](#datasets) · [Models](#models) · [Verified Results](#verified-results) · [Installation](#installation) · [Running the Application](#running-the-application) · [Testing a CSV File](#testing-a-csv-file) · [BETH Setup](#beth-setup) · [Project Structure](#project-structure) · [Documentation](#documentation) · [Limitations and Privacy](#limitations-and-privacy) · [References](#references) · [License](#license)
 
 ## Project Overview
 
@@ -226,3 +226,7 @@ These documents are in Arabic:
 7. Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830. [Paper](https://www.jmlr.org/papers/v12/pedregosa11a.html)
 8. [Flask documentation](https://flask.palletsprojects.com/) · [pandas documentation](https://pandas.pydata.org/)
 9. Address ranges used in the synthetic logs: [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737) (documentation) and [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918) (private networks)
+
+## License
+
+The project code is released under the [MIT License](LICENSE). The bundled IBM Plex Sans Arabic font is under the [SIL Open Font License](static/fonts/OFL.txt). The BETH dataset belongs to its authors and is subject to the terms on its Kaggle page.
