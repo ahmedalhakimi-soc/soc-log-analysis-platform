@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.png">
+    <img src="docs/brand/logo-light.png" alt="AI SOC Log Analyzer logo" width="320">
+  </picture>
+</p>
+
 # SOC Log Analysis Platform
 
 A local web platform that helps a Security Operations Center (SOC) analyst triage system logs: it classifies each event, groups similar events, ranks them by review priority with a written reason, and detects anomalies in real process events.

@@ -66,7 +66,10 @@ def test_static_assets_are_local_and_offline():
         if path.parent == fonts:
             continue
         text = path.read_text(encoding="utf-8")
-        assert "http://" not in text.replace("http://www.w3.org/2000/svg", "")
+        # XML namespace identifiers are names, not links that get loaded.
+        for namespace in ("http://www.w3.org/2000/svg", "http://c2pa.org/manifest"):
+            text = text.replace(namespace, "")
+        assert "http://" not in text
         assert "https://" not in text
 
 
