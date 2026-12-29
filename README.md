@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.png">
-    <img src="docs/brand/logo-light.png" alt="AI SOC Log Analyzer logo" width="320">
-  </picture>
+  <img src="docs/brand/logo-icon-512.png" alt="SOC Log Analysis Platform logo" width="220">
 </p>
 
 # SOC Log Analysis Platform
